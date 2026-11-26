@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -91,7 +92,11 @@ fun SettingsScreen(
                     top = Bench.Gutter,
                     bottom =
                         Bench.BuddySize + Bench.Gutter,
-                ).widthIn(max = 640.dp),
+                ).wrapContentWidth()
+                // Centered and no wider than a phone held sideways: on a tablet the rows keep their labels
+                // near their controls.
+                .widthIn(max = 640.dp)
+                .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Bench.CardGap),
         ) {
             Text(

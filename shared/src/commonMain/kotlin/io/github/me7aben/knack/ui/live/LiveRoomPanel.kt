@@ -245,11 +245,10 @@ private fun BenchCard(
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(participant.name, style = KnackTheme.type.bodyBold, color = bench.onPaper, maxLines = 1)
             participant.progress?.let { BenchProgressLine(it, scale) }
-            Text(
-                participant.roundTripMillis?.let { "$it ms" } ?: "—",
-                style = KnackTheme.type.small,
-                color = bench.onPaperMuted,
-            )
+            // The round trip is only known after "Test with everyone"; until then there is nothing to show.
+            participant.roundTripMillis?.let {
+                Text("$it ms", style = KnackTheme.type.small, color = bench.onPaperMuted)
+            }
         }
     }
 }

@@ -122,7 +122,20 @@ internal fun PracticeRoute(
         onFinished = {
             onFinished(session.state)
             backStack.replaceTop(
-                Screen.Result(screen.kitId, screen.mode, screen.attempt, session.state),
+                Screen.Result(
+                    screen.kitId,
+                    screen.mode,
+                    screen.attempt,
+                    session.state,
+                    onlyStep = screen.onlyStep,
+                    drillNumber =
+                        screen.onlyStep?.let { id ->
+                            ready.procedure.steps
+                                .indexOfFirst { it.id == id }
+                                .takeIf { it >= 0 }
+                                ?.plus(1)
+                        },
+                ),
             )
         },
         modifier = modifier,
@@ -143,11 +156,13 @@ internal fun ResultRoute(
         procedureTitle = procedure.title.forLanguage(language),
         score = Scoring.score(screen.state),
         stepTitles = procedure.steps.map { it.instruction.forLanguage(language) },
-        // After a critical error the button offers that step alone, in practice mode, with hints.
+        // After a drill the button repeats that step; after a critical error it offers that step alone,
+        // in practice mode, with hints.
         onPracticeAgain = {
             val again =
-                criticalStepId(screen.state)
-                    ?.let { Screen.Practice(screen.kitId, Mode.Practice, screen.attempt + 1, onlyStep = it) }
+                screen.onlyStep?.let { Screen.Practice(screen.kitId, Mode.Practice, screen.attempt + 1, onlyStep = it) }
+                    ?: criticalStepId(screen.state)
+                        ?.let { Screen.Practice(screen.kitId, Mode.Practice, screen.attempt + 1, onlyStep = it) }
                     ?: Screen.Practice(screen.kitId, screen.mode, screen.attempt + 1)
             backStack.replaceTop(again)
         },
@@ -155,6 +170,7 @@ internal fun ResultRoute(
         modifier = modifier.testTag("result"),
         scale = scale,
         criticalNote = criticalNote(screen.state, procedure, language),
+        drillNumber = screen.drillNumber,
     )
 }
 

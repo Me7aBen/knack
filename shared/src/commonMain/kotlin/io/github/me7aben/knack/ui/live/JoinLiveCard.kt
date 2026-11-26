@@ -148,7 +148,7 @@ fun JoinLiveCard(
                 JoinForm(form, status, nameFocus, askName, onJoin = {
                     client.join(it, form.name.ifBlank { defaultName })
                 }, onLeave = client::leave, onPing = { client.ping() })
-                StatusLine(status)
+                StatusLine(status, client.name)
                 recent.forEach { MessageLine(it, names) }
             }
         }
@@ -409,13 +409,17 @@ private const val MAX_PORT_DIGITS = 5
 private const val MAX_NAME = 40
 
 @Composable
-private fun StatusLine(status: LiveStatus) {
+private fun StatusLine(
+    status: LiveStatus,
+    name: String?,
+) {
     val text =
         when (status) {
             LiveStatus.Idle -> stringResource(Res.string.live_idle)
             LiveStatus.Connecting -> stringResource(Res.string.live_connecting)
             is LiveStatus.Retrying -> stringResource(Res.string.live_retrying)
-            is LiveStatus.Connected -> stringResource(Res.string.live_connected, status.clientId)
+            // The learner's own name, never the server's internal id.
+            is LiveStatus.Connected -> stringResource(Res.string.live_connected, name ?: status.clientId)
             LiveStatus.WrongRoom -> stringResource(Res.string.live_wrong_room)
         }
     val dot =

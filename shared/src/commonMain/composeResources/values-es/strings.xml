@@ -51,8 +51,10 @@
     <string name="result_passed">Aprobado</string>
     <string name="result_not_passed">No aprobado</string>
     <string name="result_critical_failed">Falló un paso crítico</string>
-    <string name="result_critical_explain">Un error crítico termina el intento. No se registra nota.</string>
+    <string name="result_critical_explain">Un error crítico reprueba el intento. No se registra nota.</string>
     <string name="result_history">Cómo te fue</string>
+    <string name="result_drill_title">Paso %1$d practicado</string>
+    <string name="result_drill_note">Practicar un solo paso no cuenta como intento.</string>
     <string name="result_step">Paso %1$d</string>
     <string name="result_wrong">Error</string>
     <string name="result_hint">Pista</string>
@@ -169,6 +171,7 @@
     <string name="mistake_too_high">El valor es muy alto</string>
     <string name="mistake_do_items">Corrige lo marcado en naranja y vuelve a tocar Comprobar.</string>
     <string name="mistake_do_value">Gira el dial otra vez y toca Comprobar.</string>
+    <string name="mistake_do_ruler">Desliza el cutter otra vez y toca Comprobar.</string>
     <string name="mistake_do_tap">Mira el dibujo otra vez y toca otro punto.</string>
     <string name="mistake_do_hold">Aprieta otra vez y suelta cuando la aguja esté en la ventana verde.</string>
     <string name="critical_title">Paso crítico</string>

@@ -19,6 +19,7 @@ import io.github.me7aben.knack.resources.feedback_saved_body
 import io.github.me7aben.knack.resources.feedback_streak
 import io.github.me7aben.knack.resources.mistake_do_hold
 import io.github.me7aben.knack.resources.mistake_do_items
+import io.github.me7aben.knack.resources.mistake_do_ruler
 import io.github.me7aben.knack.resources.mistake_do_tap
 import io.github.me7aben.knack.resources.mistake_do_value
 import io.github.me7aben.knack.resources.mistake_hold_early
@@ -213,7 +214,8 @@ private fun labels(items: List<String>): String {
 
 private fun doThis(step: Step): StringResource =
     when (step) {
-        is Step.SetValue -> Res.string.mistake_do_value
+        // A step drawn as a scene (a cable on a ruler) is set with the cutter, not a dial.
+        is Step.SetValue -> if (step.scene != null) Res.string.mistake_do_ruler else Res.string.mistake_do_value
         is Step.Hold -> Res.string.mistake_do_hold
         is Step.TapZone, is Step.TapSequence -> Res.string.mistake_do_tap
         is Step.Order, is Step.DragToTarget, is Step.Checklist -> Res.string.mistake_do_items

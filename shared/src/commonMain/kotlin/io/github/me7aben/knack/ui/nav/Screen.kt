@@ -22,12 +22,17 @@ sealed interface Screen {
         val onlyStep: String? = null,
     ) : Screen
 
-    /** The result of a finished practice; [state] is the engine state it ended with. */
+    /**
+     * The result of a finished practice; [state] is the engine state it ended with. After a one-step
+     * drill, [onlyStep] is that step and [drillNumber] its number in the whole kit.
+     */
     data class Result(
         val kitId: String,
         val mode: Mode,
         val attempt: Int,
         val state: PracticeState,
+        val onlyStep: String? = null,
+        val drillNumber: Int? = null,
     ) : Screen
 }
 

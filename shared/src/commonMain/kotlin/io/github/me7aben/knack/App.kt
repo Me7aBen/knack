@@ -63,6 +63,7 @@ import io.github.me7aben.knack.ui.nav.KitNotices
 import io.github.me7aben.knack.ui.nav.PracticeRoute
 import io.github.me7aben.knack.ui.nav.ResultRoute
 import io.github.me7aben.knack.ui.nav.Screen
+import io.github.me7aben.knack.ui.nav.SystemBack
 import io.github.me7aben.knack.ui.nav.card
 import io.github.me7aben.knack.ui.system.AppSettings
 import io.github.me7aben.knack.ui.system.AppSettingsState
@@ -117,6 +118,11 @@ fun App(
     val incomingLink by IncomingLinks.pending.collectAsState()
     LaunchedEffect(incomingLink) { if (incomingLink != null && backStack.current != Screen.Home) backStack.reset() }
     val streakSeen = remember { mutableStateOf<Pair<StreakNote, Int>?>(null) }
+    // The system back gesture: close the practice or result, then go back to the first tab; on the
+    // catalog it is left to the system, which leaves the app.
+    SystemBack(enabled = app.firstRunDone && (backStack.size > 1 || tab.value != Tab.Practice)) {
+        if (!backStack.pop()) tab.value = Tab.Practice
+    }
     ProvideAppLanguage(settings.language) {
         DailyReminder(settings, reminders)
         KnackTheme {

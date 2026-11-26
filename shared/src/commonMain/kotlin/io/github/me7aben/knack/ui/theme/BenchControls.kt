@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -105,6 +106,9 @@ data class NavItem<T>(
     val label: String,
 )
 
+/** How wide the row of tabs can get. */
+private val NavTabsMaxWidth = 560.dp
+
 /** The bottom bar of the phone screens: plain words, the current one in brass. */
 @Composable
 fun <T> BenchNavBar(
@@ -114,30 +118,37 @@ fun <T> BenchNavBar(
     modifier: Modifier = Modifier,
 ) {
     val bench = KnackTheme.bench
-    Row(
+    // The bar spans the screen; the tabs stay together in the middle, so on a wide screen they do not
+    // drift to the far edges.
+    Box(
         modifier
             .fillMaxWidth()
             .heightIn(min = Bench.NavHeight)
             .background(NavBackground),
-        horizontalArrangement = Arrangement.SpaceAround,
-        verticalAlignment = Alignment.CenterVertically,
+        contentAlignment = Alignment.Center,
     ) {
-        items.forEach { item ->
-            val on = item.key == selected
-            Box(
-                Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable(role = Role.Tab) { onSelect(item.key) }
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 16.dp)
-                    .testTag("nav-${item.key}"),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    item.label,
-                    style = KnackTheme.type.smallBold,
-                    color = if (on) bench.brassButton else bench.help,
-                )
+        Row(
+            Modifier.widthIn(max = NavTabsMaxWidth).fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceAround,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            items.forEach { item ->
+                val on = item.key == selected
+                Box(
+                    Modifier
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable(role = Role.Tab) { onSelect(item.key) }
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 16.dp)
+                        .testTag("nav-${item.key}"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        item.label,
+                        style = KnackTheme.type.smallBold,
+                        color = if (on) bench.brassButton else bench.help,
+                    )
+                }
             }
         }
     }

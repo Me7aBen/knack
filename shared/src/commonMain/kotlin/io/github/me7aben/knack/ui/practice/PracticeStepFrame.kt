@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -189,7 +190,12 @@ fun PracticeStepFrame(
             Modifier
                 .fillMaxSize()
                 .safeContentPadding()
-                .padding(start = Bench.Gutter, end = Bench.Gutter, top = Bench.Gutter, bottom = BottomClearance),
+                .padding(start = Bench.Gutter, end = Bench.Gutter, top = Bench.Gutter, bottom = BottomClearance)
+                // On a tablet or a headset panel the step stays in a centered column: answers keep their
+                // checkbox near their text and the drawn bench stays in reach.
+                .wrapContentWidth()
+                .widthIn(max = StepMaxWidth)
+                .fillMaxWidth(),
         ) {
             TopStrip(header, muted, actions)
             AnimatedContent(notice, transitionSpec = { fadeIn() togetherWith fadeOut() }) { current ->
@@ -226,6 +232,7 @@ fun PracticeStepFrame(
 /** Room kept under the bench for the hint coin and the character. */
 private val BottomClearance = 104.dp
 private val BenchGap = 16.dp
+private val StepMaxWidth = 760.dp
 
 @Composable
 private fun TopStrip(

@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -15,13 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,6 +32,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.catalog_critical
@@ -43,16 +40,12 @@ import io.github.me7aben.knack.resources.catalog_empty
 import io.github.me7aben.knack.resources.catalog_exam
 import io.github.me7aben.knack.resources.catalog_from_teacher
 import io.github.me7aben.knack.resources.catalog_join
-import io.github.me7aben.knack.resources.catalog_kits
-import io.github.me7aben.knack.resources.catalog_offline
 import io.github.me7aben.knack.resources.catalog_practice
 import io.github.me7aben.knack.resources.catalog_steps
 import io.github.me7aben.knack.resources.catalog_streak
 import io.github.me7aben.knack.resources.catalog_streak_short
 import io.github.me7aben.knack.resources.catalog_title
-import io.github.me7aben.knack.ui.buddy.BenchBuddy
 import io.github.me7aben.knack.ui.buddy.BuddyState
-import io.github.me7aben.knack.ui.buddy.BuddyThought
 import io.github.me7aben.knack.ui.buddy.Mood
 import io.github.me7aben.knack.ui.theme.Bench
 import io.github.me7aben.knack.ui.theme.BenchChip
@@ -60,7 +53,6 @@ import io.github.me7aben.knack.ui.theme.BrassButton
 import io.github.me7aben.knack.ui.theme.CuttingMat
 import io.github.me7aben.knack.ui.theme.KnackTheme
 import io.github.me7aben.knack.ui.theme.PaperCard
-import io.github.me7aben.knack.ui.theme.SectionLabel
 import io.github.me7aben.knack.ui.theme.drawShield
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -89,8 +81,6 @@ data class KitCard(
     val fromTeacher: Boolean = false,
 )
 
-private val CardMinWidth = 150.dp
-
 /**
  * The home screen: kits laid on the cutting mat as paper cards, each with Practice and Exam, and
  * the optional way into a live class. Stateless: the caller passes [kits] and handles the clicks.
@@ -116,59 +106,55 @@ fun CatalogScreen(
     onThoughtDismiss: () -> Unit = {},
 ) {
     CuttingMat(modifier.fillMaxSize()) {
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(CardMinWidth),
-            modifier = Modifier.fillMaxSize().safeContentPadding().padding(horizontal = Bench.Gutter),
-            horizontalArrangement = Arrangement.spacedBy(KitGap),
-            verticalArrangement = Arrangement.spacedBy(KitGap),
-        ) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Header(streakDays, onJoinLive, liveClass, barAction)
-            }
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                SectionLabel(stringResource(Res.string.catalog_kits), Modifier.padding(top = 4.dp))
-            }
-            notice?.let { item(span = { GridItemSpan(maxLineSpan) }) { it() } }
-            if (kits.isEmpty()) {
-                item(span = { GridItemSpan(maxLineSpan) }) { EmptyCatalog() }
-            }
-            items(kits, key = { it.id }) { kit ->
-                KitCardView(kit, onPractice = { onPractice(kit) }, onExam = { onExam(kit) })
-            }
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Text(
-                    stringResource(Res.string.catalog_offline),
-                    style = KnackTheme.type.help,
-                    color = KnackTheme.bench.help,
-                    modifier = Modifier.padding(top = 4.dp, bottom = Bench.BuddySize + Bench.Gutter),
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            // A wide screen (tablet, desktop window, XR panel) gets two panes instead of a stretched phone.
+            if (maxWidth >= WideCatalogMinWidth) {
+                WideCatalog(
+                    kits,
+                    onPractice,
+                    onExam,
+                    onJoinLive,
+                    streakDays,
+                    buddy,
+                    liveClass,
+                    showBuddy,
+                    barAction,
+                    notice,
+                    thought,
+                    onThoughtDismiss,
                 )
+                return@BoxWithConstraints
             }
-        }
-        // No belly sign here: signs answer engine events, and nothing happened yet.
-        // The open join card needs the corner, so the buddy steps aside.
-        if (showBuddy && liveClass == null) {
-            // The thought sits beside the buddy, in the space kept free under the kits, so it never covers a button.
-            Row(
-                Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(start = Bench.Gutter, end = Bench.BuddyEnd, bottom = Bench.BuddyBottom),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                thought?.let {
-                    BuddyThought(
-                        it,
-                        onThoughtDismiss,
-                        Modifier.weight(1f, fill = false).padding(end = 4.dp).testTag("catalog-thought"),
-                    )
-                }
-                BenchBuddy(buddy, Modifier.size(Bench.BuddySize).testTag("catalog-buddy"), belly = null)
+            // On a tablet held upright the phone layout is centered, with larger cards.
+            PhoneCatalog(
+                kits,
+                onPractice,
+                onExam,
+                onJoinLive,
+                streakDays,
+                liveClass,
+                barAction,
+                notice,
+                roomy = maxWidth >= RoomyCatalogMinWidth,
+            )
+            // No belly sign here: signs answer engine events, and nothing happened yet.
+            // The open join card needs the corner, so the buddy steps aside.
+            if (showBuddy && liveClass == null) {
+                BuddyWithThought(
+                    buddy,
+                    thought,
+                    onThoughtDismiss,
+                    Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(start = Bench.Gutter, end = Bench.BuddyEnd, bottom = Bench.BuddyBottom),
+                )
             }
         }
     }
 }
 
 @Composable
-private fun Header(
+internal fun Header(
     streakDays: Int?,
     onJoinLive: () -> Unit,
     liveClass: (@Composable () -> Unit)?,
@@ -237,16 +223,18 @@ private fun JoinLiveTicket(onClick: () -> Unit) {
 }
 
 @Composable
-private fun KitCardView(
+internal fun KitCardView(
     kit: KitCard,
     onPractice: () -> Unit,
     onExam: () -> Unit,
+    artHeight: Dp = KitArtHeight,
+    titleLines: Int = 3,
 ) {
     val bench = KnackTheme.bench
     PaperCard(Modifier.fillMaxWidth().testTag("kit-${kit.id}"), shape = MaterialTheme.shapes.large) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Box {
-                Canvas(Modifier.fillMaxWidth().height(KitArtHeight)) {
+                Canvas(Modifier.fillMaxWidth().height(artHeight)) {
                     when (kit.art) {
                         KitArt.Connector -> drawConnectorArt(bench)
                         KitArt.Breadboard -> drawBreadboardArt(bench)
@@ -267,8 +255,8 @@ private fun KitCardView(
                 style = KnackTheme.type.captionBold,
                 color = bench.onPaper,
                 // Three lines fit the longest Spanish titles; the same minimum keeps the cards of a row level.
-                minLines = 3,
-                maxLines = 3,
+                minLines = titleLines,
+                maxLines = titleLines,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 2.dp),
             )
@@ -282,7 +270,7 @@ private fun KitCardView(
 }
 
 @Composable
-private fun EmptyCatalog() {
+internal fun EmptyCatalog() {
     PaperCard(Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
         Box(Modifier.padding(20.dp)) {
             Text(stringResource(Res.string.catalog_empty), style = KnackTheme.type.body)
@@ -314,7 +302,7 @@ private fun CardButton(
 }
 
 private const val APP_NAME = "Knack"
-private val KitGap = 12.dp
+internal val KitGap = 12.dp
 private val KitArtHeight = 70.dp
 
 /** How many steps the kit has and, when any, how many are critical. */

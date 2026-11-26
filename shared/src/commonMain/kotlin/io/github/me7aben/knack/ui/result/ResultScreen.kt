@@ -76,7 +76,7 @@ import io.github.me7aben.knack.ui.theme.drawShield
 import io.github.me7aben.knack.ui.theme.drawWarningTriangle
 import org.jetbrains.compose.resources.stringResource
 
-private const val TAG_TILT_DEGREES = -3f
+internal const val TAG_TILT_DEGREES = -3f
 private val PassedInk = Color(0xFF1E7A46)
 
 /**
@@ -94,6 +94,7 @@ fun ResultScreen(
     modifier: Modifier = Modifier,
     scale: GradeScale = GradeScale.Twenty,
     criticalNote: CriticalNote? = null,
+    drillNumber: Int? = null,
 ) {
     val critical = score.criticalErrors > 0
     val buddy =
@@ -116,9 +117,23 @@ fun ResultScreen(
                     .padding(start = Bench.Gutter, end = Bench.Gutter, top = Bench.Gutter, bottom = Bench.Gutter),
             ) {
                 ResultHeader(procedureTitle, onBack)
-                InspectionTag(score, scale, Modifier.align(Alignment.CenterHorizontally).padding(top = 18.dp))
+                val tagPosition = Modifier.align(Alignment.CenterHorizontally).padding(top = 18.dp)
+                // A one-step drill is not an attempt: it gets no grade, only the step it practiced.
+                if (drillNumber !=
+                    null
+                ) {
+                    DrillTag(drillNumber, tagPosition)
+                } else {
+                    InspectionTag(score, scale, tagPosition)
+                }
                 Box(Modifier.padding(top = 20.dp)) {
-                    if (note != null) CriticalWhatHappened(note) else History(score, stepTitles)
+                    if (note !=
+                        null
+                    ) {
+                        CriticalWhatHappened(note)
+                    } else {
+                        History(score, stepTitles, firstNumber = drillNumber ?: 1)
+                    }
                 }
             }
             ResultBar(buddy, note, onPracticeAgain, onBack)
@@ -149,7 +164,7 @@ private fun ResultHeader(
 
 /** The buddy in the bottom bar: big enough to read its mood, small enough to leave the steps room. */
 private val BarBuddySize = 104.dp
-private val TagWidth = 260.dp
+internal val TagWidth = 260.dp
 
 /**
  * What went wrong on the critical step of an exam. With it, the result explains that step instead
@@ -257,13 +272,18 @@ private fun gradeText(grade: String): AnnotatedString {
 private fun History(
     score: Score,
     stepTitles: List<String>,
+    firstNumber: Int = 1,
 ) {
     BenchPanel(Modifier.widthIn(max = 640.dp).fillMaxWidth()) {
         Column {
             SectionLabel(stringResource(Res.string.result_history), Modifier.padding(bottom = 4.dp))
             score.steps.forEachIndexed { i, step ->
                 if (i > 0) HorizontalDivider(color = KnackTheme.bench.title.copy(alpha = 0.1f))
-                StepRow(i + 1, stepTitles.getOrNull(i) ?: stringResource(Res.string.result_step, i + 1), step)
+                StepRow(
+                    firstNumber + i,
+                    stepTitles.getOrNull(i) ?: stringResource(Res.string.result_step, firstNumber + i),
+                    step,
+                )
             }
         }
     }

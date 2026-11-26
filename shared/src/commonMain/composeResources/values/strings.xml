@@ -51,8 +51,10 @@
     <string name="result_passed">Passed</string>
     <string name="result_not_passed">Not passed</string>
     <string name="result_critical_failed">Critical step failed</string>
-    <string name="result_critical_explain">A critical mistake ends the attempt. No grade is recorded.</string>
+    <string name="result_critical_explain">A critical mistake fails the attempt. No grade is recorded.</string>
     <string name="result_history">How it went</string>
+    <string name="result_drill_title">Step %1$d practiced</string>
+    <string name="result_drill_note">Practicing one step doesn't count as an attempt.</string>
     <string name="result_step">Step %1$d</string>
     <string name="result_wrong">Mistake</string>
     <string name="result_hint">Hint</string>
@@ -169,6 +171,7 @@
     <string name="mistake_too_high">The value is too high</string>
     <string name="mistake_do_items">Fix the parts marked in orange, then tap Check again.</string>
     <string name="mistake_do_value">Turn the dial again, then tap Check.</string>
+    <string name="mistake_do_ruler">Slide the cutter again, then tap Check.</string>
     <string name="mistake_do_tap">Look at the picture again and tap another spot.</string>
     <string name="mistake_do_hold">Squeeze again and let go when the needle is in the green window.</string>
     <string name="critical_title">Critical step</string>
