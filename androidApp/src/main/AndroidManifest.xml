@@ -19,7 +19,8 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTask">
             <!-- On XR headsets, open in full space so the spatial panel shows right away. -->
             <property
                 android:name="android.window.PROPERTY_XR_ACTIVITY_START_MODE"
@@ -27,6 +28,15 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- The teacher's QR code: knack://live?host=…&port=…&room=… opens the join card. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="live"
+                    android:scheme="knack" />
             </intent-filter>
         </activity>
     </application>

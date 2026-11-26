@@ -192,7 +192,7 @@ private fun CheckView(check: DraftCheck) {
                 SectionLabel(pluralStringResource(Res.plurals.editor_problems, check.errors.size, check.errors.size))
                 check.errors.take(SHOWN_PROBLEMS).forEach { error ->
                     Text(
-                        listOfNotNull(error.stepId, error.message).joinToString(" · "),
+                        listOfNotNull(error.stepId, error.localized()).joinToString(" · "),
                         style = KnackTheme.type.small,
                         color = KnackTheme.feedback.mistake,
                     )

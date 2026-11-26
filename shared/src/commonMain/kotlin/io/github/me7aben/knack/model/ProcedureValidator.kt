@@ -2,10 +2,69 @@ package io.github.me7aben.knack.model
 
 import kotlin.jvm.JvmName
 
-/** A problem found in a procedure, with the step it belongs to (null for the whole procedure). */
+/**
+ * What is wrong with a procedure, as a stable code. The UI words it in the app's language from the
+ * code and [ValidationError.args]; the English [ValidationError.message] is for logs and tests.
+ */
+enum class ValidationCode {
+    /** args: found version, expected version. */
+    UnsupportedSchema,
+    NoSteps,
+
+    /** args: the repeated ids, comma-separated. */
+    DuplicateStepIds,
+    OrderNotPermutation,
+
+    /** args: step type (as in the JSON), scene, known scenes comma-separated. */
+    UnknownScene,
+
+    /** args: scene, slots needed, items found. */
+    SceneItemCount,
+    NoCorrectZone,
+
+    /** args: the unknown ids, comma-separated. */
+    UnknownZoneIds,
+
+    /** args: the pieces without a target, comma-separated. */
+    UnplacedPieces,
+
+    /** args: the unknown ids, comma-separated. */
+    UnknownPieceIds,
+
+    /** args: the unknown ids, comma-separated. */
+    UnknownTargetIds,
+    MinNotBelowMax,
+
+    /** args: target, min, max. */
+    TargetOutOfRange,
+    NegativeTolerance,
+    FillNotPositive,
+    WindowOutsideGauge,
+    WindowStartNotBelowEnd,
+    EmptyChecklist,
+
+    /** args: file name, the decoder's own (English) reason. */
+    UnreadableFile,
+
+    /** args: images folder, path. */
+    ImageOutsideFolder,
+
+    /** args: path. */
+    MissingImage,
+
+    /** No code: only [ValidationError.message] says what happened. */
+    Other,
+}
+
+/**
+ * A problem found in a procedure, with the step it belongs to (null for the whole procedure), its
+ * [code] and the [args] that fill the code's text.
+ */
 data class ValidationError(
     val stepId: String?,
     val message: String,
+    val code: ValidationCode = ValidationCode.Other,
+    val args: List<String> = emptyList(),
 )
 
 /**
@@ -34,102 +93,158 @@ object ProcedureValidator {
                     ValidationError(
                         null,
                         "schemaVersion $found is not supported (expected ${Procedure.SCHEMA_VERSION})",
+                        ValidationCode.UnsupportedSchema,
+                        listOf(found.toString(), Procedure.SCHEMA_VERSION.toString()),
                     ),
                 )
             }
-            if (procedure.steps.isEmpty()) add(ValidationError(null, "the procedure has no steps"))
+            if (procedure.steps.isEmpty()) {
+                add(ValidationError(null, "the procedure has no steps", ValidationCode.NoSteps))
+            }
             val duplicates =
                 procedure.steps
                     .groupingBy { it.id }
                     .eachCount()
                     .filterValues { it > 1 }
                     .keys
-            if (duplicates.isNotEmpty()) add(ValidationError(null, "duplicate step ids: ${duplicates.joinToString()}"))
-            procedure.steps.forEach { step -> stepProblem(step)?.let { add(ValidationError(step.id, it)) } }
+            if (duplicates.isNotEmpty()) {
+                val ids = duplicates.joinToString()
+                add(ValidationError(null, "duplicate step ids: $ids", ValidationCode.DuplicateStepIds, listOf(ids)))
+            }
+            procedure.steps.forEach { step ->
+                stepProblem(step)?.let { add(ValidationError(step.id, it.message, it.code, it.args)) }
+            }
         }
 
+    /** A problem of one step: its code, the English text and the code's arguments. */
+    private class Issue(
+        val code: ValidationCode,
+        val message: String,
+        vararg args: String,
+    ) {
+        val args: List<String> = args.toList()
+
+        companion object {
+            /** An issue whose one argument is a list of ids, as in "unknown zone ids: a, b". */
+            fun ofIds(
+                code: ValidationCode,
+                what: String,
+                ids: Collection<String>,
+            ): Issue = ids.joinToString().let { Issue(code, "$what: $it", it) }
+        }
+    }
+
     /** The first problem of [step], or null if it is fine. One message per step keeps reports short. */
-    private fun stepProblem(step: Step): String? =
+    private fun stepProblem(step: Step): Issue? =
         when (step) {
             is Step.Order -> orderProblem(step)
             is Step.TapZone ->
-                answersProblem(step.correctZoneIds, step.zones.ids(), "zone")
-                    ?: sceneProblem(step.scene, "a tap-zone", Scenes.forTapZone)
-            is Step.TapSequence -> answersProblem(step.correctSequence, step.zones.ids(), "zone")
+                zonesProblem(step.correctZoneIds, step.zones.ids())
+                    ?: sceneProblem(step.scene, "tapZone", Scenes.forTapZone)
+            is Step.TapSequence -> zonesProblem(step.correctSequence, step.zones.ids())
             is Step.DragToTarget ->
                 placementProblem(step)
-                    ?: sceneProblem(step.scene, "a drag-to-target", Scenes.forDragToTarget)
+                    ?: sceneProblem(step.scene, "dragToTarget", Scenes.forDragToTarget)
             is Step.SetValue -> valueProblem(step)
             is Step.Hold -> holdProblem(step)
-            is Step.Checklist -> if (step.items.isEmpty()) "the checklist has no items" else null
+            is Step.Checklist ->
+                if (step.items.isEmpty()) Issue(ValidationCode.EmptyChecklist, "the checklist has no items") else null
         }
 
-    private fun orderProblem(step: Step.Order): String? =
+    private fun orderProblem(step: Step.Order): Issue? =
         when {
             step.correctOrder.sorted() != step.items.map { it.id }.sorted() ->
-                "correctOrder must list every item exactly once"
-            step.scene != null && step.scene !in Scenes.forOrder ->
-                unknownScene(
-                    step.scene,
-                    "an order",
-                    Scenes.forOrder,
-                )
+                Issue(ValidationCode.OrderNotPermutation, "correctOrder must list every item exactly once")
+            step.scene != null && step.scene !in Scenes.forOrder -> unknownScene(step.scene, "order", Scenes.forOrder)
             step.scene == Scenes.RJ45_PLUG && step.items.size != Scenes.RJ45_PLUG_SLOTS ->
-                "scene ${Scenes.RJ45_PLUG} needs ${Scenes.RJ45_PLUG_SLOTS} items, found ${step.items.size}"
+                Issue(
+                    ValidationCode.SceneItemCount,
+                    "scene ${Scenes.RJ45_PLUG} needs ${Scenes.RJ45_PLUG_SLOTS} items, found ${step.items.size}",
+                    Scenes.RJ45_PLUG,
+                    Scenes.RJ45_PLUG_SLOTS.toString(),
+                    step.items.size.toString(),
+                )
             else -> null
         }
 
     private fun sceneProblem(
         scene: String?,
-        stepKind: String,
+        stepType: String,
         known: Set<String>,
-    ): String? = if (scene != null && scene !in known) unknownScene(scene, stepKind, known) else null
+    ): Issue? = if (scene != null && scene !in known) unknownScene(scene, stepType, known) else null
 
     private fun unknownScene(
         scene: String,
-        stepKind: String,
+        stepType: String,
         known: Set<String>,
-    ) = "unknown scene for $stepKind step: $scene (known: ${known.joinToString()})"
+    ): Issue {
+        val names = known.joinToString()
+        return Issue(
+            ValidationCode.UnknownScene,
+            "unknown scene for a $stepType step: $scene (known: $names)",
+            stepType,
+            scene,
+            names,
+        )
+    }
 
-    private fun answersProblem(
+    private fun zonesProblem(
         answers: Collection<String>,
         known: Set<String>,
-        what: String,
-    ): String? {
+    ): Issue? {
         val unknown = answers.filterNot { it in known }
         return when {
-            answers.isEmpty() -> "there is no correct $what"
-            unknown.isNotEmpty() -> "unknown $what ids: ${unknown.joinToString()}"
+            answers.isEmpty() -> Issue(ValidationCode.NoCorrectZone, "there is no correct zone")
+            unknown.isNotEmpty() -> Issue.ofIds(ValidationCode.UnknownZoneIds, "unknown zone ids", unknown)
             else -> null
         }
     }
 
-    private fun placementProblem(step: Step.DragToTarget): String? {
+    private fun placementProblem(step: Step.DragToTarget): Issue? {
         val unplaced = step.pieces.ids() - step.placement.keys
         val unknownPieces = step.placement.keys - step.pieces.ids()
         val unknownTargets = step.placement.values.toSet() - step.targets.ids()
         return when {
-            unplaced.isNotEmpty() -> "pieces without a target: ${unplaced.joinToString()}"
-            unknownPieces.isNotEmpty() -> "unknown piece ids: ${unknownPieces.joinToString()}"
-            unknownTargets.isNotEmpty() -> "unknown target ids: ${unknownTargets.joinToString()}"
+            unplaced.isNotEmpty() -> Issue.ofIds(ValidationCode.UnplacedPieces, "pieces without a target", unplaced)
+            unknownPieces.isNotEmpty() ->
+                Issue.ofIds(
+                    ValidationCode.UnknownPieceIds,
+                    "unknown piece ids",
+                    unknownPieces,
+                )
+            unknownTargets.isNotEmpty() ->
+                Issue.ofIds(
+                    ValidationCode.UnknownTargetIds,
+                    "unknown target ids",
+                    unknownTargets,
+                )
             else -> null
         }
     }
 
-    private fun valueProblem(step: Step.SetValue): String? =
+    private fun valueProblem(step: Step.SetValue): Issue? =
         when {
-            step.min >= step.max -> "min must be lower than max"
-            step.target !in step.min..step.max -> "target ${step.target} is outside ${step.min}..${step.max}"
-            step.tolerance < 0 -> "tolerance cannot be negative"
-            else -> sceneProblem(step.scene, "a set-value", Scenes.forSetValue)
+            step.min >= step.max -> Issue(ValidationCode.MinNotBelowMax, "min must be lower than max")
+            step.target !in step.min..step.max ->
+                Issue(
+                    ValidationCode.TargetOutOfRange,
+                    "target ${step.target} is outside ${step.min}..${step.max}",
+                    step.target.toString(),
+                    step.min.toString(),
+                    step.max.toString(),
+                )
+            step.tolerance < 0 -> Issue(ValidationCode.NegativeTolerance, "tolerance cannot be negative")
+            else -> sceneProblem(step.scene, "setValue", Scenes.forSetValue)
         }
 
-    private fun holdProblem(step: Step.Hold): String? =
+    private fun holdProblem(step: Step.Hold): Issue? =
         when {
-            step.fillMillis <= 0 -> "fillMillis must be positive"
-            step.windowStart < 0f || step.windowEnd > 1f -> "the release window must be inside 0..1"
-            step.windowStart >= step.windowEnd -> "windowStart must be lower than windowEnd"
-            step.scene != null && step.scene !in Scenes.forHold -> unknownScene(step.scene, "a hold", Scenes.forHold)
+            step.fillMillis <= 0 -> Issue(ValidationCode.FillNotPositive, "fillMillis must be positive")
+            step.windowStart < 0f || step.windowEnd > 1f ->
+                Issue(ValidationCode.WindowOutsideGauge, "the release window must be inside 0..1")
+            step.windowStart >= step.windowEnd ->
+                Issue(ValidationCode.WindowStartNotBelowEnd, "windowStart must be lower than windowEnd")
+            step.scene != null && step.scene !in Scenes.forHold -> unknownScene(step.scene, "hold", Scenes.forHold)
             else -> null
         }
 

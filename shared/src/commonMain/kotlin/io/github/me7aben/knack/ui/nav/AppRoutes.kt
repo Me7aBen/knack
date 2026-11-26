@@ -24,6 +24,7 @@ import io.github.me7aben.knack.resources.kit_loading
 import io.github.me7aben.knack.scoring.GradeScale
 import io.github.me7aben.knack.scoring.Scoring
 import io.github.me7aben.knack.ui.catalog.KitCard
+import io.github.me7aben.knack.ui.editor.localized
 import io.github.me7aben.knack.ui.feedback.rememberFeedback
 import io.github.me7aben.knack.ui.kit.KitState
 import io.github.me7aben.knack.ui.kit.isFromTeacher
@@ -66,7 +67,7 @@ fun KitNotices(kits: List<KitState>?) {
                 Text(stringResource(Res.string.kit_broken_title, broken.kit.folder), style = KnackTheme.type.bodyBold)
                 broken.errors.forEach { error ->
                     Text(
-                        stringResource(Res.string.kit_broken_error, error.stepId ?: "—", error.message),
+                        stringResource(Res.string.kit_broken_error, error.stepId ?: "—", error.localized()),
                         style = KnackTheme.type.help,
                         color = bench.help,
                     )

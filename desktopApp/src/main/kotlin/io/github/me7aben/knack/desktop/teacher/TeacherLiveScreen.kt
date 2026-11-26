@@ -1,6 +1,7 @@
 package io.github.me7aben.knack.desktop.teacher
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -12,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.desktop.live.LiveServer
 import io.github.me7aben.knack.desktop.live.Participant
 import io.github.me7aben.knack.desktop.live.localNetworkAddresses
@@ -28,6 +30,7 @@ import io.github.me7aben.knack.ui.live.ClassCloseScreen
 import io.github.me7aben.knack.ui.live.ClassControls
 import io.github.me7aben.knack.ui.live.ClassKit
 import io.github.me7aben.knack.ui.live.ClassTexts
+import io.github.me7aben.knack.ui.live.GradeScalePicker
 import io.github.me7aben.knack.ui.live.LiveRoomPanel
 import io.github.me7aben.knack.ui.live.RoomParticipant
 import io.github.me7aben.knack.ui.theme.KnackTheme
@@ -40,7 +43,8 @@ import java.io.IOException
  * phone, follows each bench, then ends the class to see the grades and export them for the LMS.
  * The kits are the bundled ones plus the teacher's own from [folder], which phones download from
  * the room. [exportFolder] gives the folder for a procedure id; tests pass a temporary one, and
- * their own [newServer] (given the catalog to serve) on a free port.
+ * their own [newServer] (given the catalog to serve) on a free port. Grades show in [scale] until the
+ * teacher picks another one in the room or at the end; the exported files do not depend on it.
  */
 @Composable
 fun TeacherLiveScreen(
@@ -55,6 +59,7 @@ fun TeacherLiveScreen(
     var port by remember { mutableStateOf<Int?>(null) }
     var bundled by remember { mutableStateOf<List<Procedure>>(emptyList()) }
     var closed by remember { mutableStateOf(false) }
+    var chosenScale by remember(scale) { mutableStateOf(scale) }
     val results by server.liveClass.results.collectAsState()
     val current by server.liveClass.current.collectAsState()
 
@@ -83,9 +88,16 @@ fun TeacherLiveScreen(
             val shownId = current?.procedureId ?: results.lastOrNull()?.record?.procedureId
             val procedure = kits.firstOrNull { it.id == shownId }
             if (closed && procedure != null) {
-                ClassEnd(server, procedure, results, scale, exportFolder, onNewClass = { closed = false })
+                ClassEnd(
+                    server,
+                    procedure,
+                    results,
+                    ScaleChoice(chosenScale) { chosenScale = it },
+                    exportFolder,
+                    onNewClass = { closed = false },
+                )
             } else {
-                Room(server, port, kits, onEnd = { closed = true })
+                Room(server, port, kits, ScaleChoice(chosenScale) { chosenScale = it }, onEnd = { closed = true })
             }
         }
     }
@@ -97,6 +109,7 @@ private fun Room(
     server: LiveServer,
     port: Int?,
     kits: List<Procedure>,
+    scale: ScaleChoice,
     onEnd: () -> Unit,
 ) {
     val address = remember { localNetworkAddresses().firstOrNull() }
@@ -115,7 +128,9 @@ private fun Room(
         participants = participants.map { it.toRoomParticipant() },
         log = log,
         onPingAll = server::pingAll,
+        scale = scale.current,
         controls = {
+            GradeScalePicker(scale.current, scale.onChange, Modifier.padding(end = 8.dp))
             ClassControls(
                 kits = classKits,
                 selected = chosen,
@@ -142,7 +157,7 @@ private fun ClassEnd(
     server: LiveServer,
     procedure: Procedure,
     results: List<ClassResult>,
-    scale: GradeScale,
+    scale: ScaleChoice,
     exportFolder: (String) -> File,
     onNewClass: () -> Unit,
 ) {
@@ -151,7 +166,8 @@ private fun ClassEnd(
         classTitle = ClassTexts.classTitle(server.room.digits),
         procedure = procedure,
         summary = ClassSummary.of(results.map { it.record }, procedure),
-        scale = scale,
+        scale = scale.current,
+        onScaleChange = scale.onChange,
         onExport = {
             export =
                 try {
@@ -169,6 +185,12 @@ private fun ClassEnd(
         note = export?.fold({ ClassTexts.exported(it.path) }, { ClassTexts.exportFailed(it.message.orEmpty()) }),
     )
 }
+
+/** The grade scale on screen and how the teacher changes it. */
+private class ScaleChoice(
+    val current: GradeScale,
+    val onChange: (GradeScale) -> Unit,
+)
 
 private fun Participant.toRoomParticipant(): RoomParticipant =
     RoomParticipant(

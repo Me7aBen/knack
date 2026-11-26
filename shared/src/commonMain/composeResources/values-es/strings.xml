@@ -282,4 +282,26 @@
         <item quantity="one">%1$d problema por corregir</item>
         <item quantity="other">%1$d problemas por corregir</item>
     </plurals>
+    <string name="validation_unsupported_schema">schemaVersion %1$s no es compatible (se espera %2$s)</string>
+    <string name="validation_no_steps">El procedimiento no tiene pasos.</string>
+    <string name="validation_duplicate_step_ids">Ids de paso repetidos: %1$s</string>
+    <string name="validation_order_not_permutation">correctOrder debe nombrar cada elemento una sola vez.</string>
+    <string name="validation_unknown_scene">Escena desconocida para un paso %1$s: %2$s (conocidas: %3$s)</string>
+    <string name="validation_scene_item_count">La escena %1$s necesita %2$s elementos; hay %3$s.</string>
+    <string name="validation_no_correct_zone">No hay ninguna zona correcta.</string>
+    <string name="validation_unknown_zone_ids">Ids de zona desconocidos: %1$s</string>
+    <string name="validation_unplaced_pieces">Piezas sin destino: %1$s</string>
+    <string name="validation_unknown_piece_ids">Ids de pieza desconocidos: %1$s</string>
+    <string name="validation_unknown_target_ids">Ids de destino desconocidos: %1$s</string>
+    <string name="validation_min_not_below_max">min debe ser menor que max.</string>
+    <string name="validation_target_out_of_range">El objetivo %1$s está fuera de %2$s..%3$s.</string>
+    <string name="validation_negative_tolerance">tolerance no puede ser negativa.</string>
+    <string name="validation_fill_not_positive">fillMillis debe ser mayor que 0.</string>
+    <string name="validation_window_outside_gauge">La ventana para soltar debe estar dentro de 0..1.</string>
+    <string name="validation_window_start_not_below_end">windowStart debe ser menor que windowEnd.</string>
+    <string name="validation_empty_checklist">La lista de verificación no tiene elementos.</string>
+    <string name="validation_unreadable_file">No se puede leer %1$s: %2$s</string>
+    <string name="validation_image_outside_folder">Las imágenes deben estar dentro de %1$s: %2$s</string>
+    <string name="validation_missing_image">Falta la imagen: %1$s</string>
+    <string name="live_link_name">Ya tenemos los datos de la sala. Escribe tu nombre y únete.</string>
 </resources>

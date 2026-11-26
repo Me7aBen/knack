@@ -28,6 +28,8 @@ import io.github.me7aben.knack.history.rememberKitShelf
 import io.github.me7aben.knack.live.ClassProgress
 import io.github.me7aben.knack.live.ClassResult
 import io.github.me7aben.knack.live.ClassStart
+import io.github.me7aben.knack.live.IncomingLinks
+import io.github.me7aben.knack.live.JoinLink
 import io.github.me7aben.knack.live.LiveClient
 import io.github.me7aben.knack.live.LiveStatus
 import io.github.me7aben.knack.live.TeacherCatalog
@@ -55,6 +57,7 @@ import io.github.me7aben.knack.ui.kit.KitState
 import io.github.me7aben.knack.ui.kit.isFromTeacher
 import io.github.me7aben.knack.ui.kit.toKitState
 import io.github.me7aben.knack.ui.live.JoinLiveCard
+import io.github.me7aben.knack.ui.live.ReceiveJoinLinks
 import io.github.me7aben.knack.ui.nav.BackStack
 import io.github.me7aben.knack.ui.nav.KitNotices
 import io.github.me7aben.knack.ui.nav.PracticeRoute
@@ -110,6 +113,9 @@ fun App(
     DisposableEffect(liveClient) { onDispose { liveClient.leave() } }
     val sync = remember(shelf) { TeacherKitSync(TeacherCatalog(), shelf) { localNow().epochMillis } }
     FollowTheTeacher(liveClient, ready, backStack, sync)
+    // A join link that opened the app (the teacher's QR code) goes to the catalog's join card.
+    val incomingLink by IncomingLinks.pending.collectAsState()
+    LaunchedEffect(incomingLink) { if (incomingLink != null && backStack.current != Screen.Home) backStack.reset() }
     val streakSeen = remember { mutableStateOf<Pair<StreakNote, Int>?>(null) }
     ProvideAppLanguage(settings.language) {
         DailyReminder(settings, reminders)
@@ -183,7 +189,7 @@ private fun Attempt(
             save(record)
             liveClient.name?.let { name ->
                 val shared = record.copy(learner = name)
-                liveClient.send(ClassResult.of(state, shared).toEnvelope())
+                liveClient.sendResult(ClassResult.of(state, shared))
             }
         },
         onProgress = { state ->
@@ -191,6 +197,19 @@ private fun Attempt(
         },
     )
 }
+
+/** The join card on the catalog while [show], filled from [link] when a QR code opened the app. */
+private fun liveCard(
+    show: Boolean,
+    client: LiveClient,
+    link: JoinLink?,
+    onClose: () -> Unit,
+): (@Composable () -> Unit)? =
+    if (show) {
+        { JoinLiveCard(client, Modifier.widthIn(max = 520.dp), link, onClose) }
+    } else {
+        null
+    }
 
 /** The tabs: the catalog of bundled kits, progress and settings. */
 @Composable
@@ -208,6 +227,12 @@ private fun Home(
     val settings = app.settings
     var tab by tabState
     var showLive by remember { mutableStateOf(false) }
+    var joinLink by remember { mutableStateOf<JoinLink?>(null) }
+    ReceiveJoinLinks {
+        tab = Tab.Practice
+        showLive = true
+        joinLink = it
+    }
     val ready = kits.orEmpty().filterIsInstance<KitState.Ready>()
     // Null until the database answers, so the buddy never comments on an empty history by mistake.
     val attempts by history.attempts.collectAsState(initial = null)
@@ -227,10 +252,9 @@ private fun Home(
                     barAction = { SoundToggle(soundMuted, setSoundMuted) },
                     // Optional: practice never depends on the teacher's server.
                     liveClass =
-                        if (showLive) {
-                            { JoinLiveCard(liveClient, Modifier.widthIn(max = 520.dp), onClose = { showLive = false }) }
-                        } else {
-                            null
+                        liveCard(showLive, liveClient, joinLink) {
+                            showLive = false
+                            joinLink = null
                         },
                     notice = { KitNotices(kits) },
                     streakDays = summary?.streakDays?.takeIf { it > 0 },

@@ -19,7 +19,9 @@ private const val TEACH_NOTES = 3
 
 /**
  * The end of a live class from what the phones sent: [summary] of [procedure], worded in the app's
- * language with grades in [scale]. [note] is a line under the title, e.g. where the export went.
+ * language with grades (each learner's and the average) in [scale], the teacher's choice; with
+ * [onScaleChange] the teacher can switch it here. Exports keep their own format. [note] is a line
+ * under the title, e.g. where the export went.
  */
 @Composable
 fun ClassCloseScreen(
@@ -31,6 +33,7 @@ fun ClassCloseScreen(
     onNewClass: () -> Unit,
     modifier: Modifier = Modifier,
     note: String? = null,
+    onScaleChange: ((GradeScale) -> Unit)? = null,
 ) {
     val language = contentLanguage()
     val stepTitle = { index: Int ->
@@ -72,6 +75,7 @@ fun ClassCloseScreen(
         onNewClass = onNewClass,
         modifier = modifier,
         note = note,
+        scaleControl = onScaleChange?.let { change -> { GradeScalePicker(scale, change) } },
     )
 }
 

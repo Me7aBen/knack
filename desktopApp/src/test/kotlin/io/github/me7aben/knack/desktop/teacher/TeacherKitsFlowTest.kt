@@ -5,6 +5,7 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -21,6 +22,7 @@ import io.github.me7aben.knack.results.ResultRecord
 import kotlinx.coroutines.flow.flowOf
 import java.io.File
 import java.nio.file.Files
+import java.util.Locale
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -70,6 +72,41 @@ class TeacherKitsFlowTest {
                 dir.deleteRecursively()
             }
         }
+
+    @Test
+    fun theEditorSaysWhatToFixInSpanishToo() {
+        val default = Locale.getDefault()
+        Locale.setDefault(Locale.forLanguageTag("es"))
+        try {
+            runDesktopComposeUiTest(width = 1280, height = 760) {
+                val dir = Files.createTempDirectory("knack-kits").toFile()
+                try {
+                    setContent { KitEditorScreen(TeacherKitFolder(dir)) }
+                    waitForTag("editor-check")
+                    onNodeWithTag("editor-text").performTextReplacement(
+                        KitDraft.template
+                            .replace(
+                                "\"correctOrder\": [\"measure\", \"mark\", \"cut\"]",
+                                "\"correctOrder\": [\"cut\"]",
+                            ).replace("\"max\": 24", "\"max\": 0"),
+                    )
+                    waitUntil(timeoutMillis = TIMEOUT_MILLIS) {
+                        onAllNodes(hasText("sequence · correctOrder debe nombrar cada elemento una sola vez."))
+                            .fetchSemanticsNodes()
+                            .isNotEmpty()
+                    }
+                    assertTrue(
+                        onAllNodes(hasText("voltage · min debe ser menor que max.")).fetchSemanticsNodes().isNotEmpty(),
+                    )
+                    save("editor-04-problems-es.png")
+                } finally {
+                    dir.deleteRecursively()
+                }
+            }
+        } finally {
+            Locale.setDefault(default)
+        }
+    }
 
     @Test
     fun aKitFromTheTeacherShowsInThePhoneCatalog() =

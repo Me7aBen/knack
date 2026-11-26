@@ -92,8 +92,8 @@ private val DeskPadding = 28.dp
 /**
  * The teacher's view of the live room, on the cutting mat: the room code on a paper ticket with the
  * QR code of the join link, how many phones joined, one bench card per student (with the round trip
- * of their last answer) and a short activity log. Pure UI: the server that feeds it lives in the
- * desktop app.
+ * of their last answer) and a short activity log, grades written in [scale]. Pure UI: the server
+ * that feeds it lives in the desktop app.
  */
 @Composable
 fun LiveRoomPanel(
@@ -104,6 +104,7 @@ fun LiveRoomPanel(
     log: List<RoomNote>,
     onPingAll: () -> Unit,
     modifier: Modifier = Modifier,
+    scale: GradeScale = GradeScale.Percent,
     controls: @Composable RowScope.() -> Unit = {},
 ) {
     val bench = KnackTheme.bench
@@ -120,7 +121,7 @@ fun LiveRoomPanel(
                         verticalArrangement = Arrangement.spacedBy(16.dp),
                         modifier = Modifier.weight(1f),
                     ) {
-                        items(participants, key = { it.id }) { BenchCard(it) }
+                        items(participants, key = { it.id }) { BenchCard(it, scale) }
                         item { EmptyBench(room, waiting = participants.isEmpty()) }
                     }
                 }
@@ -128,7 +129,7 @@ fun LiveRoomPanel(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SectionLabel(stringResource(Res.string.live_log))
                         log.takeLast(LOG_LINES).forEach {
-                            Text(it.text(), style = KnackTheme.type.small, color = bench.help)
+                            Text(it.text(scale), style = KnackTheme.type.small, color = bench.help)
                         }
                     }
                 }
@@ -235,12 +236,15 @@ private fun RoomTicket(
 
 /** One student's bench: their name, how their practice goes and the round trip of their last answer. */
 @Composable
-private fun BenchCard(participant: RoomParticipant) {
+private fun BenchCard(
+    participant: RoomParticipant,
+    scale: GradeScale,
+) {
     val bench = KnackTheme.bench
     PaperCard(Modifier.fillMaxWidth().height(96.dp).testTag("bench-${participant.name}")) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(participant.name, style = KnackTheme.type.bodyBold, color = bench.onPaper, maxLines = 1)
-            participant.progress?.let { BenchProgressLine(it) }
+            participant.progress?.let { BenchProgressLine(it, scale) }
             Text(
                 participant.roundTripMillis?.let { "$it ms" } ?: "—",
                 style = KnackTheme.type.small,
@@ -251,7 +255,10 @@ private fun BenchCard(participant: RoomParticipant) {
 }
 
 @Composable
-private fun BenchProgressLine(progress: BenchProgress) {
+private fun BenchProgressLine(
+    progress: BenchProgress,
+    scale: GradeScale,
+) {
     val bench = KnackTheme.bench
     val (text, color) =
         when (progress) {
@@ -262,7 +269,7 @@ private fun BenchProgressLine(progress: BenchProgress) {
                 if (progress.critical) {
                     stringResource(Res.string.bench_critical) to KnackTheme.feedback.mistake
                 } else {
-                    stringResource(Res.string.bench_finished, GradeScale.Percent.format(progress.percent)) to
+                    stringResource(Res.string.bench_finished, scale.format(progress.percent)) to
                         bench.brassShadow
                 }
         }

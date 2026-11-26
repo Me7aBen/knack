@@ -282,4 +282,26 @@
         <item quantity="one">%1$d problem to fix</item>
         <item quantity="other">%1$d problems to fix</item>
     </plurals>
+    <string name="validation_unsupported_schema">schemaVersion %1$s is not supported (expected %2$s)</string>
+    <string name="validation_no_steps">The procedure has no steps.</string>
+    <string name="validation_duplicate_step_ids">Repeated step ids: %1$s</string>
+    <string name="validation_order_not_permutation">correctOrder must list every item exactly once.</string>
+    <string name="validation_unknown_scene">Unknown scene for a %1$s step: %2$s (known: %3$s)</string>
+    <string name="validation_scene_item_count">The %1$s scene needs %2$s items; found %3$s.</string>
+    <string name="validation_no_correct_zone">There is no correct zone.</string>
+    <string name="validation_unknown_zone_ids">Unknown zone ids: %1$s</string>
+    <string name="validation_unplaced_pieces">Pieces without a target: %1$s</string>
+    <string name="validation_unknown_piece_ids">Unknown piece ids: %1$s</string>
+    <string name="validation_unknown_target_ids">Unknown target ids: %1$s</string>
+    <string name="validation_min_not_below_max">min must be lower than max.</string>
+    <string name="validation_target_out_of_range">The target %1$s is outside %2$s..%3$s.</string>
+    <string name="validation_negative_tolerance">tolerance cannot be negative.</string>
+    <string name="validation_fill_not_positive">fillMillis must be greater than 0.</string>
+    <string name="validation_window_outside_gauge">The release window must be inside 0..1.</string>
+    <string name="validation_window_start_not_below_end">windowStart must be lower than windowEnd.</string>
+    <string name="validation_empty_checklist">The checklist has no items.</string>
+    <string name="validation_unreadable_file">%1$s cannot be read: %2$s</string>
+    <string name="validation_image_outside_folder">Images must be inside %1$s: %2$s</string>
+    <string name="validation_missing_image">Missing image: %1$s</string>
+    <string name="live_link_name">The room details are filled in. Type your name and join.</string>
 </resources>

@@ -6,6 +6,17 @@
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Knack connects to your teacher's computer on this network for the optional live class. Practice works without it.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.github.me7aben.knack.live</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>knack</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

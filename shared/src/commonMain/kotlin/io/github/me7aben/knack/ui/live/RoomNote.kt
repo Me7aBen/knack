@@ -65,9 +65,9 @@ sealed interface RoomNote {
     ) : RoomNote
 }
 
-/** The note as a short sentence. */
+/** The note as a short sentence, with grades in [scale]. */
 @Composable
-fun RoomNote.text(): String =
+fun RoomNote.text(scale: GradeScale = GradeScale.Percent): String =
     when (this) {
         is RoomNote.Opened -> stringResource(Res.string.room_opened, room)
         RoomNote.Closed -> stringResource(Res.string.room_closed)
@@ -87,6 +87,6 @@ fun RoomNote.text(): String =
             if (critical) {
                 stringResource(Res.string.room_finished_critical, name)
             } else {
-                stringResource(Res.string.room_finished, name, GradeScale.Percent.format(percent))
+                stringResource(Res.string.room_finished, name, scale.format(percent))
             }
     }
