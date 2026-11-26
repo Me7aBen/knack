@@ -42,11 +42,13 @@ import io.github.me7aben.knack.resources.nav_practice
 import io.github.me7aben.knack.resources.nav_progress
 import io.github.me7aben.knack.resources.nav_settings
 import io.github.me7aben.knack.results.ResultRecord
+import io.github.me7aben.knack.scoring.GradeScale
 import io.github.me7aben.knack.ui.buddy.BuddyState
 import io.github.me7aben.knack.ui.buddy.Mood
 import io.github.me7aben.knack.ui.catalog.CatalogScreen
 import io.github.me7aben.knack.ui.feedback.ProvideFeedback
 import io.github.me7aben.knack.ui.feedback.SoundToggle
+import io.github.me7aben.knack.ui.feedback.rememberSettingsStore
 import io.github.me7aben.knack.ui.feedback.rememberSoundMuted
 import io.github.me7aben.knack.ui.kit.BundledKits
 import io.github.me7aben.knack.ui.kit.KitState
@@ -60,9 +62,15 @@ import io.github.me7aben.knack.ui.nav.ResultRoute
 import io.github.me7aben.knack.ui.nav.Screen
 import io.github.me7aben.knack.ui.nav.card
 import io.github.me7aben.knack.ui.system.AppSettings
+import io.github.me7aben.knack.ui.system.AppSettingsState
+import io.github.me7aben.knack.ui.system.DailyReminder
+import io.github.me7aben.knack.ui.system.FirstRunScreen
 import io.github.me7aben.knack.ui.system.KitProgress
 import io.github.me7aben.knack.ui.system.ProgressScreen
+import io.github.me7aben.knack.ui.system.ProvideAppLanguage
 import io.github.me7aben.knack.ui.system.SettingsScreen
+import io.github.me7aben.knack.ui.system.StoredSettings
+import io.github.me7aben.knack.ui.system.rememberReminderScheduler
 import io.github.me7aben.knack.ui.theme.BenchNavBar
 import io.github.me7aben.knack.ui.theme.KnackTheme
 import io.github.me7aben.knack.ui.theme.NavItem
@@ -85,12 +93,16 @@ fun App(
     history: AttemptHistory = rememberAttemptHistory(),
     shelf: KitShelf = rememberKitShelf(),
 ) {
-    val (soundMuted, setSoundMuted) = rememberSoundMuted()
+    val store = rememberSettingsStore()
+    val (soundMuted, setSoundMuted) = rememberSoundMuted(store)
+    val reminders = rememberReminderScheduler()
+    val app = remember(store, reminders) { AppSettingsState(StoredSettings(store), reminders) }
+    val settings = app.settings
     val backStack = remember { BackStack() }
+    // Above the language switch, so changing the language keeps the open tab.
+    val tab = rememberSaveable { mutableStateOf(Tab.Practice) }
     // Lives as long as the app, so a save outlives the practice screen that asked for it.
     val appScope = rememberCoroutineScope()
-    // Kept for this run only; nothing in the app stores settings yet.
-    var settings by remember { mutableStateOf(AppSettings()) }
     val kits = rememberKits(shelf)
     val ready = kits.orEmpty().filterIsInstance<KitState.Ready>()
     // The live class outlives the screens: joining in the catalog stays joined during a practice.
@@ -99,60 +111,93 @@ fun App(
     val sync = remember(shelf) { TeacherKitSync(TeacherCatalog(), shelf) { localNow().epochMillis } }
     FollowTheTeacher(liveClient, ready, backStack, sync)
     val streakSeen = remember { mutableStateOf<Pair<StreakNote, Int>?>(null) }
-    KnackTheme {
-        ProvideFeedback(muted = soundMuted, vibrate = settings.vibration) {
-            when (val screen = backStack.current) {
-                Screen.Home ->
-                    Home(
-                        kits,
-                        settings,
-                        { settings = it },
-                        soundMuted,
-                        setSoundMuted,
-                        backStack,
-                        history,
-                        liveClient,
-                        streakSeen,
-                    )
-                is Screen.Practice -> {
-                    val kit = ready.firstOrNull { it.kit.id == screen.kitId }
-                    if (kit == null) {
-                        LaunchedEffect(screen) { backStack.reset() }
-                    } else {
-                        PracticeRoute(
-                            screen,
-                            kit,
-                            soundMuted,
-                            setSoundMuted,
-                            backStack,
-                            onFinished = { state ->
-                                // A one-step drill is not an attempt: it neither counts nor goes to the teacher.
-                                if (screen.onlyStep != null) return@PracticeRoute
-                                val record = ResultRecord.from(state, LOCAL_LEARNER, settings.gradeScale)
-                                appScope.launch { history.save(record, localNow()) }
-                                liveClient.name?.let { name ->
-                                    val shared = record.copy(learner = name)
-                                    liveClient.send(ClassResult.of(state, shared).toEnvelope())
-                                }
-                            },
-                            onProgress = { state ->
-                                if (liveClient.name != null) liveClient.send(ClassProgress.of(state).toEnvelope())
-                            },
-                        )
+    ProvideAppLanguage(settings.language) {
+        DailyReminder(settings, reminders)
+        KnackTheme {
+            ProvideFeedback(muted = soundMuted, vibrate = settings.vibration) {
+                if (!app.firstRunDone) {
+                    FirstRunScreen(onStart = app::finishFirstRun)
+                } else {
+                    when (val screen = backStack.current) {
+                        Screen.Home ->
+                            Home(
+                                kits,
+                                tab,
+                                app,
+                                soundMuted,
+                                setSoundMuted,
+                                backStack,
+                                history,
+                                liveClient,
+                                streakSeen,
+                            )
+                        is Screen.Practice ->
+                            Attempt(
+                                screen,
+                                ready,
+                                soundMuted,
+                                setSoundMuted,
+                                backStack,
+                                settings.gradeScale,
+                                liveClient,
+                            ) {
+                                appScope.launch { history.save(it, localNow()) }
+                            }
+                        is Screen.Result -> ResultRoute(screen, settings.gradeScale, backStack)
                     }
                 }
-                is Screen.Result -> ResultRoute(screen, settings.gradeScale, backStack)
             }
         }
     }
+}
+
+/**
+ * A practice of one kit. A finished attempt goes to [save] and, in a live class, to the teacher;
+ * a one-step drill does neither.
+ */
+@Composable
+private fun Attempt(
+    screen: Screen.Practice,
+    ready: List<KitState.Ready>,
+    soundMuted: Boolean,
+    setSoundMuted: (Boolean) -> Unit,
+    backStack: BackStack,
+    gradeScale: GradeScale,
+    liveClient: LiveClient,
+    save: (ResultRecord) -> Unit,
+) {
+    val kit = ready.firstOrNull { it.kit.id == screen.kitId }
+    if (kit == null) {
+        LaunchedEffect(screen) { backStack.reset() }
+        return
+    }
+    PracticeRoute(
+        screen,
+        kit,
+        soundMuted,
+        setSoundMuted,
+        backStack,
+        onFinished = { state ->
+            if (screen.onlyStep != null) return@PracticeRoute
+            val record = ResultRecord.from(state, LOCAL_LEARNER, gradeScale)
+            save(record)
+            liveClient.name?.let { name ->
+                val shared = record.copy(learner = name)
+                liveClient.send(ClassResult.of(state, shared).toEnvelope())
+            }
+        },
+        onProgress = { state ->
+            if (liveClient.name != null) liveClient.send(ClassProgress.of(state).toEnvelope())
+        },
+    )
 }
 
 /** The tabs: the catalog of bundled kits, progress and settings. */
 @Composable
 private fun Home(
     kits: List<KitState>?,
-    settings: AppSettings,
-    onSettingsChange: (AppSettings) -> Unit,
+    tabState: MutableState<Tab>,
+    app: AppSettingsState,
     soundMuted: Boolean,
     setSoundMuted: (Boolean) -> Unit,
     backStack: BackStack,
@@ -160,7 +205,8 @@ private fun Home(
     liveClient: LiveClient,
     streakSeen: MutableState<Pair<StreakNote, Int>?>,
 ) {
-    var tab by rememberSaveable { mutableStateOf(Tab.Practice) }
+    val settings = app.settings
+    var tab by tabState
     var showLive by remember { mutableStateOf(false) }
     val ready = kits.orEmpty().filterIsInstance<KitState.Ready>()
     // Null until the database answers, so the buddy never comments on an empty history by mistake.
@@ -195,7 +241,7 @@ private fun Home(
                 )
             Tab.Progress -> ProgressTab(summary ?: ProgressSummary.Empty, ready, settings, screen)
             Tab.Settings ->
-                SettingsTab(settings, onSettingsChange, soundMuted, setSoundMuted, screen) {
+                SettingsTab(app, soundMuted, setSoundMuted, screen) {
                     // The teacher's kits come with the live class: open its card on the catalog.
                     tab = Tab.Practice
                     showLive = true
@@ -323,23 +369,23 @@ private fun StreakNote.text(days: Int): String =
         StreakNote.DoneToday -> pluralStringResource(Res.plurals.buddy_streak_done, days, days)
     }
 
-/** Settings, with Sound bound to the persisted mute; the rest lives in memory for now. */
+/** Settings, with Sound bound to the persisted mute of the feedback layer. */
 @Composable
 private fun SettingsTab(
-    settings: AppSettings,
-    onChange: (AppSettings) -> Unit,
+    app: AppSettingsState,
     soundMuted: Boolean,
     setSoundMuted: (Boolean) -> Unit,
     modifier: Modifier,
     onTeacherKits: () -> Unit,
 ) {
     SettingsScreen(
-        settings.copy(sound = !soundMuted),
+        app.settings.copy(sound = !soundMuted),
         {
             if (it.sound == soundMuted) setSoundMuted(!it.sound)
-            onChange(it)
+            app.change(it)
         },
         onTeacherKits = onTeacherKits,
         modifier = modifier,
+        notificationsBlocked = app.notificationsBlocked,
     )
 }

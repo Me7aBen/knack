@@ -16,6 +16,64 @@ internal interface SettingsStore {
         key: String,
         value: Boolean,
     )
+
+    fun getInt(
+        key: String,
+        default: Int,
+    ): Int
+
+    fun putInt(
+        key: String,
+        value: Int,
+    )
+
+    /** The text stored under [key], or null when nothing was stored. */
+    fun getString(key: String): String?
+
+    fun putString(
+        key: String,
+        value: String,
+    )
+}
+
+/** A [SettingsStore] that keeps everything in memory, as text; [initial] holds the values it starts with. */
+internal class MemorySettingsStore(
+    initial: Map<String, String> = emptyMap(),
+) : SettingsStore {
+    private val values = initial.toMutableMap()
+
+    override fun getBoolean(
+        key: String,
+        default: Boolean,
+    ) = values[key]?.toBooleanStrictOrNull() ?: default
+
+    override fun putBoolean(
+        key: String,
+        value: Boolean,
+    ) {
+        values[key] = value.toString()
+    }
+
+    override fun getInt(
+        key: String,
+        default: Int,
+    ) = values[key]?.toIntOrNull() ?: default
+
+    override fun putInt(
+        key: String,
+        value: Int,
+    ) {
+        values[key] = value.toString()
+    }
+
+    override fun getString(key: String): String? = values[key]
+
+    override fun putString(
+        key: String,
+        value: String,
+    ) {
+        values[key] = value
+    }
 }
 
 /** The platform settings store. */
@@ -41,8 +99,11 @@ internal class SoundMutedSetting(
  * pass the value to [ProvideFeedback].
  */
 @Composable
-fun rememberSoundMuted(): Pair<Boolean, (Boolean) -> Unit> {
-    val store = rememberSettingsStore()
+fun rememberSoundMuted(): Pair<Boolean, (Boolean) -> Unit> = rememberSoundMuted(rememberSettingsStore())
+
+/** The "sound muted" setting kept in [store]. */
+@Composable
+internal fun rememberSoundMuted(store: SettingsStore): Pair<Boolean, (Boolean) -> Unit> {
     val setting = remember(store) { SoundMutedSetting(store) }
     return setting.state.value to setting::set
 }

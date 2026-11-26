@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +35,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.catalog_critical
@@ -145,12 +147,19 @@ fun CatalogScreen(
         // No belly sign here: signs answer engine events, and nothing happened yet.
         // The open join card needs the corner, so the buddy steps aside.
         if (showBuddy && liveClass == null) {
-            Column(
-                Modifier.align(Alignment.BottomEnd).padding(end = Bench.BuddyEnd, bottom = Bench.BuddyBottom),
-                horizontalAlignment = Alignment.End,
+            // The thought sits beside the buddy, in the space kept free under the kits, so it never covers a button.
+            Row(
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(start = Bench.Gutter, end = Bench.BuddyEnd, bottom = Bench.BuddyBottom),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 thought?.let {
-                    BuddyThought(it, onThoughtDismiss, Modifier.padding(end = 12.dp).testTag("catalog-thought"))
+                    BuddyThought(
+                        it,
+                        onThoughtDismiss,
+                        Modifier.weight(1f, fill = false).padding(end = 4.dp).testTag("catalog-thought"),
+                    )
                 }
                 BenchBuddy(buddy, Modifier.size(Bench.BuddySize).testTag("catalog-buddy"), belly = null)
             }
@@ -257,31 +266,13 @@ private fun KitCardView(
                 kit.title,
                 style = KnackTheme.type.captionBold,
                 color = bench.onPaper,
-                minLines = 2,
-                maxLines = 2,
+                // Three lines fit the longest Spanish titles; the same minimum keeps the cards of a row level.
+                minLines = 3,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 2.dp),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    pluralStringResource(Res.plurals.catalog_steps, kit.steps, kit.steps),
-                    style = KnackTheme.type.small,
-                    color = bench.onPaperMuted,
-                )
-                if (kit.criticalSteps > 0) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        val red = KnackTheme.feedback.critical
-                        Canvas(Modifier.size(14.dp)) { drawShield(red, Color.White) }
-                        Text(
-                            pluralStringResource(Res.plurals.catalog_critical, kit.criticalSteps, kit.criticalSteps),
-                            style = KnackTheme.type.smallBold,
-                            color = red,
-                        )
-                    }
-                }
-            }
+            KitCounts(kit)
             Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 CardButton(stringResource(Res.string.catalog_practice), onPractice, filled = true)
                 CardButton(stringResource(Res.string.catalog_exam), onExam, filled = false)
@@ -325,3 +316,37 @@ private fun CardButton(
 private const val APP_NAME = "Knack"
 private val KitGap = 12.dp
 private val KitArtHeight = 70.dp
+
+/** How many steps the kit has and, when any, how many are critical. */
+@Composable
+private fun KitCounts(kit: KitCard) {
+    val bench = KnackTheme.bench
+    // On a narrow card "1 critical" moves to its own line whole instead of breaking in two.
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            pluralStringResource(Res.plurals.catalog_steps, kit.steps, kit.steps),
+            style = KnackTheme.type.small,
+            color = bench.onPaperMuted,
+            maxLines = 1,
+        )
+        if (kit.criticalSteps > 0) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                val red = KnackTheme.feedback.critical
+                Canvas(Modifier.size(14.dp)) { drawShield(red, Color.White) }
+                Text(
+                    pluralStringResource(Res.plurals.catalog_critical, kit.criticalSteps, kit.criticalSteps),
+                    style = KnackTheme.type.smallBold,
+                    color = red,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}

@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -47,52 +49,56 @@ fun FirstRunScreen(
             Modifier
                 .fillMaxSize()
                 .safeContentPadding()
-                .padding(horizontal = Bench.Gutter)
-                .padding(top = TopSpace, bottom = Bench.ButtonHeight + Bench.ButtonBottom),
+                .padding(horizontal = Bench.Gutter),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            BenchBuddy(BuddyState(Mood.Celebrating), Modifier.size(HeroBuddy), belly = null)
-            Text(
-                stringResource(Res.string.first_title),
-                style = KnackTheme.type.hero,
-                color = bench.title,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 10.dp),
-            )
-            Text(
-                stringResource(Res.string.first_body),
-                style = KnackTheme.type.body,
-                color = bench.help,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 8.dp).widthIn(max = 420.dp),
-            )
-            BenchPanel(Modifier.padding(top = 26.dp).widthIn(max = 420.dp).fillMaxWidth()) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    listOf(Res.string.first_offline, Res.string.first_account, Res.string.first_live).forEach {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Canvas(Modifier.size(14.dp)) { drawCheck(bench.title) }
-                            Text(stringResource(it), style = KnackTheme.type.caption, color = bench.title)
+            // The pitch scrolls on its own above the button, so long text or large fonts never run under Start.
+            Column(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(vertical = Bench.Gutter),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                BenchBuddy(BuddyState(Mood.Celebrating), Modifier.size(HeroBuddy), belly = null)
+                Text(
+                    stringResource(Res.string.first_title),
+                    style = KnackTheme.type.hero,
+                    color = bench.title,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 10.dp),
+                )
+                Text(
+                    stringResource(Res.string.first_body),
+                    style = KnackTheme.type.body,
+                    color = bench.help,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(top = 8.dp).widthIn(max = 420.dp),
+                )
+                BenchPanel(Modifier.padding(top = 26.dp).widthIn(max = 420.dp).fillMaxWidth()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        listOf(Res.string.first_offline, Res.string.first_account, Res.string.first_live).forEach {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Canvas(Modifier.padding(top = 3.dp).size(14.dp)) { drawCheck(bench.title) }
+                                Text(stringResource(it), style = KnackTheme.type.caption, color = bench.title)
+                            }
                         }
                     }
                 }
             }
+            BrassButton(
+                stringResource(Res.string.first_start),
+                onStart,
+                Modifier
+                    .padding(bottom = Bench.ButtonBottom)
+                    .widthIn(max = 420.dp)
+                    .fillMaxWidth()
+                    .testTag("first-start"),
+            )
         }
-        BrassButton(
-            stringResource(Res.string.first_start),
-            onStart,
-            Modifier
-                .align(Alignment.BottomCenter)
-                .safeContentPadding()
-                .padding(start = Bench.Gutter, end = Bench.Gutter, bottom = Bench.ButtonBottom)
-                .widthIn(max = 420.dp)
-                .fillMaxWidth()
-                .testTag("first-start"),
-        )
     }
 }
 
-private val TopSpace = 120.dp
 private val HeroBuddy = 220.dp

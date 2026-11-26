@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.engine.Mode
 import io.github.me7aben.knack.model.Scenes
@@ -32,6 +31,8 @@ import io.github.me7aben.knack.ui.interaction.OrderList
 import io.github.me7aben.knack.ui.interaction.TapMode
 import io.github.me7aben.knack.ui.interaction.TapZoneImage
 import io.github.me7aben.knack.ui.kit.BundledKit
+import io.github.me7aben.knack.ui.system.currentAppLocale
+import io.github.me7aben.knack.ui.system.languageOf
 import io.github.me7aben.knack.ui.theme.BrassButton
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -39,9 +40,9 @@ import kotlin.math.roundToInt
 
 private const val TENTHS = 10f
 
-/** The language of the device, used to pick the package text ("en" or "es"). */
+/** The language of the app, used to pick the package text ("en" or "es"). */
 @Composable
-internal fun contentLanguage(): String = Locale.current.language
+internal fun contentLanguage(): String = languageOf(currentAppLocale())
 
 /**
  * A practice on screen: the step frame from the session's state and, on the bench, the interaction

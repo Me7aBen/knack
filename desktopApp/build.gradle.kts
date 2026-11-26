@@ -30,6 +30,8 @@ dependencies {
 tasks.test {
     val dataDir = layout.buildDirectory.dir("test-data")
     systemProperty("knack.data.dir", dataDir.get().asFile.absolutePath)
+    // Each app in a test starts past the first-run screen, with every other setting at its default.
+    systemProperty("knack.settings.app.firstRunDone", "true")
     // Tests make no sound and put no Java icon in the macOS Dock.
     systemProperty("knack.sound", "off")
     systemProperty("apple.awt.UIElement", "true")
@@ -44,6 +46,9 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Knack"
             packageVersion = "1.0.0"
+            macOS { iconFile.set(project.file("icons/knack.icns")) }
+            windows { iconFile.set(project.file("icons/knack.ico")) }
+            linux { iconFile.set(project.file("icons/knack.png")) }
         }
     }
 }

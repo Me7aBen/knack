@@ -19,7 +19,27 @@ private class AndroidSettingsStore(
         key: String,
         value: Boolean,
     ) = prefs.edit().putBoolean(key, value).apply()
+
+    override fun getInt(
+        key: String,
+        default: Int,
+    ) = prefs.getInt(key, default)
+
+    override fun putInt(
+        key: String,
+        value: Int,
+    ) = prefs.edit().putInt(key, value).apply()
+
+    override fun getString(key: String): String? = prefs.getString(key, null)
+
+    override fun putString(
+        key: String,
+        value: String,
+    ) = prefs.edit().putString(key, value).apply()
 }
+
+/** The app's settings in its SharedPreferences, also for code that runs with no composition. */
+internal fun androidSettingsStore(context: Context): SettingsStore = AndroidSettingsStore(context.applicationContext)
 
 @Composable
 internal actual fun rememberSettingsStore(): SettingsStore {
