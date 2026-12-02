@@ -28,6 +28,8 @@ class TouchTargetTest {
                 .fetchSemanticsNodes()
                 .flatMap { it.all() }
                 .filter { SemanticsActions.OnClick in it.config }
+                // A card the list composed at the edge of the screen is clipped there; measure only whole ones.
+                .filter { it.boundsInRoot.width >= it.size.width - 1 && it.boundsInRoot.height >= it.size.height - 1 }
                 .map { node ->
                     val w = node.touchBoundsInRoot.width / density
                     val h = node.touchBoundsInRoot.height / density
