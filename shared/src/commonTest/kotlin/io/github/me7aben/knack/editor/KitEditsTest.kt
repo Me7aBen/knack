@@ -38,9 +38,21 @@ class KitEditsTest {
         assertEquals(listOf("mark", "measure", "cut"), moved.correctOrder)
         val added = assertIs<Step.Order>(StepEdits.addItem(moved, "Check"))
         assertEquals(4, added.items.size)
-        assertEquals(added.items.last().id, added.correctOrder.last())
+        assertEquals(StepEdits.items(added)?.last()?.id, added.correctOrder.last())
         val removed = assertIs<Step.Order>(StepEdits.removeItem(added, 0))
         assertEquals(listOf("measure", "cut", added.correctOrder.last()), removed.correctOrder)
+    }
+
+    @Test
+    fun anOrderStepNeverStartsSolved() {
+        val order = template.steps.filterIsInstance<Step.Order>().first()
+        val edited = assertIs<Step.Order>(StepEdits.addItem(order, "Check"))
+        assertTrue(edited.items.map { it.id } != edited.correctOrder, "the tiles are stored mixed")
+        assertEquals(
+            edited.correctOrder,
+            StepEdits.items(edited)?.map { it.id },
+            "the editor still lists the right order",
+        )
     }
 
     @Test

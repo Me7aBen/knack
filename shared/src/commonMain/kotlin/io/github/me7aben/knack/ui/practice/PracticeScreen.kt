@@ -25,7 +25,6 @@ import io.github.me7aben.knack.ui.buddy.rememberBuddyState
 import io.github.me7aben.knack.ui.feedback.Feedback
 import io.github.me7aben.knack.ui.interaction.Checklist
 import io.github.me7aben.knack.ui.interaction.Dial
-import io.github.me7aben.knack.ui.interaction.DragToTarget
 import io.github.me7aben.knack.ui.interaction.Mark
 import io.github.me7aben.knack.ui.interaction.OrderList
 import io.github.me7aben.knack.ui.interaction.TapMode
@@ -135,14 +134,8 @@ private fun BoxScope.StepBench(
                 OrderBench(session, step, kit, language)
             }
         is Step.Checklist -> ChecklistBench(session, step, language)
-        is Step.DragToTarget ->
-            if (step.scene ==
-                Scenes.BREADBOARD
-            ) {
-                BreadboardBench(session, step, language)
-            } else {
-                DragBench(session, step, language)
-            }
+        is Step.DragToTarget -> DragTargetBench(session, step, language)
+        is Step.Choose -> ChooseBench(session, step, language)
         is Step.SetValue ->
             if (step.scene in Scenes.forSetValue) {
                 CableBench(session, step, centered, marks.values.firstOrNull() ?: Mark.None)
@@ -194,25 +187,6 @@ private fun ChecklistBench(
         StepItems.checklistItems(step, language),
         checked = checked,
         onCheckedChange = { id, on -> session.edit(Draft.Checked(if (on) checked + id else checked - id)) },
-        modifier = Modifier.fillMaxWidth(),
-        marks = session.marks,
-    )
-}
-
-@Composable
-private fun DragBench(
-    session: PracticeSession,
-    step: Step.DragToTarget,
-    language: String,
-) {
-    val placed = (session.displayedDraft as Draft.Placed).pieceToTarget
-    DragToTarget(
-        pieces = StepItems.dragPieces(step, language),
-        targets = StepItems.dropTargets(step, language),
-        placement = placed,
-        onDrop = { piece, target ->
-            session.edit(Draft.Placed(if (target == null) placed - piece else placed + (piece to target)))
-        },
         modifier = Modifier.fillMaxWidth(),
         marks = session.marks,
     )

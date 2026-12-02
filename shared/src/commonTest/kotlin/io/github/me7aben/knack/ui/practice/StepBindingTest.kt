@@ -39,6 +39,7 @@ class StepBindingTest {
                     is Answer.Placed -> Draft.Placed(right.pieceToTarget)
                     is Answer.Value -> Draft.Value(right.value)
                     is Answer.Checked -> Draft.Checked(right.itemIds)
+                    is Answer.Chosen -> Draft.Chosen(right.optionId)
                     is Answer.Tapped, is Answer.Released -> Draft.Gesture
                 }
             val answer =

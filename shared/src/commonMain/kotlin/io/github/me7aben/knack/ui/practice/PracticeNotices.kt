@@ -2,6 +2,7 @@ package io.github.me7aben.knack.ui.practice
 
 import androidx.compose.runtime.Composable
 import io.github.me7aben.knack.engine.Check
+import io.github.me7aben.knack.model.Scenes
 import io.github.me7aben.knack.model.Step
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.critical_title
@@ -17,9 +18,13 @@ import io.github.me7aben.knack.resources.feedback_retry
 import io.github.me7aben.knack.resources.feedback_saved
 import io.github.me7aben.knack.resources.feedback_saved_body
 import io.github.me7aben.knack.resources.feedback_streak
+import io.github.me7aben.knack.resources.mistake_choose
+import io.github.me7aben.knack.resources.mistake_do_choose
 import io.github.me7aben.knack.resources.mistake_do_hold
 import io.github.me7aben.knack.resources.mistake_do_items
+import io.github.me7aben.knack.resources.mistake_do_match
 import io.github.me7aben.knack.resources.mistake_do_ruler
+import io.github.me7aben.knack.resources.mistake_do_swipe
 import io.github.me7aben.knack.resources.mistake_do_tap
 import io.github.me7aben.knack.resources.mistake_do_value
 import io.github.me7aben.knack.resources.mistake_hold_early
@@ -168,6 +173,7 @@ private fun mistakeLines(
                 },
             ) to
                 null
+        step is Step.Choose -> stringResource(Res.string.mistake_choose) to null
         else -> stringResource(Res.string.mistake_wrong_spot) to null
     }
 }
@@ -218,5 +224,12 @@ private fun doThis(step: Step): StringResource =
         is Step.SetValue -> if (step.scene != null) Res.string.mistake_do_ruler else Res.string.mistake_do_value
         is Step.Hold -> Res.string.mistake_do_hold
         is Step.TapZone, is Step.TapSequence -> Res.string.mistake_do_tap
-        is Step.Order, is Step.DragToTarget, is Step.Checklist -> Res.string.mistake_do_items
+        is Step.DragToTarget ->
+            when (step.scene) {
+                Scenes.SWIPE -> Res.string.mistake_do_swipe
+                Scenes.MATCH -> Res.string.mistake_do_match
+                else -> Res.string.mistake_do_items
+            }
+        is Step.Choose -> Res.string.mistake_do_choose
+        is Step.Order, is Step.Checklist -> Res.string.mistake_do_items
     }

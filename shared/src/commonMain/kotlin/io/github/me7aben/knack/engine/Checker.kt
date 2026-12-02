@@ -33,6 +33,7 @@ object Checker {
             is Step.SetValue -> value(step, answer.expect<Answer.Value>(step))
             is Step.Hold -> hold(step, answer.expect<Answer.Released>(step))
             is Step.Checklist -> checklist(step, answer.expect<Answer.Checked>(step))
+            is Step.Choose -> choose(step, answer.expect<Answer.Chosen>(step))
         }
 
     private inline fun <reified T : Answer> Answer.expect(step: Step): T =
@@ -121,6 +122,12 @@ object Checker {
         val missing = step.items.mapTo(mutableSetOf()) { it.id } - answer.itemIds
         return Check(missing.isEmpty(), missing)
     }
+
+    /** One of the right options; a wrong pick is the wrong id, so its `explain` can be shown. */
+    private fun choose(
+        step: Step.Choose,
+        answer: Answer.Chosen,
+    ): Check = if (answer.optionId in step.correctOptionIds) Check(true) else Check(false, setOf(answer.optionId))
 
     /** Values that differ by less than this are equal (floating point noise from dials). */
     private const val EPSILON = 1e-9

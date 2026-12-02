@@ -8,14 +8,21 @@ import io.github.me7aben.knack.resources.validation_duplicate_step_ids
 import io.github.me7aben.knack.resources.validation_empty_checklist
 import io.github.me7aben.knack.resources.validation_fill_not_positive
 import io.github.me7aben.knack.resources.validation_image_outside_folder
+import io.github.me7aben.knack.resources.validation_match_not_one_to_one
 import io.github.me7aben.knack.resources.validation_min_not_below_max
 import io.github.me7aben.knack.resources.validation_missing_image
 import io.github.me7aben.knack.resources.validation_negative_tolerance
+import io.github.me7aben.knack.resources.validation_no_correct_option
 import io.github.me7aben.knack.resources.validation_no_correct_zone
 import io.github.me7aben.knack.resources.validation_no_steps
+import io.github.me7aben.knack.resources.validation_no_wrong_option
+import io.github.me7aben.knack.resources.validation_option_count
 import io.github.me7aben.knack.resources.validation_order_not_permutation
 import io.github.me7aben.knack.resources.validation_scene_item_count
+import io.github.me7aben.knack.resources.validation_scene_piece_count
+import io.github.me7aben.knack.resources.validation_scene_target_count
 import io.github.me7aben.knack.resources.validation_target_out_of_range
+import io.github.me7aben.knack.resources.validation_unknown_option_ids
 import io.github.me7aben.knack.resources.validation_unknown_piece_ids
 import io.github.me7aben.knack.resources.validation_unknown_scene
 import io.github.me7aben.knack.resources.validation_unknown_target_ids
@@ -51,6 +58,13 @@ private val Texts: Map<ValidationCode, StringResource> =
         ValidationCode.WindowOutsideGauge to Res.string.validation_window_outside_gauge,
         ValidationCode.WindowStartNotBelowEnd to Res.string.validation_window_start_not_below_end,
         ValidationCode.EmptyChecklist to Res.string.validation_empty_checklist,
+        ValidationCode.SceneTargetCount to Res.string.validation_scene_target_count,
+        ValidationCode.ScenePieceCount to Res.string.validation_scene_piece_count,
+        ValidationCode.MatchNotOneToOne to Res.string.validation_match_not_one_to_one,
+        ValidationCode.OptionCount to Res.string.validation_option_count,
+        ValidationCode.NoCorrectOption to Res.string.validation_no_correct_option,
+        ValidationCode.UnknownOptionIds to Res.string.validation_unknown_option_ids,
+        ValidationCode.NoWrongOption to Res.string.validation_no_wrong_option,
         ValidationCode.UnreadableFile to Res.string.validation_unreadable_file,
         ValidationCode.ImageOutsideFolder to Res.string.validation_image_outside_folder,
         ValidationCode.MissingImage to Res.string.validation_missing_image,

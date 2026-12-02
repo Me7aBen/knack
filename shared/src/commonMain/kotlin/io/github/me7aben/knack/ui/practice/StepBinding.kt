@@ -44,6 +44,11 @@ sealed interface Draft {
     data class Checked(
         val itemIds: Set<String>,
     ) : Draft
+
+    /** A choose step: the option picked so far, null before the first pick. */
+    data class Chosen(
+        val optionId: String?,
+    ) : Draft
 }
 
 /** Why the last answer was wrong, in the package's own words when it has them. */
@@ -78,6 +83,7 @@ object StepBinding {
             is Step.DragToTarget -> Draft.Placed(emptyMap())
             is Step.SetValue -> Draft.Value(step.min)
             is Step.Checklist -> Draft.Checked(emptySet())
+            is Step.Choose -> Draft.Chosen(null)
         }
 
     /**
@@ -107,6 +113,7 @@ object StepBinding {
                 draft.pieceToTarget.takeIf { it.keys.containsAll(step.pieces.map { p -> p.id }) }?.let(Answer::Placed)
             step is Step.SetValue && draft is Draft.Value -> Answer.Value(draft.value)
             step is Step.Checklist && draft is Draft.Checked -> Answer.Checked(draft.itemIds)
+            step is Step.Choose && draft is Draft.Chosen -> draft.optionId?.let(Answer::Chosen)
             else -> null
         }
 
@@ -168,6 +175,7 @@ object StepBinding {
                 is Step.Checklist -> step.items.associate { it.id to it.explain }
                 is Step.TapZone -> step.zones.associate { it.id to it.explain }
                 is Step.TapSequence -> step.zones.associate { it.id to it.explain }
+                is Step.Choose -> step.options.associate { it.id to it.explain }
                 is Step.SetValue, is Step.Hold -> emptyMap()
             }
         val explain = check.wrongIds.sorted().firstNotNullOfOrNull { explains[it] }

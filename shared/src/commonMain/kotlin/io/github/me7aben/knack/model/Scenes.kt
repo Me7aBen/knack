@@ -30,6 +30,18 @@ object Scenes {
      */
     const val CABLE_TRIM = "cable-trim"
 
+    /**
+     * A drag-to-target step done by swiping a stack of statement cards (the pieces) left or right
+     * into two piles (the targets: the first one is the left pile).
+     */
+    const val SWIPE = "swipe"
+
+    /**
+     * A drag-to-target step done by drawing lines from a left column (the pieces) to a right column
+     * (the targets), one to one.
+     */
+    const val MATCH = "match"
+
     /** The scenes a set-value step accepts. */
     val forSetValue: Set<String> = setOf(CABLE_STRIP, CABLE_TRIM)
 
@@ -40,11 +52,20 @@ object Scenes {
     val forHold: Set<String> = setOf(CRIMPER)
 
     /** The scenes a drag-to-target step accepts. */
-    val forDragToTarget: Set<String> = setOf(BREADBOARD)
+    val forDragToTarget: Set<String> = setOf(BREADBOARD, SWIPE, MATCH)
 
     /** The scenes a tap-zone step accepts. */
     val forTapZone: Set<String> = setOf(BREADBOARD)
 
     /** The plug has eight slots, so its order step must have eight items. */
     const val RJ45_PLUG_SLOTS = 8
+
+    /** The swipe scene has a left and a right pile. */
+    const val SWIPE_PILES = 2
+
+    /** How many cards a swipe step can have. */
+    val swipeCards: IntRange = 3..8
+
+    /** How many pairs a match step can have. */
+    val matchPairs: IntRange = 2..6
 }

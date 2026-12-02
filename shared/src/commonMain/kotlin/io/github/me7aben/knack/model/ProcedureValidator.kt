@@ -43,6 +43,25 @@ enum class ValidationCode {
     WindowStartNotBelowEnd,
     EmptyChecklist,
 
+    /** args: scene, targets needed, targets found. */
+    SceneTargetCount,
+
+    /** args: scene, fewest pieces, most pieces, pieces found. */
+    ScenePieceCount,
+
+    /** A match step must pair every piece with a different target, and have no target left over. */
+    MatchNotOneToOne,
+
+    /** args: fewest options, most options, options found. */
+    OptionCount,
+    NoCorrectOption,
+
+    /** args: the unknown ids, comma-separated. */
+    UnknownOptionIds,
+
+    /** Every option of a choose step is right, so there is nothing to choose. */
+    NoWrongOption,
+
     /** args: file name, the decoder's own (English) reason. */
     UnreadableFile,
 
@@ -79,6 +98,10 @@ data class ValidationError(
  * - TapZone: correctZoneIds is not empty and only uses existing zones; a scene must be one of [Scenes.forTapZone]
  * - TapSequence: correctSequence is not empty and only uses existing zones
  * - DragToTarget: every piece is placed, on an existing target; a scene must be one of [Scenes.forDragToTarget]
+ * - DragToTarget on [Scenes.SWIPE]: exactly [Scenes.SWIPE_PILES] targets and [Scenes.swipeCards] pieces
+ * - DragToTarget on [Scenes.MATCH]: [Scenes.matchPairs] pieces, as many targets, each target used once
+ * - Choose: [QuestionRules.chooseOptions] options; correctOptionIds is not empty, only uses existing options and
+ *   leaves at least one wrong option
  * - SetValue: min < max, target inside min..max, tolerance >= 0
  * - SetValue: a scene must be one of [Scenes.forSetValue]
  * - Hold: fillMillis > 0 and 0 <= windowStart < windowEnd <= 1; a scene must be one of [Scenes.forHold]
@@ -142,13 +165,12 @@ object ProcedureValidator {
                 zonesProblem(step.correctZoneIds, step.zones.ids())
                     ?: sceneProblem(step.scene, "tapZone", Scenes.forTapZone)
             is Step.TapSequence -> zonesProblem(step.correctSequence, step.zones.ids())
-            is Step.DragToTarget ->
-                placementProblem(step)
-                    ?: sceneProblem(step.scene, "dragToTarget", Scenes.forDragToTarget)
+            is Step.DragToTarget -> placementProblem(step)
             is Step.SetValue -> valueProblem(step)
             is Step.Hold -> holdProblem(step)
             is Step.Checklist ->
                 if (step.items.isEmpty()) Issue(ValidationCode.EmptyChecklist, "the checklist has no items") else null
+            is Step.Choose -> QuestionRules.choose(step)?.let { Issue(it.code, it.message, *it.args.toTypedArray()) }
         }
 
     private fun orderProblem(step: Step.Order): Issue? =
@@ -218,7 +240,9 @@ object ProcedureValidator {
                     "unknown target ids",
                     unknownTargets,
                 )
-            else -> null
+            else ->
+                sceneProblem(step.scene, "dragToTarget", Scenes.forDragToTarget)
+                    ?: QuestionRules.sceneShape(step)?.let { Issue(it.code, it.message, *it.args.toTypedArray()) }
         }
     }
 

@@ -28,6 +28,7 @@ import io.github.me7aben.knack.editor.KitEdits
 import io.github.me7aben.knack.editor.NewStep
 import io.github.me7aben.knack.editor.StepEdits
 import io.github.me7aben.knack.model.Procedure
+import io.github.me7aben.knack.model.Scenes
 import io.github.me7aben.knack.model.Step
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.editor_add_item
@@ -47,6 +48,8 @@ import io.github.me7aben.knack.resources.editor_language_note_en
 import io.github.me7aben.knack.resources.editor_move_down
 import io.github.me7aben.knack.resources.editor_move_up
 import io.github.me7aben.knack.resources.editor_new_item
+import io.github.me7aben.knack.resources.editor_new_pile_left
+import io.github.me7aben.knack.resources.editor_new_pile_right
 import io.github.me7aben.knack.resources.editor_new_step
 import io.github.me7aben.knack.resources.editor_remove
 import io.github.me7aben.knack.resources.editor_step_number
@@ -236,6 +239,9 @@ private fun StepDetails(
                 textColor = bench.onPaper,
             )
         }
+        step is Step.Choose -> ChooseFields(step, number, language, onStepChange)
+        step is Step.DragToTarget && step.scene == Scenes.SWIPE -> SwipeFields(step, number, language, onStepChange)
+        step is Step.DragToTarget && step.scene == Scenes.MATCH -> MatchFields(step, number, language, onStepChange)
         step is Step.SetValue && step.scene == null -> ValueFields(step, onStepChange)
         step is Step.Hold && step.scene == null -> Note(stringResource(Res.string.editor_hold_note))
         else -> Note(stringResource(Res.string.editor_drawn_note))
@@ -268,13 +274,13 @@ private fun ValueFields(
 }
 
 @Composable
-private fun Note(text: String) {
+internal fun Note(text: String) {
     Text(text, style = KnackTheme.type.small, color = KnackTheme.bench.onPaperMuted)
 }
 
 /** Up, down and remove, as small round buttons; the ones that would do nothing are left out. */
 @Composable
-private fun MoveButtons(
+internal fun MoveButtons(
     index: Int,
     count: Int,
     onMove: (Int) -> Unit,
@@ -288,7 +294,7 @@ private fun MoveButtons(
 }
 
 @Composable
-private fun SmallButton(
+internal fun SmallButton(
     glyph: String,
     description: String,
     onClick: () -> Unit,
@@ -313,13 +319,15 @@ private fun AddStepRow(
 ) {
     val newStep = stringResource(Res.string.editor_new_step)
     val newItem = stringResource(Res.string.editor_new_item)
+    val left = stringResource(Res.string.editor_new_pile_left)
+    val right = stringResource(Res.string.editor_new_pile_right)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 16.dp)) {
         SectionLabel(stringResource(Res.string.editor_add_step))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             NewStep.entries.forEach { kind ->
                 BenchOutlinedButton(
                     "+ " + newStepLabel(kind),
-                    { onChange(KitEdits.addStep(procedure, kind, newStep, newItem)) },
+                    { onChange(KitEdits.addStep(procedure, kind, newStep, newItem, left, right)) },
                     Modifier.testTag("editor-add-${kind.name.lowercase()}"),
                 )
             }

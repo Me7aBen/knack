@@ -1,7 +1,9 @@
 package io.github.me7aben.knack.editor
 
 import io.github.me7aben.knack.model.Choice
+import io.github.me7aben.knack.model.LocalizedText
 import io.github.me7aben.knack.model.Procedure
+import io.github.me7aben.knack.model.Scenes
 import io.github.me7aben.knack.model.Step
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -73,12 +75,18 @@ object KitEdits {
         index: Int,
     ): Procedure = procedure.copy(steps = procedure.steps.filterIndexed { i, _ -> i != index })
 
-    /** Adds a new step of [kind] at the end, with a fresh id and one item to start from. */
+    /**
+     * Adds a new step of [kind] at the end, with a fresh id and one item to start from; a question
+     * step starts with as many items as it needs to be valid ([leftPile] and [rightPile] name the
+     * piles of a swipe step).
+     */
     fun addStep(
         procedure: Procedure,
         kind: NewStep,
         instruction: String,
         firstItem: String,
+        leftPile: String = "Yes",
+        rightPile: String = "No",
     ): Procedure {
         val id = freshId("step", procedure.steps.map { it.id })
         val text = text(instruction)
@@ -105,14 +113,51 @@ object KitEdits {
                         windowStart = HOLD_WINDOW_START,
                         windowEnd = HOLD_WINDOW_END,
                     )
+                NewStep.Swipe, NewStep.Match, NewStep.Choose ->
+                    questionStep(kind, id, text, firstItem, leftPile to rightPile)
             }
         return procedure.copy(steps = procedure.steps + step)
     }
 
+    /** A swipe step with three cards, a match step with two pairs, a question with three answers (the first right). */
+    private fun questionStep(
+        kind: NewStep,
+        id: String,
+        instruction: LocalizedText,
+        item: String,
+        piles: Pair<String, String>,
+    ): Step {
+        fun choices(
+            base: String,
+            count: Int,
+        ) = List(count) { Choice("$base-${it + 1}", text(item)) }
+        return when (kind) {
+            NewStep.Swipe -> {
+                val targets = listOf(Choice("pile-1", text(piles.first)), Choice("pile-2", text(piles.second)))
+                val cards = choices("card", NEW_CARDS)
+                val placement = cards.mapIndexed { i, c -> c.id to targets[if (i < NEW_CARDS - 1) 0 else 1].id }.toMap()
+                Step.DragToTarget(id, instruction, cards, targets, placement, scene = Scenes.SWIPE)
+            }
+            NewStep.Match -> {
+                val left = choices("item", NEW_PAIRS)
+                val right = choices("match", NEW_PAIRS)
+                val placement = left.zip(right) { l, r -> l.id to r.id }.toMap()
+                Step.DragToTarget(id, instruction, left, right, placement, scene = Scenes.MATCH)
+            }
+            else -> {
+                val options = choices("answer", NEW_OPTIONS)
+                Step.Choose(id, instruction, options, setOf(options.first().id))
+            }
+        }
+    }
+
+    private const val NEW_CARDS = 3
+    private const val NEW_PAIRS = 2
+    private const val NEW_OPTIONS = 3
     private const val HOLD_MILLIS = 3_000L
     private const val HOLD_WINDOW_START = 0.6f
     private const val HOLD_WINDOW_END = 0.85f
 }
 
 /** The kinds of step a teacher can add from the step editor: the ones that need no picture. */
-enum class NewStep { Checklist, Order, Value, Hold }
+enum class NewStep { Checklist, Order, Value, Hold, Swipe, Match, Choose }

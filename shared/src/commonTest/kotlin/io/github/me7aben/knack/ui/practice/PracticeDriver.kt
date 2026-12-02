@@ -13,6 +13,7 @@ fun rightAnswer(step: Step): Answer =
         is Step.SetValue -> Answer.Value(step.target)
         is Step.Hold -> Answer.Released((step.windowStart + step.windowEnd) / 2)
         is Step.Checklist -> Answer.Checked(step.items.mapTo(mutableSetOf()) { it.id })
+        is Step.Choose -> Answer.Chosen(step.correctOptionIds.first())
     }
 
 /** Answers like the screen: gestures submit at once, the rest go through the draft and the check button. */
@@ -28,6 +29,7 @@ fun PracticeSession.answer(answer: Answer) {
             is Answer.Value -> Draft.Value(answer.value)
             is Answer.Checked -> Draft.Checked(answer.itemIds)
             is Answer.Placed -> Draft.Placed(answer.pieceToTarget)
+            is Answer.Chosen -> Draft.Chosen(answer.optionId)
             else -> error("not a draft answer: $answer")
         },
     )

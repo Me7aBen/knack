@@ -15,12 +15,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.editor.NewStep
+import io.github.me7aben.knack.model.Scenes
 import io.github.me7aben.knack.model.Step
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.editor_type_checklist
+import io.github.me7aben.knack.resources.editor_type_choose
 import io.github.me7aben.knack.resources.editor_type_drag
 import io.github.me7aben.knack.resources.editor_type_hold
+import io.github.me7aben.knack.resources.editor_type_match
 import io.github.me7aben.knack.resources.editor_type_order
+import io.github.me7aben.knack.resources.editor_type_swipe
 import io.github.me7aben.knack.resources.editor_type_tap_sequence
 import io.github.me7aben.knack.resources.editor_type_tap_zone
 import io.github.me7aben.knack.resources.editor_type_value
@@ -106,7 +110,13 @@ internal fun stepKindLabel(step: Step): String =
             is Step.Hold -> Res.string.editor_type_hold
             is Step.TapZone -> Res.string.editor_type_tap_zone
             is Step.TapSequence -> Res.string.editor_type_tap_sequence
-            is Step.DragToTarget -> Res.string.editor_type_drag
+            is Step.DragToTarget ->
+                when (step.scene) {
+                    Scenes.SWIPE -> Res.string.editor_type_swipe
+                    Scenes.MATCH -> Res.string.editor_type_match
+                    else -> Res.string.editor_type_drag
+                }
+            is Step.Choose -> Res.string.editor_type_choose
         },
     )
 
@@ -118,5 +128,8 @@ internal fun newStepLabel(kind: NewStep): String =
             NewStep.Order -> Res.string.editor_type_order
             NewStep.Value -> Res.string.editor_type_value
             NewStep.Hold -> Res.string.editor_type_hold
+            NewStep.Swipe -> Res.string.editor_type_swipe
+            NewStep.Match -> Res.string.editor_type_match
+            NewStep.Choose -> Res.string.editor_type_choose
         },
     )

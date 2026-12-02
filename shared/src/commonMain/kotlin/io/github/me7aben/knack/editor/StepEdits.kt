@@ -3,6 +3,7 @@ package io.github.me7aben.knack.editor
 import io.github.me7aben.knack.model.Choice
 import io.github.me7aben.knack.model.LocalizedText
 import io.github.me7aben.knack.model.Step
+import io.github.me7aben.knack.ui.practice.StepItems
 
 /** Edits of one step, as the step cards make them: its texts, whether it is critical, its list and numbers. */
 object StepEdits {
@@ -51,7 +52,12 @@ object StepEdits {
     ): Step =
         when (step) {
             is Step.Checklist -> step.copy(items = items)
-            is Step.Order -> step.copy(items = items, correctOrder = items.map { it.id })
+            // The right order is kept apart; the tiles are stored mixed, so the step never starts solved.
+            is Step.Order -> {
+                val right = items.map { it.id }
+                val shown = StepItems.mixed(right).mapNotNull { id -> items.firstOrNull { it.id == id } }
+                step.copy(items = shown, correctOrder = right)
+            }
             else -> step
         }
 
@@ -131,5 +137,6 @@ object StepEdits {
             is Step.SetValue -> copy(instruction = instruction, hint = hint, critical = critical)
             is Step.Hold -> copy(instruction = instruction, hint = hint, critical = critical)
             is Step.Checklist -> copy(instruction = instruction, hint = hint, critical = critical)
+            is Step.Choose -> copy(instruction = instruction, hint = hint, critical = critical)
         }
 }

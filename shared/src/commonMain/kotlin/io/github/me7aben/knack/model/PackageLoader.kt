@@ -92,6 +92,7 @@ object PackageLoader {
                 is Step.Order -> items
                 is Step.DragToTarget -> pieces + targets
                 is Step.Checklist -> items
+                is Step.Choose -> options
                 else -> emptyList()
             }
         return own + choices.mapNotNull { it.image }

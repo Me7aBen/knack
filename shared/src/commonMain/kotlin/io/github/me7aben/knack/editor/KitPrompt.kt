@@ -42,8 +42,12 @@ object KitPrompt {
           explains the why, shown when the student asks for help.
         - Every text has English ("en") and Spanish ("es"), with the same meaning.
         - ids are short, lowercase, words joined by dashes ("strip-jacket"), unique inside the kit.
+        - Most steps are hands-on (types 1 to 4). Add 1 or 2 question steps (types 5 to 7) where
+          the material has a decision, a classification or a common misconception worth checking.
+        - "explain" is optional on any item: one sentence saying why that item is wrong when the
+          student puts it in the wrong place or picks it. Write it for the likely mistakes.
 
-        STEP TYPES (use only these four)
+        STEP TYPES (use only these seven)
         1. "checklist": things the student confirms before going on (tools, safety checks).
            Fields: "items": [ { "id", "label" } ]  (2 to 6 items)
         2. "order": put actions in the right order.
@@ -54,6 +58,18 @@ object KitPrompt {
         4. "hold": press and hold, releasing at the right moment (squeeze a tool, hold a button).
            Fields: "fillMillis" (how long the gauge takes to fill, 2000 to 5000), "windowStart" and
            "windowEnd" (fractions from 0 to 1 of the gauge where releasing is correct, e.g. 0.6 and 0.85).
+        5. "dragToTarget" with "scene": "swipe": swipe short statement cards left or right into two
+           piles (safe / danger, yes / no, before / after).
+           Fields: "targets": [ exactly 2 piles { "id", "label" }, the first is the left pile ],
+           "pieces": [ 3 to 8 cards { "id", "label", "explain" } ], "placement": { card id: pile id }
+           with every card.
+        6. "dragToTarget" with "scene": "match": draw lines between two columns (tool and its use,
+           symbol and its meaning). Fields: "pieces": [ 2 to 6 left items { "id", "label", "explain" } ],
+           "targets": [ as many right items { "id", "label" } ], "placement": { left id: right id },
+           each right item used once. The phones mix the right column.
+        7. "choose": a short question (the instruction) with answer cards.
+           Fields: "options": [ 3 or 4 { "id", "label", "explain" } ], "correctOptionIds": [ the one
+           right option id ]. Give each wrong option an "explain".
 
         Every step also has: "type", "id", "instruction": { "en", "es" }, and optionally
         "hint": { "en", "es" } and "critical".
@@ -89,6 +105,35 @@ object KitPrompt {
               "type": "setValue", "id": "rating",
               "instruction": { "en": "Choose the fuse rating", "es": "Elige el valor del fusible" },
               "min": 0, "max": 20, "target": 10, "tolerance": 0, "step": 1, "unit": "A"
+            },
+            {
+              "type": "choose", "id": "why-same",
+              "instruction": { "en": "Why use a fuse of the same rating?", "es": "¿Por qué usar un fusible del mismo valor?" },
+              "options": [
+                { "id": "protect", "label": { "en": "It still protects the circuit", "es": "Sigue protegiendo el circuito" } },
+                { "id": "brighter", "label": { "en": "The lights get brighter", "es": "Las luces brillan más" },
+                  "explain": { "en": "A fuse does not change the power.", "es": "Un fusible no cambia la potencia." } },
+                { "id": "cheaper", "label": { "en": "It is cheaper", "es": "Es más barato" },
+                  "explain": { "en": "Price is not the reason: safety is.", "es": "El precio no es la razón: la seguridad sí." } }
+              ],
+              "correctOptionIds": ["protect"]
+            },
+            {
+              "type": "dragToTarget", "id": "safe-or-not", "scene": "swipe",
+              "instruction": { "en": "Safe or dangerous?", "es": "¿Seguro o peligroso?" },
+              "targets": [
+                { "id": "danger", "label": { "en": "Danger", "es": "Peligro" } },
+                { "id": "safe", "label": { "en": "Safe", "es": "Seguro" } }
+              ],
+              "pieces": [
+                { "id": "wire", "label": { "en": "Bridge it with a wire", "es": "Puentearlo con un cable" },
+                  "explain": { "en": "A wire never blows: nothing protects the circuit.", "es": "Un cable nunca se funde: nada protege el circuito." } },
+                { "id": "off", "label": { "en": "Switch off first", "es": "Apagar primero" },
+                  "explain": { "en": "Working without power is the safe way.", "es": "Trabajar sin energía es lo seguro." } },
+                { "id": "spare", "label": { "en": "Use the spare of the same rating", "es": "Usar el repuesto del mismo valor" },
+                  "explain": { "en": "Same rating, same protection.", "es": "Mismo valor, misma protección." } }
+              ],
+              "placement": { "wire": "danger", "off": "safe", "spare": "safe" }
             }
           ]
         }

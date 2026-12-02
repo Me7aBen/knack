@@ -36,4 +36,9 @@ sealed interface Answer {
     data class Checked(
         val itemIds: Set<String>,
     ) : Answer
+
+    /** For [io.github.me7aben.knack.model.Step.Choose]: the option picked. */
+    data class Chosen(
+        val optionId: String,
+    ) : Answer
 }
