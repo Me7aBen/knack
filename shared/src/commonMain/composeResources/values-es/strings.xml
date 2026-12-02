@@ -389,4 +389,34 @@
     <string name="editor_explain">Por qué es incorrecta (opcional)</string>
     <string name="editor_new_pile_left">Sí</string>
     <string name="editor_new_pile_right">No</string>
+    <!-- Intro: a 3D model to explore before a practice -->
+    <string name="intro_title_multimeter">Conoce el multímetro</string>
+    <string name="intro_caption">Gíralo y toca cada punto numerado.</string>
+    <string name="intro_drag_hint">Arrastra para girar</string>
+    <string name="intro_pick">Toca un punto numerado para ver qué es.</string>
+    <string name="intro_seen">%1$d de %2$d vistos</string>
+    <string name="intro_all_seen">Todo visto. ¡A practicar!</string>
+    <string name="intro_start">Empezar la práctica</string>
+    <string name="intro_locked">Abre todos los puntos para empezar.</string>
+    <string name="intro_point">Punto %1$d: %2$s</string>
+    <string name="intro_point_seen">Punto %1$d: %2$s, visto</string>
+    <string name="intro_model_view">El modelo girado %1$d grados. Arrastra hacia los lados para girarlo.</string>
+    <string name="intro_turn_left">Girar a la izquierda</string>
+    <string name="intro_turn_right">Girar a la derecha</string>
+    <string name="intro_loading">Cargando el modelo…</string>
+    <string name="intro_model_multimeter">Multímetro</string>
+    <string name="editor_intro">Introducción</string>
+    <string name="editor_intro_help">Antes de practicar, el estudiante gira un modelo 3D y toca cada punto para saber qué es. En el examen no aparece.</string>
+    <string name="editor_intro_none">Ninguno</string>
+    <string name="editor_intro_text">Frase sobre el modelo (opcional)</string>
+    <string name="editor_intro_points">Puntos: de %1$d a %2$d</string>
+    <string name="editor_intro_label">Nombre</string>
+    <string name="editor_intro_explain">Para qué sirve</string>
+    <string name="editor_preview_intro">La introducción en el teléfono</string>
+    <string name="editor_preview_intro_fix">Completa la introducción para verla: lo que le falta aparece abajo.</string>
+    <string name="validation_unknown_intro_model">El modelo %1$s de la introducción no está en la app (conocidos: %2$s).</string>
+    <string name="validation_unknown_hotspot_ids">El modelo %2$s no tiene puntos llamados %1$s.</string>
+    <string name="validation_duplicate_hotspot_ids">La introducción nombra estos puntos más de una vez: %1$s.</string>
+    <string name="validation_intro_hotspot_count">Una introducción necesita de %1$s a %2$s puntos; hay %3$s.</string>
+    <string name="validation_empty_intro_text">La introducción tiene un texto vacío: %1$s.</string>
 </resources>

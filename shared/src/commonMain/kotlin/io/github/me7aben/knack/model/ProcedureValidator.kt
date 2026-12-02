@@ -62,6 +62,21 @@ enum class ValidationCode {
     /** Every option of a choose step is right, so there is nothing to choose. */
     NoWrongOption,
 
+    /** args: model, known models comma-separated. */
+    UnknownIntroModel,
+
+    /** args: the unknown ids comma-separated, model. */
+    UnknownHotspotIds,
+
+    /** args: the repeated ids, comma-separated. */
+    DuplicateHotspotIds,
+
+    /** args: fewest points, most points, points found. */
+    IntroHotspotCount,
+
+    /** args: the point id whose name or explanation is blank, or "text" for the intro's own text. */
+    EmptyIntroText,
+
     /** args: file name, the decoder's own (English) reason. */
     UnreadableFile,
 
@@ -106,6 +121,7 @@ data class ValidationError(
  * - SetValue: a scene must be one of [Scenes.forSetValue]
  * - Hold: fillMillis > 0 and 0 <= windowStart < windowEnd <= 1; a scene must be one of [Scenes.forHold]
  * - Checklist: at least one item
+ * - Intro (optional): see [IntroRules]
  */
 object ProcedureValidator {
     fun validate(procedure: Procedure): List<ValidationError> =
@@ -137,6 +153,7 @@ object ProcedureValidator {
             procedure.steps.forEach { step ->
                 stepProblem(step)?.let { add(ValidationError(step.id, it.message, it.code, it.args)) }
             }
+            procedure.intro?.let { addAll(IntroRules.check(it)) }
         }
 
     /** A problem of one step: its code, the English text and the code's arguments. */

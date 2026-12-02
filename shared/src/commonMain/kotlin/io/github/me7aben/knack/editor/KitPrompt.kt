@@ -1,5 +1,7 @@
 package io.github.me7aben.knack.editor
 
+import io.github.me7aben.knack.model.IntroModels
+
 /**
  * Making a kit with any chat assistant (Gemini, ChatGPT…), with no key in the app: [build] writes
  * instructions the teacher copies into the chat together with their manual, and [extractJson]
@@ -11,6 +13,10 @@ object KitPrompt {
     fun build(material: String): String =
         buildString {
             append(INSTRUCTIONS.trimIndent())
+            append("\n\n")
+            append(introRules())
+            append("\n\n")
+            append(EXAMPLE.trimIndent())
             append("\n\n=== SOURCE MATERIAL ===\n")
             append(material.trim().ifEmpty { NO_MATERIAL })
             append("\n=== END ===\n")
@@ -73,7 +79,29 @@ object KitPrompt {
 
         Every step also has: "type", "id", "instruction": { "en", "es" }, and optionally
         "hint": { "en", "es" } and "critical".
+    """
 
+    /** The optional intro, with the models the app has and the ids of their points, from [IntroModels]. */
+    private fun introRules(): String =
+        buildString {
+            appendLine("INTRO (optional, only when the procedure uses one of these 3D models)")
+            appendLine("- Before a practice the student turns a 3D model and taps marked points to learn")
+            appendLine("  what each one is. Add \"intro\" next to \"steps\" only if the material is about one")
+            appendLine("  of these models; otherwise leave it out.")
+            IntroModels.hotspots.forEach { (model, ids) ->
+                appendLine("- Model \"$model\": point ids ${ids.joinToString { "\"$it\"" }}.")
+            }
+            val range = IntroModels.hotspotCount
+            appendLine(
+                "- ${range.first} to ${range.last} points, each id once, the ones the procedure needs. Each point",
+            )
+            appendLine("  has a short \"label\" and an \"explain\" of one or two sentences that agrees with the steps.")
+            appendLine("- Shape: \"intro\": { \"model\": \"multimeter\", \"text\": { \"en\", \"es\" } (optional),")
+            appendLine("  \"hotspots\": [ { \"id\": \"socket_com\", \"label\": { \"en\", \"es\" },")
+            append("  \"explain\": { \"en\", \"es\" } } ] }")
+        }
+
+    private const val EXAMPLE = """
         JSON SHAPE (an example with made-up content; write your own from the material)
         {
           "schemaVersion": 1,

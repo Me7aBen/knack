@@ -15,6 +15,8 @@ data class Procedure(
     val steps: List<Step>,
     /** Optional time target for the whole practice. Going over it costs points (see scoring). */
     val timeTargetSeconds: Int? = null,
+    /** Optional exploration of a bundled 3D model, shown before a practice (not before an exam). */
+    val intro: Intro? = null,
 ) {
     companion object {
         /** The only package format version this app can read. */

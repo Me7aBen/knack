@@ -67,7 +67,7 @@ import io.github.me7aben.knack.ui.theme.SectionLabel
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The kit as cards a teacher can read and change without knowing JSON: its title, then one card per
+ * The kit as cards a teacher can read and change without knowing JSON: its title, its intro, then one card per
  * step with what the student does, whether it is critical, its hint and its list or numbers. Every
  * change goes out as a new [Procedure] through [onChange]; texts are edited in [language].
  */
@@ -98,22 +98,16 @@ internal fun StepsEditor(
             style = KnackTheme.type.small,
             color = bench.help,
         )
-        PaperCard(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                EditorField(
-                    procedure.title.forLanguage(language),
-                    { onChange(KitEdits.setTitle(procedure, language, it)) },
-                    stringResource(Res.string.editor_kit_title),
-                    Modifier.fillMaxWidth().testTag("editor-kit-title"),
-                )
-                EditorField(
-                    procedure.summary.forLanguage(language),
-                    { onChange(KitEdits.setSummary(procedure, language, it)) },
-                    stringResource(Res.string.editor_kit_summary),
-                    Modifier.fillMaxWidth(),
-                )
-            }
-        }
+        TitleCard(procedure, language, onChange)
+        // Working on the intro puts it in the preview.
+        val introFocus = Modifier.onFocusEvent { if (it.hasFocus) onFocus(INTRO_FOCUS) }
+        IntroCard(
+            procedure,
+            language,
+            onChange,
+            focused = focused == INTRO_FOCUS,
+            modifier = introFocus.clickable { onFocus(INTRO_FOCUS) },
+        )
         procedure.steps.forEachIndexed { index, step ->
             StepCard(
                 step = step,
@@ -134,6 +128,31 @@ internal fun StepsEditor(
         AddStepRow(procedure) {
             onChange(it)
             onFocus(it.steps.lastIndex)
+        }
+    }
+}
+
+/** The kit's title and summary. */
+@Composable
+private fun TitleCard(
+    procedure: Procedure,
+    language: String,
+    onChange: (Procedure) -> Unit,
+) {
+    PaperCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            EditorField(
+                procedure.title.forLanguage(language),
+                { onChange(KitEdits.setTitle(procedure, language, it)) },
+                stringResource(Res.string.editor_kit_title),
+                Modifier.fillMaxWidth().testTag("editor-kit-title"),
+            )
+            EditorField(
+                procedure.summary.forLanguage(language),
+                { onChange(KitEdits.setSummary(procedure, language, it)) },
+                stringResource(Res.string.editor_kit_summary),
+                Modifier.fillMaxWidth(),
+            )
         }
     }
 }

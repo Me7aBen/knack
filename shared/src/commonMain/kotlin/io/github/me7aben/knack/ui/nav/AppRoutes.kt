@@ -5,16 +5,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.engine.Mode
 import io.github.me7aben.knack.engine.PracticeState
+import io.github.me7aben.knack.intro.IntroShowing
 import io.github.me7aben.knack.model.Procedure
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.critical_what
@@ -26,6 +31,7 @@ import io.github.me7aben.knack.scoring.Scoring
 import io.github.me7aben.knack.ui.catalog.KitCard
 import io.github.me7aben.knack.ui.editor.localized
 import io.github.me7aben.knack.ui.feedback.rememberFeedback
+import io.github.me7aben.knack.ui.intro.IntroScreen
 import io.github.me7aben.knack.ui.kit.KitState
 import io.github.me7aben.knack.ui.kit.isFromTeacher
 import io.github.me7aben.knack.ui.practice.PracticeScreen
@@ -81,6 +87,9 @@ fun KitNotices(kits: List<KitState>?) {
  * A practice of a ready kit. The session lives as long as this [screen] (a retry is a new screen).
  * [onFinished] gets the final state once, before the result replaces the practice; [onProgress] gets
  * the state at the start and whenever a step ends or an answer is wrong.
+ *
+ * A kit with an intro shows it first, in practice mode only: not in an exam, a one-step drill or a
+ * retry. The practice, and its clock, start when the learner leaves the intro.
  */
 @Composable
 internal fun PracticeRoute(
@@ -92,6 +101,36 @@ internal fun PracticeRoute(
     modifier: Modifier = Modifier,
     onFinished: (PracticeState) -> Unit = {},
     onProgress: (PracticeState) -> Unit = {},
+) {
+    val intro = ready.procedure.intro?.takeIf { screen.showsIntro }
+    var introDone by rememberSaveable(screen) { mutableStateOf(intro == null) }
+    if (intro != null && !introDone) {
+        val feedback = rememberFeedback()
+        // A platform that can show the model in the room (an XR headset) follows this.
+        DisposableEffect(intro.model) {
+            IntroShowing.show(intro.model)
+            onDispose { IntroShowing.hide(intro.model) }
+        }
+        IntroScreen(intro, feedback, muted, onMuteChange, { backStack.pop() }, { introDone = true }, modifier)
+        return
+    }
+    PracticeSessionRoute(screen, ready, muted, onMuteChange, backStack, modifier, onFinished, onProgress)
+}
+
+/** Whether this practice starts with the kit's intro, if it has one. */
+private val Screen.Practice.showsIntro: Boolean
+    get() = mode == Mode.Practice && onlyStep == null && withIntro
+
+@Composable
+private fun PracticeSessionRoute(
+    screen: Screen.Practice,
+    ready: KitState.Ready,
+    muted: Boolean,
+    onMuteChange: (Boolean) -> Unit,
+    backStack: BackStack,
+    modifier: Modifier,
+    onFinished: (PracticeState) -> Unit,
+    onProgress: (PracticeState) -> Unit,
 ) {
     val feedback = rememberFeedback()
     val session =
@@ -163,7 +202,7 @@ internal fun ResultRoute(
                 screen.onlyStep?.let { Screen.Practice(screen.kitId, Mode.Practice, screen.attempt + 1, onlyStep = it) }
                     ?: criticalStepId(screen.state)
                         ?.let { Screen.Practice(screen.kitId, Mode.Practice, screen.attempt + 1, onlyStep = it) }
-                    ?: Screen.Practice(screen.kitId, screen.mode, screen.attempt + 1)
+                    ?: Screen.Practice(screen.kitId, screen.mode, screen.attempt + 1, withIntro = false)
             backStack.replaceTop(again)
         },
         onBack = backStack::reset,
