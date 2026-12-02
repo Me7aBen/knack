@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -168,6 +169,7 @@ fun PracticeStepFrame(
     footer: (@Composable () -> Unit)? = null,
     speech: String? = null,
     overlay: (@Composable BoxScope.() -> Unit)? = null,
+    buddyInCorner: Boolean = true,
     bench: @Composable BoxScope.() -> Unit,
 ) {
     val critical = notice as? StepNotice.Critical
@@ -177,19 +179,18 @@ fun PracticeStepFrame(
         modifier
             .fillMaxSize()
             .onGloballyPositioned { frame = it }
-            .pointerInput(speechState) {
-                // A touch anywhere outside the bubble closes it; the touch still reaches the step.
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                    frame?.let { speechState.dismissOutside(it.localToWindow(down.position)) }
-                }
-            },
+            .closesSpeechOutside(speechState) { frame },
     ) {
         Column(
             Modifier
                 .fillMaxSize()
                 .safeContentPadding()
-                .padding(start = Bench.Gutter, end = Bench.Gutter, top = Bench.Gutter, bottom = BottomClearance),
+                .stepPadding(buddyInCorner)
+                // On a tablet or a headset panel the step stays in a centered column: answers keep their
+                // checkbox near their text and the drawn bench stays in reach.
+                .wrapContentWidth()
+                .widthIn(max = StepMaxWidth)
+                .fillMaxWidth(),
         ) {
             TopStrip(header, muted, actions)
             AnimatedContent(notice, transitionSpec = { fadeIn() togetherWith fadeOut() }) { current ->
@@ -208,7 +209,16 @@ fun PracticeStepFrame(
                 Box(Modifier.padding(top = BenchGap)) { it() }
             }
         }
-        StepCorners(critical != null, buddy, actions, thought, belly, gaze, speech, speechState)
+        StepCorners(
+            critical != null,
+            buddy.takeIf { buddyInCorner },
+            actions,
+            thought,
+            belly,
+            gaze,
+            speech,
+            speechState,
+        )
         overlay?.let {
             // The step stays visible behind the overlay but frozen: touches stop here.
             Box(
@@ -225,7 +235,29 @@ fun PracticeStepFrame(
 
 /** Room kept under the bench for the hint coin and the character. */
 private val BottomClearance = 104.dp
+
+/** The frame's margins; without the buddy in the corner, the bench takes the room the corner kept free. */
+private fun Modifier.stepPadding(buddyInCorner: Boolean) =
+    padding(
+        start = Bench.Gutter,
+        end = Bench.Gutter,
+        top = Bench.Gutter,
+        bottom = if (buddyInCorner) BottomClearance else Bench.Gutter,
+    )
+
+/** A touch anywhere outside the buddy's bubble closes it; the touch still reaches the step. */
+private fun Modifier.closesSpeechOutside(
+    speech: SpeechState,
+    frame: () -> LayoutCoordinates?,
+) = pointerInput(speech) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        frame()?.let { speech.dismissOutside(it.localToWindow(down.position)) }
+    }
+}
+
 private val BenchGap = 16.dp
+private val StepMaxWidth = 760.dp
 
 @Composable
 private fun TopStrip(
@@ -319,7 +351,7 @@ private fun Explained(
 @Composable
 private fun BoxScope.StepCorners(
     critical: Boolean,
-    buddy: BuddyState,
+    buddy: BuddyState?,
     actions: StepActions,
     thought: Thought?,
     belly: BellyGlyph?,
@@ -354,18 +386,21 @@ private fun BoxScope.StepCorners(
         }
     }
     var replay by remember { mutableIntStateOf(0) }
-    BenchBuddy(
-        buddy,
-        Modifier
-            .align(Alignment.BottomEnd)
-            .safeContentPadding()
-            .padding(end = Bench.BuddyEnd, bottom = Bench.BuddyBottom)
-            .size(Bench.BuddySize)
-            .squashClickable(speech != null, stringResource(Res.string.buddy_say_again)) { replay++ }
-            .testTag("step-buddy"),
-        belly = belly,
-        gaze = gaze,
-    )
+    // A screen that shows the buddy elsewhere (the intro, beside the model) leaves the corner empty.
+    if (buddy != null) {
+        BenchBuddy(
+            buddy,
+            Modifier
+                .align(Alignment.BottomEnd)
+                .safeContentPadding()
+                .padding(end = Bench.BuddyEnd, bottom = Bench.BuddyBottom)
+                .size(Bench.BuddySize)
+                .squashClickable(speech != null, stringResource(Res.string.buddy_say_again)) { replay++ }
+                .testTag("step-buddy"),
+            belly = belly,
+            gaze = gaze,
+        )
+    }
     // The buddy's words float above the footer, over the content, with the tail pointing down at it.
     val speechLane =
         Modifier

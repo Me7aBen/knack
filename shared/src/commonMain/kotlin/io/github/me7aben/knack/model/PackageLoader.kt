@@ -36,7 +36,17 @@ object PackageLoader {
     ): LoadResult {
         val procedure =
             decode(procedureJson).getOrElse { e ->
-                return LoadResult.Invalid(listOf(ValidationError(null, "$PROCEDURE_FILE cannot be read: ${e.message}")))
+                val reason = e.message.orEmpty()
+                return LoadResult.Invalid(
+                    listOf(
+                        ValidationError(
+                            null,
+                            "$PROCEDURE_FILE cannot be read: $reason",
+                            ValidationCode.UnreadableFile,
+                            listOf(PROCEDURE_FILE, reason),
+                        ),
+                    ),
+                )
             }
         val errors = ProcedureValidator.validate(procedure) + imageErrors(procedure, files)
         return if (errors.isEmpty()) LoadResult.Loaded(procedure) else LoadResult.Invalid(errors)
@@ -61,8 +71,15 @@ object PackageLoader {
             step.images().mapNotNull { path ->
                 val outside = !path.startsWith(IMAGES_DIR) || ".." in path
                 when {
-                    outside -> ValidationError(step.id, "image path must be inside $IMAGES_DIR: $path")
-                    path !in files -> ValidationError(step.id, "missing image: $path")
+                    outside ->
+                        ValidationError(
+                            step.id,
+                            "image path must be inside $IMAGES_DIR: $path",
+                            ValidationCode.ImageOutsideFolder,
+                            listOf(IMAGES_DIR, path),
+                        )
+                    path !in files ->
+                        ValidationError(step.id, "missing image: $path", ValidationCode.MissingImage, listOf(path))
                     else -> null
                 }
             }
@@ -75,6 +92,7 @@ object PackageLoader {
                 is Step.Order -> items
                 is Step.DragToTarget -> pieces + targets
                 is Step.Checklist -> items
+                is Step.Choose -> options
                 else -> emptyList()
             }
         return own + choices.mapNotNull { it.image }

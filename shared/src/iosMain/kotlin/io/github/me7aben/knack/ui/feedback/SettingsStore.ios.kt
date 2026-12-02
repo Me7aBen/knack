@@ -16,6 +16,23 @@ private object IosSettingsStore : SettingsStore {
         key: String,
         value: Boolean,
     ) = defaults.setBool(value, forKey = key)
+
+    override fun getInt(
+        key: String,
+        default: Int,
+    ) = if (defaults.objectForKey(key) == null) default else defaults.integerForKey(key).toInt()
+
+    override fun putInt(
+        key: String,
+        value: Int,
+    ) = defaults.setInteger(value.toLong(), forKey = key)
+
+    override fun getString(key: String): String? = defaults.stringForKey(key)
+
+    override fun putString(
+        key: String,
+        value: String,
+    ) = defaults.setObject(value, forKey = key)
 }
 
 @Composable

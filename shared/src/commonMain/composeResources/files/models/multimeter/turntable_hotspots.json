@@ -1,0 +1,1622 @@
+[
+ {
+  "frame": 0,
+  "hotspots": {
+   "display": {
+    "x": 0.5,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.5,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.396464,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.388889,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.5,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.611111,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.233597,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.767965,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 1,
+  "hotspots": {
+   "display": {
+    "x": 0.515067,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.522977,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.41249,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.408073,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.521486,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.63091,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.249353,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.772972,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 2,
+  "hotspots": {
+   "display": {
+    "x": 0.529676,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.545257,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.431175,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.43005,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.54232,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.646731,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.272724,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.769683,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 3,
+  "hotspots": {
+   "display": {
+    "x": 0.543384,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.566161,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.451952,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.454153,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.561868,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.658093,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.303001,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.758201,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 4,
+  "hotspots": {
+   "display": {
+    "x": 0.555773,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.585055,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.474188,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.479649,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.579536,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.664653,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.339263,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.738874,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 5,
+  "hotspots": {
+   "display": {
+    "x": 0.566468,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.601365,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.497208,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.505764,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.594788,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.666209,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.38041,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.712288,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 6,
+  "hotspots": {
+   "display": {
+    "x": 0.575143,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.614595,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.520313,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.531703,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.607159,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.662715,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.42519,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.679252,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 7,
+  "hotspots": {
+   "display": {
+    "x": 0.581535,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.624343,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.542801,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.556679,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.616275,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.654277,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.472243,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.64077,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 8,
+  "hotspots": {
+   "display": {
+    "x": 0.585449,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.630313,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.563989,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.579932,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.621857,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.641151,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.520139,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.59801,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 9,
+  "hotspots": {
+   "display": {
+    "x": 0.586767,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.632323,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.583232,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.600757,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.623737,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.623737,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.567424,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.552272,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 10,
+  "hotspots": {
+   "display": {
+    "x": 0.585449,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.630313,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.599946,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.618521,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.621857,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.602563,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.61266,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.504946,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 11,
+  "hotspots": {
+   "display": {
+    "x": 0.581535,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.624343,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.613624,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.632683,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.616275,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.578273,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.654473,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.45747,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 12,
+  "hotspots": {
+   "display": {
+    "x": 0.575143,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.614595,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.623849,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.642814,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.607159,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.551604,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.691592,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.411286,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 13,
+  "hotspots": {
+   "display": {
+    "x": 0.566468,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.601365,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.630311,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.648605,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.594788,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.523367,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.72289,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.367798,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 14,
+  "hotspots": {
+   "display": {
+    "x": 0.555773,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.585055,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.632813,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.649881,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.579536,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.49442,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.747415,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.328326,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 15,
+  "hotspots": {
+   "display": {
+    "x": 0.543384,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.566161,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.63128,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.646603,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.561868,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.465643,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.764423,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.294071,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 16,
+  "hotspots": {
+   "display": {
+    "x": 0.529676,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.545257,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.625758,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.638871,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.54232,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.43791,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.773396,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.266073,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 17,
+  "hotspots": {
+   "display": {
+    "x": 0.515067,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.522977,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.616415,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.626919,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.521486,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.412063,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.774063,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.245182,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 18,
+  "hotspots": {
+   "display": {
+    "x": 0.5,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.5,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.603535,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.611111,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.5,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.388889,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.766402,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.232034,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 19,
+  "hotspots": {
+   "display": {
+    "x": 0.484933,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.477022,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.587509,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.591926,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.478513,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.36909,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.750647,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.227028,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 20,
+  "hotspots": {
+   "display": {
+    "x": 0.470323,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.454742,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.568824,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.569949,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.457679,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.353269,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.727276,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.230316,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 21,
+  "hotspots": {
+   "display": {
+    "x": 0.456616,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.433838,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.548048,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.545846,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.438131,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.341906,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.696999,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.241798,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 22,
+  "hotspots": {
+   "display": {
+    "x": 0.444227,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.414944,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.525812,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.52035,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.420463,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.335347,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.660736,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.261126,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 23,
+  "hotspots": {
+   "display": {
+    "x": 0.433532,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.398634,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.502791,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.494236,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.405211,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.33379,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.61959,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.287711,
+    "y": 0.534406,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 24,
+  "hotspots": {
+   "display": {
+    "x": 0.424857,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.385404,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.479686,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.468297,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.39284,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.337284,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.57481,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.320747,
+    "y": 0.534406,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 25,
+  "hotspots": {
+   "display": {
+    "x": 0.418465,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.375657,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.457198,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.443321,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.383725,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.345722,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.527757,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.35923,
+    "y": 0.534406,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 26,
+  "hotspots": {
+   "display": {
+    "x": 0.41455,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.369687,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.436011,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.420067,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.378142,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.358848,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.47986,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.401989,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 27,
+  "hotspots": {
+   "display": {
+    "x": 0.413232,
+    "y": 0.182475,
+    "visible": false
+   },
+   "dial": {
+    "x": 0.367676,
+    "y": 0.489899,
+    "visible": false
+   },
+   "off": {
+    "x": 0.416767,
+    "y": 0.39899,
+    "visible": false
+   },
+   "socket_10a": {
+    "x": 0.399242,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.376262,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_com": {
+    "x": 0.376262,
+    "y": 0.747475,
+    "visible": false
+   },
+   "probe_red": {
+    "x": 0.432575,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.447727,
+    "y": 0.534407,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 28,
+  "hotspots": {
+   "display": {
+    "x": 0.41455,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.369687,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.400053,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.381479,
+    "y": 0.747475,
+    "visible": false
+   },
+   "socket_vohm": {
+    "x": 0.378142,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.397436,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.387339,
+    "y": 0.503871,
+    "visible": false
+   },
+   "probe_black": {
+    "x": 0.495053,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 29,
+  "hotspots": {
+   "display": {
+    "x": 0.418465,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.375657,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.386376,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.367316,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.383725,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.421727,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.345527,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.542529,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 30,
+  "hotspots": {
+   "display": {
+    "x": 0.424857,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.385404,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.376151,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.357185,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.39284,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.448396,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.308407,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.588713,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 31,
+  "hotspots": {
+   "display": {
+    "x": 0.433532,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.398634,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.369689,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.351394,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.405211,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.476632,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.27711,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.632202,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 32,
+  "hotspots": {
+   "display": {
+    "x": 0.444227,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.414944,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.367186,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.350118,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.420463,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.505579,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.252584,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.671673,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 33,
+  "hotspots": {
+   "display": {
+    "x": 0.456616,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.433838,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.368719,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.353396,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.438131,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.534356,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.235576,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.705929,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 34,
+  "hotspots": {
+   "display": {
+    "x": 0.470323,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.454742,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.374241,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.361128,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.457679,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.562089,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.226603,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.733927,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 35,
+  "hotspots": {
+   "display": {
+    "x": 0.484933,
+    "y": 0.182475,
+    "visible": true
+   },
+   "dial": {
+    "x": 0.477022,
+    "y": 0.489899,
+    "visible": true
+   },
+   "off": {
+    "x": 0.383584,
+    "y": 0.39899,
+    "visible": true
+   },
+   "socket_10a": {
+    "x": 0.37308,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_vohm": {
+    "x": 0.478513,
+    "y": 0.747475,
+    "visible": true
+   },
+   "socket_com": {
+    "x": 0.587936,
+    "y": 0.747475,
+    "visible": true
+   },
+   "probe_red": {
+    "x": 0.225937,
+    "y": 0.503871,
+    "visible": true
+   },
+   "probe_black": {
+    "x": 0.754817,
+    "y": 0.534407,
+    "visible": true
+   }
+  }
+ }
+]

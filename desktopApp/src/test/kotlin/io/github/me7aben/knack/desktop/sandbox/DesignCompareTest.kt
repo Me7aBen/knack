@@ -37,14 +37,6 @@ import io.github.me7aben.knack.ui.kit.CrimperGeometry
 import io.github.me7aben.knack.ui.kit.CrimperScene
 import io.github.me7aben.knack.ui.kit.Rj45PlugScene
 import io.github.me7aben.knack.ui.kit.T568B
-import io.github.me7aben.knack.ui.learn.CapsuleScreen
-import io.github.me7aben.knack.ui.learn.KitPathScreen
-import io.github.me7aben.knack.ui.learn.LearnStage
-import io.github.me7aben.knack.ui.learn.RecallOption
-import io.github.me7aben.knack.ui.learn.RecallScreen
-import io.github.me7aben.knack.ui.learn.SkillMeter
-import io.github.me7aben.knack.ui.learn.StageKind
-import io.github.me7aben.knack.ui.learn.StageStatus
 import io.github.me7aben.knack.ui.live.ClassClosePanel
 import io.github.me7aben.knack.ui.live.ClassGlance
 import io.github.me7aben.knack.ui.live.ClassGradeRow
@@ -60,6 +52,7 @@ import io.github.me7aben.knack.ui.practice.StepHeader
 import io.github.me7aben.knack.ui.practice.StepNotice
 import io.github.me7aben.knack.ui.result.CriticalNote
 import io.github.me7aben.knack.ui.result.ResultScreen
+import io.github.me7aben.knack.ui.system.AppLanguage
 import io.github.me7aben.knack.ui.system.AppSettings
 import io.github.me7aben.knack.ui.system.FirstRunScreen
 import io.github.me7aben.knack.ui.system.KitProgress
@@ -301,50 +294,10 @@ class DesignCompareTest {
             "progress" to {
                 ProgressScreen(5, 9, listOf(true, true, true, true, true, false, false), s.progress())
             },
-            "settings" to { SettingsScreen(AppSettings(language = if (s.es) "es" else "en"), {}, {}) },
+            "settings" to {
+                SettingsScreen(AppSettings(language = if (s.es) AppLanguage.Spanish else AppLanguage.English), {}, {})
+            },
             "first-run" to { FirstRunScreen({}) },
-            "kit-path" to {
-                KitPathScreen(s("Crimp an RJ45 cable", "Crimpar un cable RJ45"), s.stages(), s.skills(), {}, {})
-            },
-            "capsule" to {
-                CapsuleScreen(
-                    1,
-                    3,
-                    s("Why twisted pairs?", "¿Por qué pares trenzados?"),
-                    s(
-                        "Each pair is twisted so the noise on one wire cancels the other. " +
-                            "Keep the twist until the last 13 mm.",
-                        "Cada par va trenzado para que el ruido de un cable anule el del otro. " +
-                            "Mantén el trenzado hasta los últimos 13 mm.",
-                    ),
-                    {},
-                    {},
-                )
-            },
-            "recall" to {
-                RecallScreen(
-                    0,
-                    2,
-                    s("How much do you untwist?", "¿Cuánto destrenzas?"),
-                    listOf(
-                        RecallOption("5", s("About 5 mm", "Unos 5 mm")),
-                        RecallOption("13", s("About 13 mm", "Unos 13 mm")),
-                        RecallOption("all", s("As much as fits", "Todo lo que entre")),
-                    ),
-                    picked = "13",
-                    correctId = "13",
-                    why =
-                        s(
-                            "more than that and the twist stops cancelling noise; " +
-                                "less and the wires won't reach the pins.",
-                            "si destrenzas más, el par deja de anular el ruido; " +
-                                "si destrenzas menos, los cables no llegan a los pines.",
-                        ),
-                    onPick = {},
-                    onClose = {},
-                    thought = s("This question comes back in a few days", "Esta pregunta vuelve en unos días"),
-                )
-            },
         )
     }
 
@@ -482,43 +435,6 @@ class DesignCompareTest {
                 KitProgress("led", this("LED breadboard", "LED en protoboard"), 60),
                 KitProgress("solder", this("Solder joints", "Soldaduras"), 30),
                 KitProgress("wheel", this("Wheel star", "Rueda en estrella"), null),
-            )
-
-        fun stages() =
-            listOf(
-                LearnStage(
-                    StageKind.Capsule,
-                    this("2 min · why the order matters", "2 min · por qué importa el orden"),
-                    StageStatus.Done,
-                ),
-                LearnStage(
-                    StageKind.Watch,
-                    this("The procedure plays by itself", "Mira cómo se hace"),
-                    StageStatus.Done,
-                ),
-                LearnStage(
-                    StageKind.Guided,
-                    this("Hints when you need them", "Pistas cuando las necesites"),
-                    StageStatus.Current,
-                ),
-                LearnStage(
-                    StageKind.Solo,
-                    this("Unlocks at 3/4 skills", "Se abre con 3 de 4 habilidades"),
-                    StageStatus.Locked,
-                ),
-                LearnStage(
-                    StageKind.Exam,
-                    this("4 short stations · grade 0–20", "4 estaciones cortas · nota 0–20"),
-                    StageStatus.Locked,
-                ),
-            )
-
-        fun skills() =
-            listOf(
-                SkillMeter(this("Color order T568B", "Orden de colores T568B"), 3),
-                SkillMeter(this("Untwist and trim 13 mm", "Destrenzar y cortar 13 mm"), 2),
-                SkillMeter(this("Seat all 8 pins", "Asentar los 8 pines"), 4),
-                SkillMeter(this("Crimp in the window", "Crimpar en la ventana"), 1, reviewDue = true),
             )
     }
 

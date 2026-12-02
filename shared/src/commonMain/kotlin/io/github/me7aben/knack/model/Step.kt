@@ -58,7 +58,11 @@ sealed interface Step {
         override val image: String? = null,
     ) : Step
 
-    /** Drop pieces on targets: place a part, or classify it into a bin. */
+    /**
+     * Drop pieces on targets: place a part, or classify it into a bin. With the scene
+     * [Scenes.SWIPE] the pieces are cards swiped into two piles; with [Scenes.MATCH] they are
+     * joined by lines to the targets, one to one.
+     */
     @Serializable
     @SerialName("dragToTarget")
     data class DragToTarget(
@@ -117,6 +121,38 @@ sealed interface Step {
         override val id: String,
         override val instruction: LocalizedText,
         val items: List<Choice>,
+        override val hint: LocalizedText? = null,
+        override val critical: Boolean = false,
+        override val image: String? = null,
+    ) : Step
+
+    /**
+     * Answer a short question (the [instruction]) by picking one of a few [options]. Picking any of
+     * [correctOptionIds] is right; a wrong option can say why with its `explain`.
+     */
+    @Serializable
+    @SerialName("choose")
+    data class Choose(
+        override val id: String,
+        override val instruction: LocalizedText,
+        val options: List<Choice>,
+        val correctOptionIds: Set<String>,
+        override val hint: LocalizedText? = null,
+        override val critical: Boolean = false,
+        override val image: String? = null,
+    ) : Step
+
+    /**
+     * Learn before the questions: a drawing (the kit's art for this step, or [image]) with numbered
+     * [points]. Each one opens its explanation; the step is done once every point has been opened.
+     * There is no wrong answer.
+     */
+    @Serializable
+    @SerialName("explore")
+    data class Explore(
+        override val id: String,
+        override val instruction: LocalizedText,
+        val points: List<ExplorePoint>,
         override val hint: LocalizedText? = null,
         override val critical: Boolean = false,
         override val image: String? = null,

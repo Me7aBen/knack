@@ -14,7 +14,10 @@ data class ProgressSummary(
     val bestStreak: Int,
     /** This week, Monday first: true on the days that count. */
     val week: List<Boolean>,
-    /** The best finished exam per procedure id, 0–100. Practice runs never count here. */
+    /**
+     * The best finished exam per procedure id, 0–100. Practice runs never count here, and neither does
+     * an exam failed by a critical mistake: its result says no grade is recorded.
+     */
     val bestExamPercent: Map<String, Int>,
 ) {
     companion object {
@@ -35,7 +38,7 @@ data class ProgressSummary(
                 week = List(DAYS_IN_WEEK) { (monday + it) in days },
                 bestExamPercent =
                     finished
-                        .filter { it.mode == Mode.Exam }
+                        .filter { it.mode == Mode.Exam && it.criticalErrors == 0 }
                         .groupBy { it.procedureId }
                         .mapValues { (_, exams) -> exams.maxOf { it.percent } },
             )

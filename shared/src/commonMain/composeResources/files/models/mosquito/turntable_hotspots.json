@@ -1,0 +1,1262 @@
+[
+ {
+  "frame": 0,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.90382,
+    "y": 0.507443,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.748672,
+    "y": 0.441834,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.585585,
+    "y": 0.362114,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.424491,
+    "y": 0.341977,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.149525,
+    "y": 0.479217,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.571351,
+    "y": 0.782802,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 1,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.887408,
+    "y": 0.488021,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.752503,
+    "y": 0.430821,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.589161,
+    "y": 0.35905,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.438433,
+    "y": 0.345184,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.151645,
+    "y": 0.497274,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.640522,
+    "y": 0.776252,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 2,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.861028,
+    "y": 0.470154,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.748947,
+    "y": 0.41998,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.590354,
+    "y": 0.355904,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.454855,
+    "y": 0.347808,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.165553,
+    "y": 0.515409,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.703965,
+    "y": 0.765093,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 3,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.826104,
+    "y": 0.454189,
+    "visible": false
+   },
+   "eyes": {
+    "x": 0.738476,
+    "y": 0.409627,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.589167,
+    "y": 0.352772,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.473233,
+    "y": 0.349749,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.191661,
+    "y": 0.532968,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.759117,
+    "y": 0.749962,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 4,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.784055,
+    "y": 0.440376,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.721721,
+    "y": 0.40003,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.585674,
+    "y": 0.349749,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.492953,
+    "y": 0.350935,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.229854,
+    "y": 0.549224,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.804048,
+    "y": 0.731673,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 5,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.736247,
+    "y": 0.428891,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.699419,
+    "y": 0.391415,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.580014,
+    "y": 0.346922,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.513339,
+    "y": 0.35132,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.279365,
+    "y": 0.563423,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.837533,
+    "y": 0.711129,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 6,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.683965,
+    "y": 0.419849,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.672375,
+    "y": 0.383962,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.572386,
+    "y": 0.34437,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.533686,
+    "y": 0.350887,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.338708,
+    "y": 0.574838,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.859037,
+    "y": 0.689247,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 7,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.628418,
+    "y": 0.413325,
+    "visible": false
+   },
+   "eyes": {
+    "x": 0.641431,
+    "y": 0.377812,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.563035,
+    "y": 0.342162,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.553288,
+    "y": 0.349655,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.405682,
+    "y": 0.58284,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.868623,
+    "y": 0.666897,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 8,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.570742,
+    "y": 0.409363,
+    "visible": false
+   },
+   "eyes": {
+    "x": 0.607442,
+    "y": 0.373073,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.552244,
+    "y": 0.340358,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.571476,
+    "y": 0.34767,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.477477,
+    "y": 0.58696,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.866834,
+    "y": 0.64485,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 9,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.51202,
+    "y": 0.407988,
+    "visible": false
+   },
+   "eyes": {
+    "x": 0.571268,
+    "y": 0.36982,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.540331,
+    "y": 0.339002,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.587644,
+    "y": 0.345009,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.550873,
+    "y": 0.586949,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.854556,
+    "y": 0.623765,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 10,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.453309,
+    "y": 0.409205,
+    "visible": false
+   },
+   "eyes": {
+    "x": 0.533762,
+    "y": 0.368101,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.527635,
+    "y": 0.338131,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.601277,
+    "y": 0.34177,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.622505,
+    "y": 0.582807,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.832893,
+    "y": 0.604177,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 11,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.395665,
+    "y": 0.41301,
+    "visible": false
+   },
+   "eyes": {
+    "x": 0.495776,
+    "y": 0.367943,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.51451,
+    "y": 0.337766,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.611967,
+    "y": 0.338071,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.689162,
+    "y": 0.574785,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.803064,
+    "y": 0.586503,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 12,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.340168,
+    "y": 0.419378,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.458158,
+    "y": 0.369346,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.50132,
+    "y": 0.337915,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.619426,
+    "y": 0.334041,
+    "visible": false
+   },
+   "abdomen": {
+    "x": 0.748054,
+    "y": 0.563352,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.766324,
+    "y": 0.57106,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 13,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.287949,
+    "y": 0.428269,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.421757,
+    "y": 0.372292,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.488427,
+    "y": 0.338575,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.623488,
+    "y": 0.329815,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.797007,
+    "y": 0.549139,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.723915,
+    "y": 0.558077,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 14,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.240208,
+    "y": 0.439608,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.387424,
+    "y": 0.376735,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.476192,
+    "y": 0.33973,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.624103,
+    "y": 0.32553,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.834563,
+    "y": 0.532874,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.677035,
+    "y": 0.547718,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 15,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.198224,
+    "y": 0.453284,
+    "visible": false
+   },
+   "eyes": {
+    "x": 0.356017,
+    "y": 0.382606,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.464958,
+    "y": 0.34135,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.621334,
+    "y": 0.321315,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.859986,
+    "y": 0.515311,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.626827,
+    "y": 0.54009,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 16,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.163352,
+    "y": 0.469124,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.328387,
+    "y": 0.389805,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.455052,
+    "y": 0.343394,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.615343,
+    "y": 0.317296,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.873189,
+    "y": 0.497174,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.574382,
+    "y": 0.535262,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 17,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.137,
+    "y": 0.486884,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.305376,
+    "y": 0.398199,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.446769,
+    "y": 0.345809,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.606375,
+    "y": 0.313584,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.874612,
+    "y": 0.47912,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.520751,
+    "y": 0.533275,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 18,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.120584,
+    "y": 0.506223,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.287792,
+    "y": 0.407613,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.44037,
+    "y": 0.348529,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.594746,
+    "y": 0.310278,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.865083,
+    "y": 0.461711,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.46696,
+    "y": 0.534143,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 19,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.115446,
+    "y": 0.526689,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.27638,
+    "y": 0.417833,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.436071,
+    "y": 0.35148,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.58083,
+    "y": 0.307462,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.845687,
+    "y": 0.44541,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.414029,
+    "y": 0.53786,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 20,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.122743,
+    "y": 0.547708,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.271787,
+    "y": 0.428599,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.434033,
+    "y": 0.354577,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.565043,
+    "y": 0.305205,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.817647,
+    "y": 0.430581,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.362996,
+    "y": 0.544396,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 21,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.143303,
+    "y": 0.568577,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.274511,
+    "y": 0.439604,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.434354,
+    "y": 0.357729,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.547835,
+    "y": 0.30356,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.782241,
+    "y": 0.4175,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.314933,
+    "y": 0.553695,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 22,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.177451,
+    "y": 0.588482,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.284843,
+    "y": 0.450503,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.437065,
+    "y": 0.36084,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.529679,
+    "y": 0.302567,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.74074,
+    "y": 0.40637,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.27096,
+    "y": 0.565665,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 23,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.224849,
+    "y": 0.606533,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.302818,
+    "y": 0.460917,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.442119,
+    "y": 0.363811,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.511059,
+    "y": 0.302247,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.694375,
+    "y": 0.397333,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.232249,
+    "y": 0.580166,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 24,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.284357,
+    "y": 0.621823,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.328159,
+    "y": 0.470452,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.449393,
+    "y": 0.366546,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.49247,
+    "y": 0.302607,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.644319,
+    "y": 0.390488,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.200023,
+    "y": 0.596998,
+    "visible": false
+   }
+  }
+ },
+ {
+  "frame": 25,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.353976,
+    "y": 0.633507,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.360242,
+    "y": 0.478716,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.458685,
+    "y": 0.368955,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.474404,
+    "y": 0.30364,
+    "visible": false
+   },
+   "abdomen": {
+    "x": 0.591689,
+    "y": 0.385896,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.175528,
+    "y": 0.615879,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 26,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.430893,
+    "y": 0.640888,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.398087,
+    "y": 0.485348,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.469716,
+    "y": 0.370953,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.457344,
+    "y": 0.305322,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.537552,
+    "y": 0.383594,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.159995,
+    "y": 0.636434,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 27,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.511656,
+    "y": 0.643504,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.440377,
+    "y": 0.490039,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.482142,
+    "y": 0.372471,
+    "visible": false
+   },
+   "wings": {
+    "x": 0.44176,
+    "y": 0.307614,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.482945,
+    "y": 0.383601,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.15457,
+    "y": 0.658175,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 28,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.592455,
+    "y": 0.641187,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.48552,
+    "y": 0.492564,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.495562,
+    "y": 0.373456,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.428098,
+    "y": 0.310461,
+    "visible": false
+   },
+   "abdomen": {
+    "x": 0.428894,
+    "y": 0.385915,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.160223,
+    "y": 0.680493,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 29,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.669475,
+    "y": 0.634086,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.531733,
+    "y": 0.492799,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.509533,
+    "y": 0.373871,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.416769,
+    "y": 0.313794,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.376437,
+    "y": 0.390519,
+    "visible": false
+   },
+   "legs": {
+    "x": 0.177625,
+    "y": 0.702657,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 30,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.739247,
+    "y": 0.622647,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.577162,
+    "y": 0.490731,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.52359,
+    "y": 0.373701,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.408139,
+    "y": 0.317527,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.326639,
+    "y": 0.397377,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.207022,
+    "y": 0.723833,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 31,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.798936,
+    "y": 0.607553,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.620005,
+    "y": 0.486464,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.537266,
+    "y": 0.372954,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.402517,
+    "y": 0.321561,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.280616,
+    "y": 0.406425,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.248101,
+    "y": 0.743117,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 32,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.846518,
+    "y": 0.589644,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.658629,
+    "y": 0.480203,
+    "visible": false
+   },
+   "lyre": {
+    "x": 0.550106,
+    "y": 0.371655,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.400138,
+    "y": 0.325783,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.239538,
+    "y": 0.417567,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.299888,
+    "y": 0.75959,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 33,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.880833,
+    "y": 0.569826,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.691668,
+    "y": 0.472242,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.561693,
+    "y": 0.369851,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.401152,
+    "y": 0.330069,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.204629,
+    "y": 0.430658,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.360706,
+    "y": 0.772394,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 34,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.901525,
+    "y": 0.548992,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.718084,
+    "y": 0.462934,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.571659,
+    "y": 0.367606,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.405609,
+    "y": 0.334287,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.177155,
+    "y": 0.445496,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.428203,
+    "y": 0.780814,
+    "visible": true
+   }
+  }
+ },
+ {
+  "frame": 35,
+  "hotspots": {
+   "proboscis": {
+    "x": 0.908912,
+    "y": 0.527961,
+    "visible": true
+   },
+   "eyes": {
+    "x": 0.737195,
+    "y": 0.452666,
+    "visible": true
+   },
+   "lyre": {
+    "x": 0.5797,
+    "y": 0.364997,
+    "visible": true
+   },
+   "wings": {
+    "x": 0.413449,
+    "y": 0.338301,
+    "visible": true
+   },
+   "abdomen": {
+    "x": 0.158383,
+    "y": 0.461804,
+    "visible": true
+   },
+   "legs": {
+    "x": 0.499489,
+    "y": 0.784354,
+    "visible": true
+   }
+  }
+ }
+]

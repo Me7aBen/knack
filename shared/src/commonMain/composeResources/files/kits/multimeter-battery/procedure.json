@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "id": "multimeter-battery",
+  "title": {
+    "en": "Measure a battery with a multimeter",
+    "es": "Medir una pila con el multímetro"
+  },
+  "summary": {
+    "en": "Set up the meter, avoid the common mistakes and read a 9 V battery.",
+    "es": "Prepara el multímetro, evita los errores comunes y mide una pila de 9 V."
+  },
+  "intro": {
+    "model": "multimeter",
+    "text": {
+      "en": "Before measuring, get to know the meter: turn it and tap each point.",
+      "es": "Antes de medir, conoce el multímetro: gíralo y toca cada punto."
+    },
+    "hotspots": [
+      {
+        "id": "display",
+        "label": {
+          "en": "Display",
+          "es": "Pantalla"
+        },
+        "explain": {
+          "en": "Shows the reading. A minus sign only means the leads are the other way round: it shows the polarity.",
+          "es": "Muestra la lectura. Un signo menos solo indica que las puntas están al revés: muestra la polaridad."
+        }
+      },
+      {
+        "id": "dial",
+        "label": {
+          "en": "Dial",
+          "es": "Selector"
+        },
+        "explain": {
+          "en": "Selects what you measure and its range, like 20 V DC for a 9 V battery. Turn it only with the leads off the circuit.",
+          "es": "Elige qué mides y su escala, como 20 V de continua para una pila de 9 V. Gíralo solo con las puntas fuera del circuito."
+        }
+      },
+      {
+        "id": "off",
+        "label": {
+          "en": "OFF position",
+          "es": "Posición OFF"
+        },
+        "explain": {
+          "en": "Switches the meter off. Leave the dial here when you put the meter away, so its battery lasts.",
+          "es": "Apaga el multímetro. Deja aquí el selector al guardarlo, así dura su batería."
+        }
+      },
+      {
+        "id": "socket_com",
+        "label": {
+          "en": "COM socket",
+          "es": "Borne COM"
+        },
+        "explain": {
+          "en": "The common socket: the black lead always goes here.",
+          "es": "El borne común: la punta negra va siempre aquí."
+        }
+      },
+      {
+        "id": "socket_vohm",
+        "label": {
+          "en": "VΩmA socket",
+          "es": "Borne VΩmA"
+        },
+        "explain": {
+          "en": "The red lead goes here to measure voltage, resistance or small currents.",
+          "es": "Aquí va la punta roja para medir voltaje, resistencia o corrientes pequeñas."
+        }
+      },
+      {
+        "id": "socket_10a",
+        "label": {
+          "en": "10 A socket",
+          "es": "Borne 10 A"
+        },
+        "explain": {
+          "en": "Only for high currents, with the meter in series. Never for voltage: it would make a short circuit.",
+          "es": "Solo para corrientes altas, con el multímetro en serie. Nunca para voltaje: provocaría un cortocircuito."
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "type": "checklist",
+      "id": "prepare",
+      "instruction": {
+        "en": "Get the meter and the battery ready",
+        "es": "Prepara el multímetro y la pila"
+      },
+      "items": [
+        {
+          "id": "meter-battery",
+          "label": {
+            "en": "The meter turns on: its own battery is fine",
+            "es": "El multímetro enciende: su batería está bien"
+          }
+        },
+        {
+          "id": "leads-ok",
+          "label": {
+            "en": "Test leads with no cuts or bare metal",
+            "es": "Puntas sin cortes ni metal a la vista"
+          }
+        },
+        {
+          "id": "battery",
+          "label": {
+            "en": "A 9 V battery on the bench",
+            "es": "Una pila de 9 V en la mesa"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dragToTarget",
+      "id": "safe-habits",
+      "scene": "swipe",
+      "instruction": {
+        "en": "Safe habit or dangerous one?",
+        "es": "¿Hábito seguro o peligroso?"
+      },
+      "hint": {
+        "en": "Think about what touches the circuit, and what could short it.",
+        "es": "Piensa en qué toca el circuito y qué podría ponerlo en corto."
+      },
+      "targets": [
+        {
+          "id": "danger",
+          "label": {
+            "en": "Dangerous",
+            "es": "Peligroso"
+          }
+        },
+        {
+          "id": "safe",
+          "label": {
+            "en": "Safe",
+            "es": "Seguro"
+          }
+        }
+      ],
+      "pieces": [
+        {
+          "id": "turn-dial-connected",
+          "label": {
+            "en": "Turn the dial while the leads touch the circuit",
+            "es": "Girar el selector con las puntas tocando el circuito"
+          },
+          "explain": {
+            "en": "On the way the dial can pass a function that damages the meter.",
+            "es": "Al girar puede pasar por una función que dañe el multímetro."
+          }
+        },
+        {
+          "id": "check-leads",
+          "label": {
+            "en": "Check the leads for cuts before measuring",
+            "es": "Revisar que las puntas no tengan cortes"
+          },
+          "explain": {
+            "en": "A cut lead can shock you on circuits with higher voltage.",
+            "es": "Una punta cortada puede darte una descarga en circuitos de más tensión."
+          }
+        },
+        {
+          "id": "ten-amp-socket",
+          "label": {
+            "en": "Measure voltage with the red lead in the 10 A socket",
+            "es": "Medir voltaje con la punta roja en el borne de 10 A"
+          },
+          "explain": {
+            "en": "The 10 A socket has almost no resistance: on voltage it makes a short circuit.",
+            "es": "El borne de 10 A casi no tiene resistencia: en voltaje provoca un cortocircuito."
+          }
+        },
+        {
+          "id": "start-high",
+          "label": {
+            "en": "Start on a higher range when you don't know the value",
+            "es": "Empezar en una escala mayor si no sabes el valor"
+          },
+          "explain": {
+            "en": "A higher range protects the meter; then you go down to read precisely.",
+            "es": "Una escala mayor protege al multímetro; luego bajas para leer con precisión."
+          }
+        },
+        {
+          "id": "hold-metal",
+          "label": {
+            "en": "Hold the leads by their metal tips",
+            "es": "Sujetar las puntas por la parte metálica"
+          },
+          "explain": {
+            "en": "Your fingers become part of the circuit: hold them by the grip, behind the guard.",
+            "es": "Tus dedos entran al circuito: tómalas por el mango, detrás del tope."
+          }
+        },
+        {
+          "id": "switch-off",
+          "label": {
+            "en": "Switch the meter off when you finish",
+            "es": "Apagar el multímetro al terminar"
+          },
+          "explain": {
+            "en": "That way its own battery lasts.",
+            "es": "Así no se descarga su batería."
+          }
+        }
+      ],
+      "placement": {
+        "turn-dial-connected": "danger",
+        "check-leads": "safe",
+        "ten-amp-socket": "danger",
+        "start-high": "safe",
+        "hold-metal": "danger",
+        "switch-off": "safe"
+      }
+    },
+    {
+      "type": "dragToTarget",
+      "id": "sockets",
+      "scene": "match",
+      "instruction": {
+        "en": "Match each socket or setting with what it is for",
+        "es": "Une cada borne o posición con su uso"
+      },
+      "pieces": [
+        {
+          "id": "com",
+          "label": {
+            "en": "COM socket",
+            "es": "Borne COM"
+          },
+          "explain": {
+            "en": "COM is the common: the black lead always goes there.",
+            "es": "COM es el común: la punta negra va siempre ahí."
+          }
+        },
+        {
+          "id": "v-ohm",
+          "label": {
+            "en": "VΩmA socket",
+            "es": "Borne VΩmA"
+          },
+          "explain": {
+            "en": "Voltage, resistance and small currents are measured from here.",
+            "es": "Desde aquí se mide voltaje, resistencia y corrientes pequeñas."
+          }
+        },
+        {
+          "id": "ten-a",
+          "label": {
+            "en": "10 A socket",
+            "es": "Borne 10 A"
+          },
+          "explain": {
+            "en": "Only for high currents, with the meter in series.",
+            "es": "Solo para corrientes altas, con el multímetro en serie."
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "OFF position",
+            "es": "Posición OFF"
+          },
+          "explain": {
+            "en": "The dial rests in OFF when the meter is stored.",
+            "es": "El selector descansa en OFF cuando se guarda el multímetro."
+          }
+        }
+      ],
+      "targets": [
+        {
+          "id": "black-lead",
+          "label": {
+            "en": "The black lead, always",
+            "es": "La punta negra, siempre"
+          }
+        },
+        {
+          "id": "red-voltage",
+          "label": {
+            "en": "The red lead to measure voltage",
+            "es": "La punta roja para medir voltaje"
+          }
+        },
+        {
+          "id": "red-high-current",
+          "label": {
+            "en": "The red lead, only for high currents",
+            "es": "La punta roja, solo para corrientes altas"
+          }
+        },
+        {
+          "id": "storing",
+          "label": {
+            "en": "When you put the meter away",
+            "es": "Al guardar el multímetro"
+          }
+        }
+      ],
+      "placement": {
+        "com": "black-lead",
+        "v-ohm": "red-voltage",
+        "ten-a": "red-high-current",
+        "off": "storing"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "red-lead",
+      "critical": true,
+      "instruction": {
+        "en": "You will measure the battery. Where does the red lead go?",
+        "es": "Vas a medir la pila. ¿Dónde conectas la punta roja?"
+      },
+      "hint": {
+        "en": "The socket you pick decides what the meter measures, and what it can short.",
+        "es": "El borne que eliges decide qué mide el multímetro y qué puede poner en corto."
+      },
+      "options": [
+        {
+          "id": "ten-a",
+          "label": {
+            "en": "10 A socket",
+            "es": "Borne 10 A"
+          },
+          "explain": {
+            "en": "On voltage the 10 A socket shorts the battery: it gets hot and can blow the meter's fuse.",
+            "es": "En voltaje, el borne de 10 A pone la pila en corto: se calienta y puede quemar el fusible del multímetro."
+          }
+        },
+        {
+          "id": "v-ohm",
+          "label": {
+            "en": "VΩmA socket",
+            "es": "Borne VΩmA"
+          }
+        },
+        {
+          "id": "com",
+          "label": {
+            "en": "COM socket, with the black lead",
+            "es": "Borne COM, junto a la punta negra"
+          },
+          "explain": {
+            "en": "COM is for the black lead; with both there the meter measures nothing.",
+            "es": "COM es para la punta negra; con las dos ahí el multímetro no mide nada."
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "v-ohm"
+      ]
+    },
+    {
+      "type": "order",
+      "id": "measure",
+      "instruction": {
+        "en": "Put the measurement in order",
+        "es": "Ordena la medición"
+      },
+      "hint": {
+        "en": "First the dial, then the leads: never the other way round.",
+        "es": "Primero el selector, después las puntas: nunca al revés."
+      },
+      "items": [
+        {
+          "id": "read",
+          "label": {
+            "en": "Read the value on the display",
+            "es": "Leer el valor en la pantalla"
+          }
+        },
+        {
+          "id": "dial",
+          "label": {
+            "en": "Turn the dial to 20 V DC",
+            "es": "Girar el selector a 20 V de continua"
+          }
+        },
+        {
+          "id": "remove",
+          "label": {
+            "en": "Take the leads off the battery",
+            "es": "Retirar las puntas de la pila"
+          }
+        },
+        {
+          "id": "black",
+          "label": {
+            "en": "Touch the negative terminal with the black lead",
+            "es": "Tocar el polo negativo con la punta negra"
+          }
+        },
+        {
+          "id": "red",
+          "label": {
+            "en": "Touch the positive terminal with the red lead",
+            "es": "Tocar el polo positivo con la punta roja"
+          }
+        }
+      ],
+      "correctOrder": [
+        "dial",
+        "black",
+        "red",
+        "read",
+        "remove"
+      ]
+    },
+    {
+      "type": "hold",
+      "id": "steady",
+      "instruction": {
+        "en": "Hold the leads still until the reading settles, then let go",
+        "es": "Sostén las puntas quietas hasta que la lectura se estabilice y suelta"
+      },
+      "hint": {
+        "en": "Let go too early and you read a number that is still changing.",
+        "es": "Si sueltas antes, lees un número que todavía está cambiando."
+      },
+      "fillMillis": 3000,
+      "windowStart": 0.6,
+      "windowEnd": 0.9
+    },
+    {
+      "type": "choose",
+      "id": "minus-sign",
+      "instruction": {
+        "en": "The display shows −9.02 V. What happened?",
+        "es": "La pantalla marca −9,02 V. ¿Qué pasó?"
+      },
+      "options": [
+        {
+          "id": "flat",
+          "label": {
+            "en": "The battery is flat",
+            "es": "La pila está descargada"
+          },
+          "explain": {
+            "en": "A flat battery reads under 9 V, but without a minus sign.",
+            "es": "Una pila descargada marca menos de 9 V, pero sin signo menos."
+          }
+        },
+        {
+          "id": "broken",
+          "label": {
+            "en": "The meter is broken",
+            "es": "El multímetro está dañado"
+          },
+          "explain": {
+            "en": "The minus sign only shows polarity: swap the leads and it goes away.",
+            "es": "El signo menos solo indica la polaridad: intercambia las puntas y desaparece."
+          }
+        },
+        {
+          "id": "swapped",
+          "label": {
+            "en": "The leads are swapped",
+            "es": "Las puntas están al revés"
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "swapped"
+      ]
+    },
+    {
+      "type": "checklist",
+      "id": "finish",
+      "instruction": {
+        "en": "Leave everything ready for the next person",
+        "es": "Deja todo listo para el siguiente"
+      },
+      "items": [
+        {
+          "id": "dial-off",
+          "label": {
+            "en": "Dial on OFF",
+            "es": "Selector en OFF"
+          }
+        },
+        {
+          "id": "leads-away",
+          "label": {
+            "en": "Leads unplugged and rolled up",
+            "es": "Puntas desconectadas y enrolladas"
+          }
+        },
+        {
+          "id": "battery-box",
+          "label": {
+            "en": "Battery back in its box",
+            "es": "Pila de vuelta en su caja"
+          }
+        }
+      ]
+    }
+  ]
+}

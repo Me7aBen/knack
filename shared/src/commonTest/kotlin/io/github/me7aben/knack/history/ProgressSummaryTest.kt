@@ -15,6 +15,7 @@ class ProgressSummaryTest {
         percent: Int = 80,
         completed: Boolean = true,
         procedureId: String = "rj45",
+        criticalErrors: Int = 0,
     ) = Attempt(
         id = 0,
         procedureId = procedureId,
@@ -23,7 +24,7 @@ class ProgressSummaryTest {
         completed = completed,
         passed = percent >= 60,
         percent = percent,
-        criticalErrors = 0,
+        criticalErrors = criticalErrors,
     )
 
     @Test
@@ -82,6 +83,19 @@ class ProgressSummaryTest {
             )
         val summary = ProgressSummary.of(attempts, monday)
         assertEquals(mapOf("rj45" to 85, "breadboard-led" to 90), summary.bestExamPercent)
+    }
+
+    @Test
+    fun anExamFailedByACriticalMistakeRecordsNoGrade() {
+        val attempts =
+            listOf(
+                on(0, mode = Mode.Exam, percent = 86, criticalErrors = 1),
+                on(0, mode = Mode.Exam, percent = 60, procedureId = "breadboard-led"),
+            )
+        val summary = ProgressSummary.of(attempts, monday)
+        assertEquals(mapOf("breadboard-led" to 60), summary.bestExamPercent)
+        // The day still counts for the streak: the exam was finished.
+        assertEquals(1, summary.streakDays)
     }
 
     private companion object {

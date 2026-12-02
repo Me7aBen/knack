@@ -5,6 +5,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.MenuBar
@@ -17,6 +20,7 @@ import io.github.me7aben.knack.desktop.teacher.TeacherKitFolder
 import io.github.me7aben.knack.desktop.teacher.TeacherLiveScreen
 import io.github.me7aben.knack.ui.editor.KitEditorTexts
 import io.github.me7aben.knack.ui.live.LiveRoomTexts
+import org.jetbrains.skia.Image
 
 /** Set `KNACK_LIVE_ROOM=1` to open the live class room at launch (handy for demos and tests). */
 private const val OPEN_ROOM_ENV = "KNACK_LIVE_ROOM"
@@ -43,6 +47,12 @@ private fun FrameWindowScope.TeacherMenu(
     }
 }
 
+/** The app icon of every window (the packaged app takes its own from `icons/`). */
+private val KnackIcon: Painter by lazy {
+    val bytes = checkNotNull(TeacherKitFolder::class.java.getResourceAsStream("/knack-icon.png")).use { it.readBytes() }
+    BitmapPainter(Image.makeFromEncoded(bytes).toComposeImageBitmap())
+}
+
 fun main() =
     application {
         // The room (and its server) only exists while the teacher keeps it open (decision 22).
@@ -50,7 +60,7 @@ fun main() =
         var editorOpen by remember { mutableStateOf(System.getenv(OPEN_EDITOR_ENV) == "1") }
         // One folder for both windows: a kit saved in the editor is offered by the room right away.
         val folder = remember { TeacherKitFolder() }
-        Window(onCloseRequest = ::exitApplication, title = "Knack") {
+        Window(onCloseRequest = ::exitApplication, title = "Knack", icon = KnackIcon) {
             TeacherMenu(roomOpen, { roomOpen = it }, editorOpen, { editorOpen = it })
             App()
         }
@@ -58,6 +68,7 @@ fun main() =
             Window(
                 onCloseRequest = { roomOpen = false },
                 title = LiveRoomTexts.windowTitle,
+                icon = KnackIcon,
                 state = rememberWindowState(width = 1180.dp, height = 720.dp),
             ) {
                 TeacherMenu(roomOpen, { roomOpen = it }, editorOpen, { editorOpen = it })
@@ -68,6 +79,7 @@ fun main() =
             Window(
                 onCloseRequest = { editorOpen = false },
                 title = KitEditorTexts.windowTitle,
+                icon = KnackIcon,
                 state = rememberWindowState(width = 1280.dp, height = 760.dp),
             ) {
                 TeacherMenu(roomOpen, { roomOpen = it }, editorOpen, { editorOpen = it })

@@ -2,6 +2,9 @@ package io.github.me7aben.knack.desktop.sandbox
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.test.ComposeUiTest
@@ -10,6 +13,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -27,14 +31,6 @@ import io.github.me7aben.knack.ui.buddy.Mood
 import io.github.me7aben.knack.ui.interaction.Mark
 import io.github.me7aben.knack.ui.interaction.OrderList
 import io.github.me7aben.knack.ui.kit.T568B
-import io.github.me7aben.knack.ui.learn.CapsuleScreen
-import io.github.me7aben.knack.ui.learn.KitPathScreen
-import io.github.me7aben.knack.ui.learn.LearnStage
-import io.github.me7aben.knack.ui.learn.RecallOption
-import io.github.me7aben.knack.ui.learn.RecallScreen
-import io.github.me7aben.knack.ui.learn.SkillMeter
-import io.github.me7aben.knack.ui.learn.StageKind
-import io.github.me7aben.knack.ui.learn.StageStatus
 import io.github.me7aben.knack.ui.live.ClassClosePanel
 import io.github.me7aben.knack.ui.live.ClassGlance
 import io.github.me7aben.knack.ui.live.ClassGradeRow
@@ -48,19 +44,22 @@ import io.github.me7aben.knack.ui.practice.StepNotice
 import io.github.me7aben.knack.ui.practice.Thought
 import io.github.me7aben.knack.ui.result.CriticalNote
 import io.github.me7aben.knack.ui.result.ResultScreen
+import io.github.me7aben.knack.ui.system.AppLanguage
 import io.github.me7aben.knack.ui.system.AppSettings
 import io.github.me7aben.knack.ui.system.FirstRunScreen
 import io.github.me7aben.knack.ui.system.KitProgress
 import io.github.me7aben.knack.ui.system.ProgressScreen
+import io.github.me7aben.knack.ui.system.ReminderTime
 import io.github.me7aben.knack.ui.system.SettingsScreen
 import io.github.me7aben.knack.ui.theme.KnackTheme
 import kotlinx.coroutines.flow.flowOf
 import java.io.File
+import java.util.Locale
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** The practice frame, the system screens and the learning shells, drawn with sample data. */
+/** The practice frame and the system screens, drawn with sample data. */
 @OptIn(ExperimentalTestApi::class)
 class FlowScreensTest {
     private val captures = File("build/sandbox-captures").apply { mkdirs() }
@@ -174,8 +173,88 @@ class FlowScreensTest {
                     ),
             )
         }
-        phone("19-settings.png") { SettingsScreen(AppSettings(), {}, {}) }
-        phone("20-first-run.png") { FirstRunScreen({}) }
+        inLanguage("en") {
+            phone("19-settings.png") { SettingsScreen(AppSettings(), {}, {}) }
+            phone("19-settings-notifications-off.png") {
+                SettingsScreen(AppSettings(), {}, {}, notificationsBlocked = true)
+            }
+            phone("20-first-run.png") { FirstRunScreen({}) }
+        }
+        inLanguage("es") {
+            phone("19-settings-es.png") { SettingsScreen(AppSettings(language = AppLanguage.Spanish), {}, {}) }
+            phone("20-first-run-es.png") { FirstRunScreen({}) }
+        }
+    }
+
+    @Test
+    fun reminderTimeIsPickedFromTheCaption() =
+        inLanguage("en") {
+            runDesktopComposeUiTest(width = PHONE_WIDTH, height = PHONE_HEIGHT) {
+                var settings by mutableStateOf(AppSettings(reminder = true))
+                setContent { KnackTheme { SettingsScreen(settings, { settings = it }, {}) } }
+                onNodeWithTag("settings-reminder-picker").assertDoesNotExist()
+                onNodeWithTag("settings-reminder-caption").performClick()
+                onNodeWithTag("settings-reminder-later").performClick()
+                onNodeWithTag("settings-reminder-later").performClick()
+                onNodeWithText(":30").performClick()
+                assertEquals(ReminderTime(21, 30), settings.reminderTime)
+                onNodeWithTag("settings-reminder-hour").assertTextEquals("21")
+                mainClock.advanceTimeBy(SETTLE_MILLIS)
+                save("19-settings-reminder.png")
+                onNodeWithTag("settings-reminder-caption").performClick()
+                onNodeWithTag("settings-reminder-picker").assertDoesNotExist()
+            }
+        }
+
+    @Test
+    fun firstRunComesBeforeHomeUntilStart() {
+        val seen = System.clearProperty(FIRST_RUN_PROPERTY)
+        try {
+            runDesktopComposeUiTest(width = PHONE_WIDTH, height = PHONE_HEIGHT) {
+                setContent { App(history = NoHistory) }
+                onNodeWithTag("nav-Settings").assertDoesNotExist()
+                mainClock.advanceTimeBy(SETTLE_MILLIS)
+                save("20-app-first-run.png")
+                onNodeWithTag("first-start").performClick()
+                onNodeWithTag("first-start").assertDoesNotExist()
+                onNodeWithTag("nav-Settings").assertIsDisplayed()
+            }
+        } finally {
+            seen?.let { System.setProperty(FIRST_RUN_PROPERTY, it) }
+        }
+    }
+
+    @Test
+    fun languageSwitchesTheWholeApp() =
+        runDesktopComposeUiTest(width = PHONE_WIDTH, height = PHONE_HEIGHT) {
+            val device = if (Locale.getDefault().language == "es") "Idioma" else "Language"
+            setContent { App(history = NoHistory) }
+            onNodeWithTag("nav-Settings").performClick()
+            onNodeWithText("ES").performClick()
+            // Still on Settings, now in Spanish: the strings and the tab survive the switch.
+            onNodeWithTag("nav-Settings").assertTextEquals("Ajustes")
+            onNodeWithText("Idioma").assertIsDisplayed()
+            mainClock.advanceTimeBy(SETTLE_MILLIS)
+            save("19-app-settings-es.png")
+            onNodeWithText("EN").performClick()
+            onNodeWithTag("nav-Settings").assertTextEquals("Settings")
+            onNodeWithText("Language").assertIsDisplayed()
+            // Back to the device's language.
+            onNodeWithText("System").performClick()
+            onNodeWithText(device).assertIsDisplayed()
+        }
+
+    private fun inLanguage(
+        tag: String,
+        block: () -> Unit,
+    ) {
+        val default = Locale.getDefault()
+        Locale.setDefault(Locale.forLanguageTag(tag))
+        try {
+            block()
+        } finally {
+            Locale.setDefault(default)
+        }
     }
 
     @Test
@@ -260,59 +339,6 @@ class FlowScreensTest {
             save("23-class-close.png")
         }
 
-    @Test
-    fun learningShells() {
-        phone("24-kit-path.png") {
-            KitPathScreen(
-                "Crimp an RJ45 cable",
-                listOf(
-                    LearnStage(StageKind.Capsule, "2 min · why the order matters", StageStatus.Done),
-                    LearnStage(StageKind.Watch, "The procedure plays by itself", StageStatus.Done),
-                    LearnStage(StageKind.Guided, "Hints when you need them", StageStatus.Current),
-                    LearnStage(StageKind.Solo, "Unlocks at 3/4 skills", StageStatus.Locked),
-                    LearnStage(StageKind.Exam, "4 short stations · grade 0–20", StageStatus.Locked),
-                ),
-                listOf(
-                    SkillMeter("Color order T568B", 3),
-                    SkillMeter("Untwist and trim 13 mm", 2),
-                    SkillMeter("Seat all 8 pins", 4),
-                    SkillMeter("Crimp in the window", 1, reviewDue = true),
-                ),
-                onBack = {},
-                onStage = {},
-            )
-        }
-        phone("25-capsule.png") {
-            CapsuleScreen(
-                1,
-                3,
-                "Why twisted pairs?",
-                "Each pair is twisted so the noise on one wire cancels the other. Keep the twist until the last 13 mm.",
-                {},
-                {},
-                footnote = "Swipe → · 30 seconds each",
-            )
-        }
-        phone("26-recall.png") {
-            RecallScreen(
-                0,
-                2,
-                "How much do you untwist?",
-                listOf(
-                    RecallOption("5", "About 5 mm"),
-                    RecallOption("13", "About 13 mm"),
-                    RecallOption("all", "As much as fits"),
-                ),
-                picked = "all",
-                correctId = "13",
-                why = "more than that and the twist stops cancelling noise; less and the wires won't reach the pins.",
-                onPick = {},
-                onClose = {},
-                thought = "This question comes back in a few days",
-            )
-        }
-    }
-
     private fun ComposeUiTest.save(name: String) =
         ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(captures, name))
 
@@ -320,6 +346,7 @@ class FlowScreensTest {
         const val PHONE_WIDTH = 420
         const val PHONE_HEIGHT = 900
         const val SETTLE_MILLIS = 1_500L
+        const val FIRST_RUN_PROPERTY = "knack.settings.app.firstRunDone"
     }
 }
 

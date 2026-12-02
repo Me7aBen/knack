@@ -12,7 +12,8 @@ sealed interface Screen {
 
     /**
      * A practice of the kit [kitId]. [attempt] tells retries apart, so "practice again" starts
-     * a fresh session instead of reusing the finished one.
+     * a fresh session instead of reusing the finished one. [withIntro] is false for "practice
+     * again": the kit's intro shows on the way in, not on every retry.
      */
     data class Practice(
         val kitId: String,
@@ -20,14 +21,20 @@ sealed interface Screen {
         val attempt: Int = 0,
         /** Only this step, as a short drill (e.g. the critical step that ended the attempt). */
         val onlyStep: String? = null,
+        val withIntro: Boolean = true,
     ) : Screen
 
-    /** The result of a finished practice; [state] is the engine state it ended with. */
+    /**
+     * The result of a finished practice; [state] is the engine state it ended with. After a one-step
+     * drill, [onlyStep] is that step and [drillNumber] its number in the whole kit.
+     */
     data class Result(
         val kitId: String,
         val mode: Mode,
         val attempt: Int,
         val state: PracticeState,
+        val onlyStep: String? = null,
+        val drillNumber: Int? = null,
     ) : Screen
 }
 

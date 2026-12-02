@@ -101,7 +101,8 @@ class LiveClient(
         )
     private val pendingPings = MutableStateFlow<Map<Long, TimeMark>>(emptyMap())
     private var connection: Job? = null
-    private var outbox: Channel<Envelope>? = null
+    private var outbox: Channel<Outgoing>? = null
+    private val results = ResultOutbox()
 
     /** The name given to the last [join]; null when not in a room. */
     var name: String? = null
@@ -122,6 +123,7 @@ class LiveClient(
         leave()
         this.name = name
         this.link = link
+        results.useRoom(link)
         connection = scope.launch { keepConnected(link, name) }
     }
 
@@ -135,7 +137,22 @@ class LiveClient(
     }
 
     /** Sends [envelope] if connected; returns false (and drops it) otherwise. */
-    fun send(envelope: Envelope): Boolean = outbox?.trySend(envelope)?.isSuccess == true
+    fun send(envelope: Envelope): Boolean = outbox?.trySend(Outgoing(envelope))?.isSuccess == true
+
+    /**
+     * Sends a finished attempt to the teacher. Unlike [send], it is not lost while offline: it waits
+     * (once per attempt) and goes out after reconnecting to the same room. Joining another room
+     * forgets what was waiting; the attempt is still in the phone's own history.
+     */
+    fun sendResult(result: ClassResult) {
+        results.add(result)
+        if (mutableStatus.value is LiveStatus.Connected) flushResults()
+    }
+
+    private fun flushResults() {
+        results.pending.value.entries
+            .forEach { (key, envelope) -> outbox?.trySend(Outgoing(envelope, key)) }
+    }
 
     /** Pings [to] (one client id) or everyone in the room; their pongs arrive with the round trip time. */
     fun ping(to: String? = null): Boolean {
@@ -193,8 +210,16 @@ class LiveClient(
                 url.parameters.append("name", name)
             },
         ) {
-            val box = Channel<Envelope>(Channel.BUFFERED).also { outbox = it }
-            val sender = launch { for (envelope in box) send(Frame.Text(envelope.toJson())) }
+            val box = Channel<Outgoing>(Channel.BUFFERED).also { outbox = it }
+            val sender =
+                launch {
+                    for (out in box) {
+                        // A result queued twice (flushed again before the first copy left) goes once.
+                        if (out.resultKey != null && out.resultKey !in results.pending.value.entries) continue
+                        send(Frame.Text(out.envelope.toJson()))
+                        out.resultKey?.let(results::sent)
+                    }
+                }
             try {
                 for (frame in incoming) {
                     if (frame is Frame.Text) Envelope.fromJson(frame.readText())?.let(::receive)
@@ -213,7 +238,10 @@ class LiveClient(
         var roundTrip: Long? = null
         when (envelope.type) {
             MessageType.WELCOME ->
-                envelope.payload.stringField("clientId")?.let { mutableStatus.value = LiveStatus.Connected(it) }
+                envelope.payload.stringField("clientId")?.let {
+                    mutableStatus.value = LiveStatus.Connected(it)
+                    flushResults()
+                }
             MessageType.PING -> send(Envelope(MessageType.PONG, envelope.payload, to = envelope.from))
             MessageType.PONG -> roundTrip = takeRoundTrip(envelope.payload.longField("nonce"))
         }
@@ -224,4 +252,10 @@ class LiveClient(
         nonce?.let { pendingPings.value[it] }?.elapsedNow()?.inWholeMilliseconds
 
     private enum class Outcome { Lost, WrongRoom }
+
+    /** One message for the socket; [resultKey] marks a queued result, cleared once written. */
+    private class Outgoing(
+        val envelope: Envelope,
+        val resultKey: String? = null,
+    )
 }

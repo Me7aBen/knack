@@ -136,5 +136,63 @@ class ProcedureValidatorTest {
         assertOneErrorOn("drag", errorsFor(Fixtures.dragToTarget.copy(scene = "pegboard")))
     }
 
+    private fun codesFor(vararg steps: Step) = errorsFor(*steps).map { it.code }
+
+    @Test
+    fun everyProblemHasAStableCodeAndItsArguments() {
+        val schema = ProcedureValidator.validate(Fixtures.procedure().copy(schemaVersion = 2)).single()
+        assertEquals(ValidationCode.UnsupportedSchema, schema.code)
+        assertEquals(listOf("2", Procedure.SCHEMA_VERSION.toString()), schema.args)
+        assertEquals(listOf(ValidationCode.NoSteps), codesFor())
+        val duplicate = errorsFor(Fixtures.order, Fixtures.order).first { it.stepId == null }
+        assertEquals(ValidationCode.DuplicateStepIds, duplicate.code)
+        assertEquals(listOf("order"), duplicate.args)
+        assertEquals(
+            listOf(ValidationCode.OrderNotPermutation),
+            codesFor(Fixtures.order.copy(correctOrder = listOf("a", "b"))),
+        )
+        assertEquals(listOf(ValidationCode.NoCorrectZone), codesFor(Fixtures.tapZone.copy(correctZoneIds = emptySet())))
+        val zone = errorsFor(Fixtures.tapSequence.copy(correctSequence = listOf("n1", "nx"))).single()
+        assertEquals(ValidationCode.UnknownZoneIds to listOf("nx"), zone.code to zone.args)
+        assertEquals(
+            listOf(ValidationCode.UnplacedPieces),
+            codesFor(Fixtures.dragToTarget.copy(placement = mapOf("joint1" to "good"))),
+        )
+        assertEquals(
+            listOf(ValidationCode.MinNotBelowMax),
+            codesFor(Fixtures.setValue.copy(min = 1000.0, max = 0.0, target = 500.0)),
+        )
+        val target = errorsFor(Fixtures.setValue.copy(target = 2000.0)).single()
+        assertEquals(ValidationCode.TargetOutOfRange, target.code)
+        assertEquals(listOf("2000.0", Fixtures.setValue.min.toString(), Fixtures.setValue.max.toString()), target.args)
+        assertEquals(listOf(ValidationCode.NegativeTolerance), codesFor(Fixtures.setValue.copy(tolerance = -1.0)))
+        assertEquals(listOf(ValidationCode.FillNotPositive), codesFor(Fixtures.hold.copy(fillMillis = 0)))
+        assertEquals(listOf(ValidationCode.WindowOutsideGauge), codesFor(Fixtures.hold.copy(windowEnd = 1.2f)))
+        assertEquals(
+            listOf(ValidationCode.WindowStartNotBelowEnd),
+            codesFor(Fixtures.hold.copy(windowStart = 0.9f, windowEnd = 0.7f)),
+        )
+        assertEquals(listOf(ValidationCode.EmptyChecklist), codesFor(Fixtures.checklist.copy(items = emptyList())))
+    }
+
+    @Test
+    fun sceneProblemsNameTheStepTypeAndTheScene() {
+        val unknown = errorsFor(Fixtures.hold.copy(scene = "breadboard")).single()
+        assertEquals(ValidationCode.UnknownScene, unknown.code)
+        assertEquals(listOf("hold", "breadboard"), unknown.args.take(2))
+        assertTrue(Scenes.CRIMPER in unknown.args[2])
+        val plug = errorsFor(Fixtures.order.copy(scene = Scenes.RJ45_PLUG)).single()
+        assertEquals(ValidationCode.SceneItemCount, plug.code)
+        assertEquals(
+            listOf(
+                Scenes.RJ45_PLUG,
+                Scenes.RJ45_PLUG_SLOTS.toString(),
+                Fixtures.order.items.size
+                    .toString(),
+            ),
+            plug.args,
+        )
+    }
+
     private val eightItems = (1..Scenes.RJ45_PLUG_SLOTS).map { Fixtures.choice("w$it") }
 }

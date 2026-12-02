@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "id": "spot-a-scam",
+  "title": {
+    "en": "Spot a digital scam",
+    "es": "Detecta una estafa digital"
+  },
+  "summary": {
+    "en": "Fake bank texts, stolen WhatsApp accounts, prizes that ask for money: learn the warning signs and what to do. Computer fraud is the most reported cybercrime in Peru.",
+    "es": "SMS falsos del banco, WhatsApp robados, premios que piden dinero: aprende las señales de alerta y qué hacer. El fraude informático es el ciberdelito más denunciado del Perú."
+  },
+  "timeTargetSeconds": 240,
+  "steps": [
+    {
+      "id": "fake-message",
+      "type": "explore",
+      "instruction": {
+        "en": "This is what a fake message looks like. Tap each part",
+        "es": "Así se ve un mensaje falso. Toca cada parte"
+      },
+      "points": [
+        {
+          "id": "sender",
+          "label": {
+            "en": "Who sends it",
+            "es": "Quién lo envía"
+          },
+          "explain": {
+            "en": "It comes from a random number or a name that copies your bank's. Your bank does not write from personal numbers.",
+            "es": "Llega de un número cualquiera o de un nombre que imita al de tu banco. Tu banco no te escribe desde números personales."
+          },
+          "x": 0.1818,
+          "y": 0.1632
+        },
+        {
+          "id": "urgency",
+          "label": {
+            "en": "The hurry",
+            "es": "El apuro"
+          },
+          "explain": {
+            "en": "«Your account will be blocked in one hour». The hurry is there so you do not think. Stop and check on your own, using nothing from the message.",
+            "es": "«Tu cuenta se bloqueará en una hora». El apuro es para que no pienses. Detente y verifica por tu cuenta, sin usar nada del mensaje."
+          },
+          "x": 0.8318,
+          "y": 0.3684
+        },
+        {
+          "id": "link",
+          "label": {
+            "en": "The link",
+            "es": "El enlace"
+          },
+          "explain": {
+            "en": "A short link, or one with swapped letters, leads to a fake page that copies your bank's. Do not open it: use the official app or type the address yourself.",
+            "es": "Un enlace acortado o con letras cambiadas lleva a una página falsa que copia a la de tu banco. No lo abras: usa la app oficial o escribe tú la dirección."
+          },
+          "x": 0.1818,
+          "y": 0.5263
+        },
+        {
+          "id": "asks",
+          "label": {
+            "en": "What it asks for",
+            "es": "Lo que te pide"
+          },
+          "explain": {
+            "en": "Passwords, the code that reaches you by SMS or your card details. No bank asks for them by message: whoever asks wants to rob you.",
+            "es": "Claves, el código que te llega por SMS o los datos de tu tarjeta. Ninguna entidad te los pide por mensaje: quien los pide te quiere robar."
+          },
+          "x": 0.8318,
+          "y": 0.6895
+        }
+      ],
+      "hint": {
+        "en": "Tap the numbers. There are no wrong answers in this step.",
+        "es": "Toca los números. No hay respuestas malas en este paso."
+      }
+    },
+    {
+      "type": "dragToTarget",
+      "id": "scam-or-not",
+      "scene": "swipe",
+      "instruction": {
+        "en": "Scam or trustworthy? Swipe each message",
+        "es": "¿Estafa o confiable? Desliza cada mensaje"
+      },
+      "hint": {
+        "en": "Urgency, a link, or a request for a code or password: stop.",
+        "es": "Urgencia, un enlace o que te pidan un código o clave: detente."
+      },
+      "targets": [
+        {
+          "id": "scam",
+          "label": {
+            "en": "Scam",
+            "es": "Estafa"
+          }
+        },
+        {
+          "id": "ok",
+          "label": {
+            "en": "Trustworthy",
+            "es": "Confiable"
+          }
+        }
+      ],
+      "pieces": [
+        {
+          "id": "cloned",
+          "label": {
+            "en": "SMS: «Your card was cloned, confirm your password here: bit.ly/…»",
+            "es": "SMS: «Su tarjeta ha sido clonada, confirme su clave aquí: bit.ly/…»"
+          },
+          "explain": {
+            "en": "Banks never ask for passwords by text, and short links hide where they go.",
+            "es": "Los bancos nunca piden claves por SMS, y los enlaces acortados esconden a dónde llevan."
+          }
+        },
+        {
+          "id": "code",
+          "label": {
+            "en": "WhatsApp from a friend: «I sent you a 6-digit code by mistake, pass it to me, it's urgent»",
+            "es": "WhatsApp de un amigo: «Te envié un código de 6 dígitos por error, pásamelo, es urgente»"
+          },
+          "explain": {
+            "en": "That code would let someone take over your WhatsApp. Your friend's account may already be stolen.",
+            "es": "Ese código permite robar tu WhatsApp. La cuenta de tu amigo quizá ya fue robada."
+          }
+        },
+        {
+          "id": "prize",
+          "label": {
+            "en": "«You won a prize! Pay S/ 20 for delivery»",
+            "es": "«¡Ganaste un premio! Paga S/ 20 por el envío»"
+          },
+          "explain": {
+            "en": "A real prize does not ask you to pay first.",
+            "es": "Un premio de verdad no te pide pagar primero."
+          }
+        },
+        {
+          "id": "yape-chat",
+          "label": {
+            "en": "A chat that says it is Yape and asks for your 6-digit password",
+            "es": "Un chat que dice ser Yape y te pide tu clave de 6 dígitos"
+          },
+          "explain": {
+            "en": "Yape talks to you only through its official channels and never asks for your password.",
+            "es": "Yape se comunica solo por sus canales oficiales y nunca te pide tu clave."
+          }
+        },
+        {
+          "id": "bank-app",
+          "label": {
+            "en": "A notice inside your bank's official app reminding you it never asks for passwords",
+            "es": "Un aviso dentro de la app oficial de tu banco recordando que nunca pide claves"
+          }
+        },
+        {
+          "id": "mum",
+          "label": {
+            "en": "Your mum, from her usual number: «I'll be late, start dinner»",
+            "es": "Tu mamá, desde su número de siempre: «Llego tarde, empiecen a comer»"
+          }
+        }
+      ],
+      "placement": {
+        "cloned": "scam",
+        "code": "scam",
+        "prize": "scam",
+        "yape-chat": "scam",
+        "bank-app": "ok",
+        "mum": "ok"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "who-asks",
+      "instruction": {
+        "en": "Who can ask you for your password, token or OTP code by call, text or WhatsApp?",
+        "es": "¿Quién puede pedirte tu clave, token o código OTP por llamada, SMS o WhatsApp?"
+      },
+      "hint": {
+        "en": "The banking regulator (SBS) is clear about it.",
+        "es": "La SBS lo dice claramente."
+      },
+      "options": [
+        {
+          "id": "nobody",
+          "label": {
+            "en": "Nobody: no bank asks for them that way",
+            "es": "Nadie: ninguna entidad los pide por esos medios"
+          }
+        },
+        {
+          "id": "bank-urgent",
+          "label": {
+            "en": "Your bank, if it says it is urgent",
+            "es": "Tu banco, si dice que es urgente"
+          },
+          "explain": {
+            "en": "SBS: no financial institution will ask for them by call, text, email or social media.",
+            "es": "SBS: ninguna entidad financiera los solicitará por llamada, mensaje de texto, correo electrónico o redes sociales."
+          }
+        },
+        {
+          "id": "friend",
+          "label": {
+            "en": "A friend, if it is their number",
+            "es": "Un amigo, si es su número"
+          },
+          "explain": {
+            "en": "Stolen accounts write from the real number. A code is never shared.",
+            "es": "Las cuentas robadas escriben desde el número real. Un código nunca se comparte."
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "nobody"
+      ]
+    },
+    {
+      "type": "dragToTarget",
+      "id": "red-flags",
+      "scene": "match",
+      "instruction": {
+        "en": "Match each warning sign with an example",
+        "es": "Une cada señal de alerta con un ejemplo"
+      },
+      "hint": {
+        "en": "Official sources repeat the same signs: pressure, links, codes and apps from outside the store.",
+        "es": "Las fuentes oficiales repiten las mismas señales: apuro, enlaces, códigos y apps fuera de la tienda."
+      },
+      "pieces": [
+        {
+          "id": "urgency",
+          "label": {
+            "en": "Urgency",
+            "es": "Urgencia"
+          }
+        },
+        {
+          "id": "short-link",
+          "label": {
+            "en": "Short link",
+            "es": "Enlace acortado"
+          }
+        },
+        {
+          "id": "asks-code",
+          "label": {
+            "en": "Asks for a code",
+            "es": "Pide un código"
+          }
+        },
+        {
+          "id": "outside-app",
+          "label": {
+            "en": "App from outside the store",
+            "es": "App fuera de la tienda"
+          }
+        }
+      ],
+      "targets": [
+        {
+          "id": "blocked",
+          "label": {
+            "en": "«Your account will be blocked in 1 hour»",
+            "es": "«Su cuenta se bloqueará en 1 hora»"
+          }
+        },
+        {
+          "id": "bitly",
+          "label": {
+            "en": "«Log in at bit.ly/val1da»",
+            "es": "«Ingrese a bit.ly/val1da»"
+          }
+        },
+        {
+          "id": "pass-code",
+          "label": {
+            "en": "«Pass me the code that just reached you»",
+            "es": "«Pásame el código que te acaba de llegar»"
+          }
+        },
+        {
+          "id": "install",
+          "label": {
+            "en": "«Install this app to get your bonus»",
+            "es": "«Instala esta app para cobrar tu bono»"
+          }
+        }
+      ],
+      "placement": {
+        "urgency": "blocked",
+        "short-link": "bitly",
+        "asks-code": "pass-code",
+        "outside-app": "install"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "fell-for-it",
+      "critical": true,
+      "instruction": {
+        "en": "You clicked a fake bank link and typed your password. What do you do first?",
+        "es": "Hiciste clic en un enlace falso del banco y escribiste tu clave. ¿Qué haces primero?"
+      },
+      "hint": {
+        "en": "Minutes count: block before they use it.",
+        "es": "Los minutos cuentan: bloquea antes de que la usen."
+      },
+      "options": [
+        {
+          "id": "call-bank",
+          "label": {
+            "en": "Call my bank's official number, from its card or website, to block",
+            "es": "Llamo al número oficial de mi banco, el de su tarjeta o su web, para bloquear"
+          }
+        },
+        {
+          "id": "reply",
+          "label": {
+            "en": "Reply to the text to ask if it is real",
+            "es": "Respondo el SMS para preguntar si es verdad"
+          },
+          "explain": {
+            "en": "The scammer is the one who answers. Never use the number or link in the message.",
+            "es": "Quien responde es el estafador. Nunca uses el número ni el enlace del mensaje."
+          }
+        },
+        {
+          "id": "wait",
+          "label": {
+            "en": "Wait and see if anything happens",
+            "es": "Espero a ver si pasa algo"
+          },
+          "explain": {
+            "en": "While you wait they can empty your account.",
+            "es": "Mientras esperas pueden vaciar tu cuenta."
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "call-bank"
+      ]
+    },
+    {
+      "type": "choose",
+      "id": "stolen-phone",
+      "instruction": {
+        "en": "Your phone is stolen. Which number blocks your bank accounts and wallets like Yape?",
+        "es": "Te roban el celular. ¿A qué número llamas para bloquear tus cuentas y billeteras como Yape?"
+      },
+      "hint": {
+        "en": "A single number reaches all the banks; then report it to the police.",
+        "es": "Un solo número llega a todos los bancos; después denuncia en la comisaría."
+      },
+      "options": [
+        {
+          "id": "1820",
+          "label": {
+            "en": "1820",
+            "es": "1820"
+          }
+        },
+        {
+          "id": "105",
+          "label": {
+            "en": "105",
+            "es": "105"
+          },
+          "explain": {
+            "en": "105 is the police: report there too, after blocking.",
+            "es": "El 105 es la Policía: denuncia ahí también, después de bloquear."
+          }
+        },
+        {
+          "id": "116",
+          "label": {
+            "en": "116",
+            "es": "116"
+          },
+          "explain": {
+            "en": "116 is the firefighters.",
+            "es": "El 116 son los bomberos."
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "1820"
+      ]
+    },
+    {
+      "type": "checklist",
+      "id": "protect",
+      "instruction": {
+        "en": "Protect yourself today",
+        "es": "Protégete hoy"
+      },
+      "hint": {
+        "en": "Keep the evidence: screenshots and messages help the police.",
+        "es": "Guarda la evidencia: capturas y mensajes ayudan a la Policía."
+      },
+      "items": [
+        {
+          "id": "two-step",
+          "label": {
+            "en": "Turn on WhatsApp two-step verification",
+            "es": "Activar la verificación en dos pasos de WhatsApp"
+          }
+        },
+        {
+          "id": "store",
+          "label": {
+            "en": "Install apps only from the official store",
+            "es": "Instalar apps solo desde la tienda oficial"
+          }
+        },
+        {
+          "id": "never-share",
+          "label": {
+            "en": "Never share passwords, tokens or codes",
+            "es": "Nunca compartir claves, token ni códigos"
+          }
+        },
+        {
+          "id": "official-number",
+          "label": {
+            "en": "Save your bank's official number",
+            "es": "Guardar el número oficial de tu banco"
+          }
+        },
+        {
+          "id": "family",
+          "label": {
+            "en": "Show the warning signs to your family",
+            "es": "Enseñarle las señales de alerta a tu familia"
+          }
+        }
+      ]
+    }
+  ]
+}

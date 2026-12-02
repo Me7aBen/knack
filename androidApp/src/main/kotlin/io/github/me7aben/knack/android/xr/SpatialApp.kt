@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +32,7 @@ import androidx.xr.compose.subspace.layout.width
 import androidx.xr.compose.unit.DpVolumeSize
 import io.github.me7aben.knack.App
 import io.github.me7aben.knack.android.R
+import io.github.me7aben.knack.intro.IntroShowing
 import kotlinx.coroutines.launch
 
 // Roughly a landscape tablet: the practice screens stay readable without leaning in.
@@ -39,11 +42,13 @@ private val PanelMinimumSize = DpVolumeSize(640.dp, 480.dp, 0.dp)
 
 /**
  * Root of the Android app. On an XR headset in full space it shows [App] inside a movable,
- * resizable spatial panel; everywhere else (phones, tablets, XR home space) it shows [App] as is.
+ * resizable spatial panel, and while a kit's intro is open, its 3D model in the room beside it;
+ * everywhere else (phones, tablets, XR home space) it shows [App] as is.
  */
 @Composable
 fun SpatialApp(activity: ComponentActivity) {
     val scope = rememberCoroutineScope()
+    val introModel by IntroShowing.model.collectAsState()
     if (LocalSpatialCapabilities.current.isSpatialUiEnabled) {
         Subspace {
             SpatialPanel(
@@ -61,6 +66,8 @@ fun SpatialApp(activity: ComponentActivity) {
                     }
                 }
             }
+            // After the panel, so the panel keeps its place (and the app its state) when the model comes and goes.
+            introModel?.let { IntroModelInRoom(it) }
         }
     } else {
         Box {

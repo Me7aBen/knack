@@ -2,6 +2,7 @@ package io.github.me7aben.knack.ui.practice
 
 import io.github.me7aben.knack.model.Step
 import io.github.me7aben.knack.model.Zone
+import io.github.me7aben.knack.ui.interaction.AnswerOption
 import io.github.me7aben.knack.ui.interaction.ChecklistItem
 import io.github.me7aben.knack.ui.interaction.DragPiece
 import io.github.me7aben.knack.ui.interaction.DropTarget
@@ -40,4 +41,45 @@ object StepItems {
         step: Step.DragToTarget,
         language: String,
     ): List<DropTarget> = step.targets.map { DropTarget(it.id, it.label.forLanguage(language)) }
+
+    fun answerOptions(
+        step: Step.Choose,
+        language: String,
+    ): List<AnswerOption> = step.options.map { AnswerOption(it.id, it.label.forLanguage(language)) }
+
+    /**
+     * The right column of a match step, mixed so that no item sits across from its partner: the
+     * same step always shows the same way, so runs are repeatable (see [mixed]).
+     */
+    fun matchTargets(
+        step: Step.DragToTarget,
+        language: String,
+    ): List<DropTarget> {
+        val byId = step.targets.associateBy { it.id }
+        val partners = step.pieces.mapNotNull { step.placement[it.id] }.distinct()
+        val rest = step.targets.map { it.id }.filter { it !in partners }
+        return (mixed(partners) + rest).mapNotNull(byId::get).map { DropTarget(it.id, it.label.forLanguage(language)) }
+    }
+
+    /**
+     * [ids] in an order that looks random but is always the same (sorted by a hash of each id),
+     * with no id left at its own position when there are two or more.
+     */
+    fun mixed(ids: List<String>): List<String> {
+        val order = ids.sortedWith(compareBy<String> { stableHash(it) }.thenBy { it }).toMutableList()
+        if (order.size < 2) return order
+        for (i in order.indices) {
+            if (order[i] == ids[i]) {
+                val j = (i + 1) % order.size
+                order[i] = order[j].also { order[j] = order[i] }
+            }
+        }
+        return order
+    }
+
+    /** The same number for the same text on every platform. */
+    private fun stableHash(text: String): Int = text.fold(HASH_SEED) { h, c -> h * HASH_FACTOR + c.code }
+
+    private const val HASH_SEED = 7
+    private const val HASH_FACTOR = 31
 }

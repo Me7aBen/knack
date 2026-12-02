@@ -33,6 +33,8 @@ class PackageLoaderTest {
         assertIs<LoadResult.Invalid>(result)
         assertEquals(listOf("order"), result.errors.map { it.stepId })
         assertTrue("images/b.png" in result.errors.single().message)
+        assertEquals(ValidationCode.MissingImage, result.errors.single().code)
+        assertEquals(listOf("images/b.png"), result.errors.single().args)
     }
 
     @Test
@@ -40,6 +42,8 @@ class PackageLoaderTest {
         val sneaky = Fixtures.procedure(listOf(Fixtures.tapZone.copy(image = "images/../../secret")))
         val result = PackageLoader.load(encode(sneaky), setOf("images/../../secret"))
         assertIs<LoadResult.Invalid>(result)
+        assertEquals(ValidationCode.ImageOutsideFolder, result.errors.single().code)
+        assertEquals(listOf(PackageLoader.IMAGES_DIR, "images/../../secret"), result.errors.single().args)
     }
 
     @Test
@@ -47,6 +51,14 @@ class PackageLoaderTest {
         val result = PackageLoader.load("{ not json", emptySet())
         assertIs<LoadResult.Invalid>(result)
         assertEquals(null, result.errors.single().stepId)
+        assertEquals(ValidationCode.UnreadableFile, result.errors.single().code)
+        assertEquals(
+            PackageLoader.PROCEDURE_FILE,
+            result.errors
+                .single()
+                .args
+                .first(),
+        )
     }
 
     @Test

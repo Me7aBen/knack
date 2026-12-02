@@ -1,0 +1,722 @@
+{
+  "schemaVersion": 1,
+  "id": "dengue-breeding-sites",
+  "title": {
+    "en": "Stop dengue at home",
+    "es": "Elimina los criaderos del dengue"
+  },
+  "summary": {
+    "en": "Find and remove the places where the dengue mosquito breeds, and know what to do if you get a fever.",
+    "es": "Encuentra y elimina los lugares donde se cría el zancudo del dengue, y sabe qué hacer si te da fiebre."
+  },
+  "timeTargetSeconds": 360,
+  "intro": {
+    "model": "mosquito",
+    "text": {
+      "en": "Turn it and tap each point.",
+      "es": "Gíralo y toca cada punto."
+    },
+    "hotspots": [
+      {
+        "id": "proboscis",
+        "label": {
+          "en": "Proboscis",
+          "es": "Probóscide"
+        },
+        "explain": {
+          "en": "Only the female bites: she needs blood to make her eggs. A person with dengue passes the virus to the mosquito, and the mosquito to the next person.",
+          "es": "Solo pica la hembra: necesita sangre para formar sus huevos. Una persona con dengue le pasa el virus al zancudo, y el zancudo a la siguiente persona."
+        }
+      },
+      {
+        "id": "eyes",
+        "label": {
+          "en": "Eyes",
+          "es": "Ojos"
+        },
+        "explain": {
+          "en": "This is Aedes aegypti, enlarged. It hunts by day: the WHO says it bites during the day, and health authorities in Lima note it is most active early in the morning and late in the afternoon.",
+          "es": "Este es el Aedes aegypti, agrandado. Caza de día: la OMS dice que pica durante el día, y la DIRIS Lima Este indica que está más activo al amanecer y al atardecer."
+        }
+      },
+      {
+        "id": "lyre",
+        "label": {
+          "en": "White lyre",
+          "es": "Lira blanca"
+        },
+        "explain": {
+          "en": "A white lyre-shaped mark on its back, the sign of Aedes aegypti.",
+          "es": "Una marca blanca en forma de lira en el dorso, la seña del Aedes aegypti."
+        }
+      },
+      {
+        "id": "wings",
+        "label": {
+          "en": "Wings",
+          "es": "Alas"
+        },
+        "explain": {
+          "en": "It flies little: only a few blocks in its whole life. If it bites you at home, it was born very close, maybe in your own house.",
+          "es": "Vuela poco: apenas unas cuadras en toda su vida. Si te pica en casa, nació muy cerca, quizá en tu propia casa."
+        }
+      },
+      {
+        "id": "abdomen",
+        "label": {
+          "en": "Abdomen",
+          "es": "Abdomen"
+        },
+        "explain": {
+          "en": "A female lays 50 to 200 eggs at a time, on the inside walls of containers just above the water, and lives about 45 days.",
+          "es": "Una hembra pone de 50 a 200 huevos por vez, en las paredes internas de los recipientes, justo encima del agua, y vive unos 45 días."
+        }
+      },
+      {
+        "id": "legs",
+        "label": {
+          "en": "Striped legs",
+          "es": "Patas rayadas"
+        },
+        "explain": {
+          "en": "Black legs with white rings. From egg to adult it takes only 7 to 10 days in clean still water.",
+          "es": "Patas negras con anillos blancos. De huevo a adulto pasan solo 7 a 10 días en agua limpia y quieta."
+        }
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "life-cycle",
+      "type": "explore",
+      "instruction": {
+        "en": "This is how a dengue mosquito is born. Tap each point",
+        "es": "Así nace un zancudo del dengue. Toca cada punto"
+      },
+      "points": [
+        {
+          "id": "eggs",
+          "label": {
+            "en": "Eggs glued to the wall",
+            "es": "Huevos pegados a la pared"
+          },
+          "explain": {
+            "en": "The female lays her eggs on the container wall, just above the water. They survive dry for months: emptying is not enough, the wall must be scrubbed.",
+            "es": "La hembra pone sus huevos en la pared del recipiente, justo encima del agua. Aguantan secos varios meses: por eso no basta con vaciar, hay que escobillar la pared."
+          },
+          "x": 0.0636,
+          "y": 0.5444
+        },
+        {
+          "id": "larvae",
+          "label": {
+            "en": "Larvae",
+            "es": "Larvas"
+          },
+          "explain": {
+            "en": "When the water rises and wets the eggs, the larvae hatch. They hang from the surface to breathe and wriggle like tiny worms. If you see them, you found a breeding site.",
+            "es": "Cuando el agua sube y moja los huevos, salen las larvas. Cuelgan de la superficie para respirar y se mueven como gusanitos. Si las ves, encontraste un criadero."
+          },
+          "x": 0.4636,
+          "y": 0.7722
+        },
+        {
+          "id": "pupa",
+          "label": {
+            "en": "Pupa",
+            "es": "Pupa"
+          },
+          "explain": {
+            "en": "The larva turns into a pupa: a dark comma that does not eat. In about two days the adult mosquito comes out of it.",
+            "es": "La larva se vuelve pupa: una coma oscura que no come. En unos dos días sale de ella el zancudo adulto."
+          },
+          "x": 0.6409,
+          "y": 0.7944
+        },
+        {
+          "id": "adult",
+          "label": {
+            "en": "Adult mosquito",
+            "es": "Zancudo adulto"
+          },
+          "explain": {
+            "en": "From egg to adult takes about 7 to 10 days. That is why containers must be checked and cleaned at least once a week. The female lays eggs again and the cycle goes on.",
+            "es": "De huevo a adulto pasan unos 7 a 10 días. Por eso hay que revisar y limpiar los recipientes al menos una vez por semana. La hembra vuelve a poner huevos y el ciclo sigue."
+          },
+          "x": 0.8455,
+          "y": 0.3889
+        },
+        {
+          "id": "water",
+          "label": {
+            "en": "Clean, still water",
+            "es": "Agua limpia y quieta"
+          },
+          "explain": {
+            "en": "The dengue mosquito needs only a little clean water that does not move: a bucket, a vase, a tire or a bottle cap.",
+            "es": "Al zancudo del dengue le basta un poco de agua limpia que no se mueva: un balde, un florero, una llanta o la tapa de una botella."
+          },
+          "x": 0.3182,
+          "y": 0.8667
+        }
+      ],
+      "hint": {
+        "en": "Tap the numbers. There are no wrong answers in this step.",
+        "es": "Toca los números. No hay respuestas malas en este paso."
+      }
+    },
+    {
+      "type": "choose",
+      "id": "when-it-bites",
+      "instruction": {
+        "en": "When does the dengue mosquito bite?",
+        "es": "¿Cuándo pica el zancudo del dengue?"
+      },
+      "hint": {
+        "en": "Unlike the mosquitoes that buzz at night, this one is active in daylight.",
+        "es": "A diferencia de los zancudos que zumban de noche, este está activo con luz de día."
+      },
+      "options": [
+        {
+          "id": "day",
+          "label": {
+            "en": "During the day, above all early morning and late afternoon",
+            "es": "De día, sobre todo al amanecer y al atardecer"
+          }
+        },
+        {
+          "id": "night",
+          "label": {
+            "en": "Only at night, while you sleep",
+            "es": "Solo de noche, mientras duermes"
+          },
+          "explain": {
+            "en": "That is the common night mosquito. Aedes aegypti bites during the day, so a net at night is not enough.",
+            "es": "Ese es el zancudo común de la noche. El Aedes aegypti pica de día, así que un mosquitero en la noche no basta."
+          }
+        },
+        {
+          "id": "rain",
+          "label": {
+            "en": "Only when it rains",
+            "es": "Solo cuando llueve"
+          },
+          "explain": {
+            "en": "Rain fills containers where it breeds, but it bites any day, with or without rain.",
+            "es": "La lluvia llena los recipientes donde se cría, pero pica cualquier día, llueva o no."
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "day"
+      ]
+    },
+    {
+      "type": "dragToTarget",
+      "id": "breeding-or-not",
+      "scene": "swipe",
+      "instruction": {
+        "en": "Breeding site or not? Swipe each card",
+        "es": "¿Criadero o no? Desliza cada tarjeta"
+      },
+      "hint": {
+        "en": "The mosquito needs very little clean still water. Covered, dry or upside down: no breeding site.",
+        "es": "Al zancudo le basta muy poca agua limpia y quieta. Tapado, seco o boca abajo: no es criadero."
+      },
+      "targets": [
+        {
+          "id": "breeding",
+          "label": {
+            "en": "Breeding site",
+            "es": "Criadero"
+          }
+        },
+        {
+          "id": "safe",
+          "label": {
+            "en": "Not a breeding site",
+            "es": "No es criadero"
+          }
+        }
+      ],
+      "pieces": [
+        {
+          "id": "tire",
+          "label": {
+            "en": "An old tire with rain water",
+            "es": "Una llanta vieja con agua de lluvia"
+          },
+          "explain": {
+            "en": "Tires keep water for weeks: one of the most common breeding sites.",
+            "es": "Las llantas guardan agua por semanas: uno de los criaderos más comunes."
+          }
+        },
+        {
+          "id": "vase-water",
+          "label": {
+            "en": "A vase with flowers in water",
+            "es": "Un florero con flores en agua"
+          },
+          "explain": {
+            "en": "Change it for damp sand, as the Ministry of Health recommends.",
+            "es": "Cámbialo por arena húmeda, como recomienda el MINSA."
+          }
+        },
+        {
+          "id": "barrel-covered",
+          "label": {
+            "en": "A water barrel with its lid tight",
+            "es": "Un cilindro de agua bien tapado"
+          },
+          "explain": {
+            "en": "Covered tightly, the mosquito cannot reach the water.",
+            "es": "Tapado herméticamente, el zancudo no llega al agua."
+          }
+        },
+        {
+          "id": "pet-bowl",
+          "label": {
+            "en": "The dog's bowl with water from days ago",
+            "es": "El bebedero del perro con agua de hace días"
+          },
+          "explain": {
+            "en": "Change it every day and rub its walls inside.",
+            "es": "Cambia el agua cada día y frota sus paredes por dentro."
+          }
+        },
+        {
+          "id": "bucket-down",
+          "label": {
+            "en": "A bucket kept upside down",
+            "es": "Un balde guardado boca abajo"
+          },
+          "explain": {
+            "en": "Upside down it cannot hold water.",
+            "es": "Boca abajo no puede juntar agua."
+          }
+        },
+        {
+          "id": "gutter",
+          "label": {
+            "en": "A blocked roof gutter",
+            "es": "Una canaleta del techo atorada"
+          },
+          "explain": {
+            "en": "Blocked gutters hold water out of sight.",
+            "es": "Las canaletas atoradas guardan agua donde nadie mira."
+          }
+        },
+        {
+          "id": "vase-sand",
+          "label": {
+            "en": "A vase with damp sand",
+            "es": "Un florero con arena húmeda"
+          },
+          "explain": {
+            "en": "Damp sand keeps flowers fresh with no standing water.",
+            "es": "La arena húmeda mantiene las flores sin agua estancada."
+          }
+        }
+      ],
+      "placement": {
+        "tire": "breeding",
+        "vase-water": "breeding",
+        "barrel-covered": "safe",
+        "pet-bowl": "breeding",
+        "bucket-down": "safe",
+        "gutter": "breeding",
+        "vase-sand": "safe"
+      }
+    },
+    {
+      "type": "tapZone",
+      "id": "find-the-site",
+      "instruction": {
+        "en": "This family did almost everything right. One breeding site is left: tap it",
+        "es": "Esta familia hizo casi todo bien. Queda un criadero: tócalo"
+      },
+      "hint": {
+        "en": "Look under things, not only at the big containers.",
+        "es": "Mira debajo de las cosas, no solo los recipientes grandes."
+      },
+      "zones": [
+        {
+          "id": "tires",
+          "left": 0.0545,
+          "top": 0.3464,
+          "right": 0.3273,
+          "bottom": 0.5929,
+          "explain": {
+            "en": "The tires are dry, stacked under a roof: well done.",
+            "es": "Las llantas están secas, apiladas bajo techo: bien hecho."
+          }
+        },
+        {
+          "id": "barrel",
+          "left": 0.6682,
+          "top": 0.3018,
+          "right": 0.9341,
+          "bottom": 0.6089,
+          "explain": {
+            "en": "The barrel has its lid on tight.",
+            "es": "El cilindro está bien tapado."
+          }
+        },
+        {
+          "id": "buckets",
+          "left": 0.35,
+          "top": 0.3857,
+          "right": 0.6614,
+          "bottom": 0.5321,
+          "explain": {
+            "en": "The buckets are upside down: they cannot hold water.",
+            "es": "Los baldes están boca abajo: no juntan agua."
+          }
+        },
+        {
+          "id": "clothes",
+          "left": 0.3273,
+          "top": 0.0607,
+          "right": 0.9227,
+          "bottom": 0.2607,
+          "explain": {
+            "en": "Wet clothes dry in the sun; they do not hold standing water.",
+            "es": "La ropa mojada se seca al sol; no junta agua estancada."
+          }
+        },
+        {
+          "id": "plant",
+          "left": 0.3955,
+          "top": 0.525,
+          "right": 0.6727,
+          "bottom": 0.7571,
+          "explain": {
+            "en": "The plant is fine. Look a little lower.",
+            "es": "La planta está bien. Mira un poco más abajo."
+          }
+        },
+        {
+          "id": "saucer",
+          "left": 0.2773,
+          "top": 0.7036,
+          "right": 0.7909,
+          "bottom": 0.85
+        },
+        {
+          "id": "broom",
+          "left": 0.7932,
+          "top": 0.6143,
+          "right": 0.9955,
+          "bottom": 0.9661,
+          "explain": {
+            "en": "A broom does not hold water.",
+            "es": "Una escoba no junta agua."
+          }
+        }
+      ],
+      "correctZoneIds": [
+        "saucer"
+      ]
+    },
+    {
+      "type": "order",
+      "id": "clean-the-barrel",
+      "instruction": {
+        "en": "Put in order how to really clean the water barrel",
+        "es": "Ordena cómo se limpia de verdad el cilindro de agua"
+      },
+      "hint": {
+        "en": "Emptying is not enough: the eggs stay stuck to the walls just above the water.",
+        "es": "Vaciar no basta: los huevos quedan pegados a las paredes, justo encima del agua."
+      },
+      "items": [
+        {
+          "id": "cover",
+          "label": {
+            "en": "Cover it tightly",
+            "es": "Taparlo herméticamente"
+          }
+        },
+        {
+          "id": "scrub",
+          "label": {
+            "en": "Scrub the inside walls hard with a brush",
+            "es": "Escobillar con fuerza las paredes por dentro"
+          }
+        },
+        {
+          "id": "empty",
+          "label": {
+            "en": "Empty it",
+            "es": "Vaciarlo"
+          }
+        },
+        {
+          "id": "fill",
+          "label": {
+            "en": "Fill it with clean water",
+            "es": "Llenarlo con agua limpia"
+          }
+        },
+        {
+          "id": "rinse",
+          "label": {
+            "en": "Rinse it",
+            "es": "Enjuagarlo"
+          }
+        }
+      ],
+      "correctOrder": [
+        "empty",
+        "scrub",
+        "rinse",
+        "fill",
+        "cover"
+      ]
+    },
+    {
+      "type": "dragToTarget",
+      "id": "what-to-do",
+      "scene": "match",
+      "instruction": {
+        "en": "Match each thing at home with what you do with it",
+        "es": "Une cada cosa de la casa con lo que haces con ella"
+      },
+      "hint": {
+        "en": "Covered, scrubbed, turned over or thrown away: no place left for the eggs.",
+        "es": "Tapado, escobillado, volteado o eliminado: ningún lugar para los huevos."
+      },
+      "pieces": [
+        {
+          "id": "drinking-barrel",
+          "label": {
+            "en": "Drinking water barrel",
+            "es": "Cilindro de agua para tomar"
+          }
+        },
+        {
+          "id": "old-tire",
+          "label": {
+            "en": "Old tire you do not use",
+            "es": "Llanta vieja que no usas"
+          }
+        },
+        {
+          "id": "spare-bucket",
+          "label": {
+            "en": "Bucket you are not using",
+            "es": "Balde que no estás usando"
+          }
+        },
+        {
+          "id": "flower-vase",
+          "label": {
+            "en": "Flower vase",
+            "es": "Florero"
+          }
+        },
+        {
+          "id": "dog-bowl",
+          "label": {
+            "en": "Pet's water bowl",
+            "es": "Bebedero de la mascota"
+          }
+        }
+      ],
+      "targets": [
+        {
+          "id": "scrub-cover",
+          "label": {
+            "en": "Scrub it and cover it tight",
+            "es": "Escobillar y tapar bien"
+          }
+        },
+        {
+          "id": "throw-away",
+          "label": {
+            "en": "Throw it out or keep it under a roof",
+            "es": "Botarla o guardarla bajo techo"
+          }
+        },
+        {
+          "id": "turn-over",
+          "label": {
+            "en": "Turn it upside down",
+            "es": "Ponerlo boca abajo"
+          }
+        },
+        {
+          "id": "use-sand",
+          "label": {
+            "en": "Fill it with damp sand",
+            "es": "Llenarlo con arena húmeda"
+          }
+        },
+        {
+          "id": "change-daily",
+          "label": {
+            "en": "Change the water every day",
+            "es": "Cambiar el agua cada día"
+          }
+        }
+      ],
+      "placement": {
+        "drinking-barrel": "scrub-cover",
+        "old-tire": "throw-away",
+        "spare-bucket": "turn-over",
+        "flower-vase": "use-sand",
+        "dog-bowl": "change-daily"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "warning-signs",
+      "instruction": {
+        "en": "Which are warning signs of dengue, a reason to go to the emergency room right away?",
+        "es": "¿Cuáles son signos de alarma del dengue, para ir de urgencia de inmediato?"
+      },
+      "hint": {
+        "en": "Warning signs often come when the fever goes down. One is enough to go.",
+        "es": "Los signos de alarma suelen aparecer cuando baja la fiebre. Basta uno para ir."
+      },
+      "options": [
+        {
+          "id": "belly-pain",
+          "label": {
+            "en": "Strong belly pain that does not stop",
+            "es": "Dolor de barriga intenso y que no para"
+          }
+        },
+        {
+          "id": "bleeding",
+          "label": {
+            "en": "Bleeding gums or nose",
+            "es": "Sangrado de encías o de nariz"
+          }
+        },
+        {
+          "id": "sneezing",
+          "label": {
+            "en": "Sneezing and a runny nose",
+            "es": "Estornudos y nariz que gotea"
+          },
+          "explain": {
+            "en": "That sounds like a cold, not a dengue warning sign.",
+            "es": "Eso parece un resfrío, no un signo de alarma del dengue."
+          }
+        },
+        {
+          "id": "tired-after-sport",
+          "label": {
+            "en": "Feeling tired after playing football",
+            "es": "Cansancio después de jugar fulbito"
+          },
+          "explain": {
+            "en": "Normal tiredness is not a warning sign; extreme drowsiness or weakness is.",
+            "es": "El cansancio normal no es signo de alarma; la somnolencia o el decaimiento extremo sí."
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "belly-pain",
+        "bleeding"
+      ]
+    },
+    {
+      "type": "choose",
+      "id": "fever-at-home",
+      "critical": true,
+      "instruction": {
+        "en": "You have had a high fever and body aches since yesterday. What do you do?",
+        "es": "Tienes fiebre alta y dolor de cuerpo desde ayer. ¿Qué haces?"
+      },
+      "hint": {
+        "en": "With dengue, some common pain medicines can make you bleed.",
+        "es": "Con dengue, algunas medicinas comunes para el dolor pueden hacerte sangrar."
+      },
+      "options": [
+        {
+          "id": "go-health-centre",
+          "label": {
+            "en": "Go to the health centre and take no medicine on my own",
+            "es": "Voy al establecimiento de salud y no me automedico"
+          }
+        },
+        {
+          "id": "ibuprofen",
+          "label": {
+            "en": "Take ibuprofen or aspirin for the fever",
+            "es": "Tomo ibuprofeno o aspirina para la fiebre"
+          },
+          "explain": {
+            "en": "Aspirin, ibuprofen, naproxen and diclofenac raise the risk of bleeding in dengue. Only a doctor decides what to take.",
+            "es": "La aspirina, el ibuprofeno, el naproxeno y el diclofenaco aumentan el riesgo de sangrado en el dengue. Solo un médico decide qué tomar."
+          }
+        },
+        {
+          "id": "wait",
+          "label": {
+            "en": "Wait until the fever goes down and carry on as usual",
+            "es": "Espero a que baje la fiebre y sigo como siempre"
+          },
+          "explain": {
+            "en": "Warning signs often appear just when the fever goes down. Get checked.",
+            "es": "Los signos de alarma suelen aparecer justo cuando baja la fiebre. Hazte ver."
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "go-health-centre"
+      ]
+    },
+    {
+      "type": "checklist",
+      "id": "ten-minutes",
+      "instruction": {
+        "en": "Your 10 minutes against dengue, once a week at home",
+        "es": "Tus 10 minutos contra el dengue, una vez por semana en casa"
+      },
+      "hint": {
+        "en": "Do it with your family; call 113 (free, 24 hours) if you have questions.",
+        "es": "Hazlo con tu familia; si tienes dudas, llama al 113 (gratis, las 24 horas)."
+      },
+      "items": [
+        {
+          "id": "walk",
+          "label": {
+            "en": "Walk around the patio and the roof looking for water",
+            "es": "Recorrer el patio y el techo buscando agua"
+          }
+        },
+        {
+          "id": "scrub",
+          "label": {
+            "en": "Scrub and cover the water containers",
+            "es": "Escobillar y tapar los recipientes de agua"
+          }
+        },
+        {
+          "id": "turn",
+          "label": {
+            "en": "Turn over or throw away what collects water",
+            "es": "Voltear o eliminar lo que junta agua"
+          }
+        },
+        {
+          "id": "plates",
+          "label": {
+            "en": "Clean the plates under the pots",
+            "es": "Limpiar los platos de las macetas"
+          }
+        },
+        {
+          "id": "tell",
+          "label": {
+            "en": "Tell your family what you learned",
+            "es": "Contarle a tu familia lo que aprendiste"
+          }
+        }
+      ]
+    }
+  ]
+}

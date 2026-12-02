@@ -5,7 +5,9 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -148,11 +150,23 @@ class TeacherLiveFlowTest {
                 val moodle = File(folder, "${procedure.id}/${ClassExport.MOODLE_FILE}").readText()
                 assertTrue(names.all { it in moodle }, moodle)
                 save("live-04-exported.png")
+
+                gradesFollowTheTeachersScale()
+                assertEquals(moodle, File(folder, "${procedure.id}/${ClassExport.MOODLE_FILE}").readText())
             } finally {
                 scope.cancel()
                 folder.deleteRecursively()
             }
         }
+
+    /** 0–20 as the room opened, then A–F chosen on the close screen (Lucía's 86 % is 17/20, then B). */
+    private fun ComposeUiTest.gradesFollowTheTeachersScale() {
+        assertTrue(onAllNodes(hasText("17/20")).fetchSemanticsNodes().isNotEmpty(), "Lucía's 86 % in 0–20")
+        onNodeWithText("A–F").performClick()
+        waitUntil(timeoutMillis = TIMEOUT_MILLIS) { onAllNodes(hasText("B")).fetchSemanticsNodes().isNotEmpty() }
+        assertTrue(onAllNodes(hasText("17/20")).fetchSemanticsNodes().isEmpty())
+        save("live-05-class-end-letter.png")
+    }
 
     private companion object {
         const val SETTLE_MILLIS = 1_500L

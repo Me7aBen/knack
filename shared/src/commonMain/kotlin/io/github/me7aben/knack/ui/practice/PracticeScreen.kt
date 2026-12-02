@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.engine.Mode
 import io.github.me7aben.knack.model.Scenes
@@ -21,17 +20,19 @@ import io.github.me7aben.knack.model.Step
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.catalog_exam
 import io.github.me7aben.knack.resources.catalog_practice
+import io.github.me7aben.knack.resources.explore_continue
 import io.github.me7aben.knack.resources.practice_check
 import io.github.me7aben.knack.ui.buddy.rememberBuddyState
 import io.github.me7aben.knack.ui.feedback.Feedback
 import io.github.me7aben.knack.ui.interaction.Checklist
 import io.github.me7aben.knack.ui.interaction.Dial
-import io.github.me7aben.knack.ui.interaction.DragToTarget
 import io.github.me7aben.knack.ui.interaction.Mark
 import io.github.me7aben.knack.ui.interaction.OrderList
 import io.github.me7aben.knack.ui.interaction.TapMode
 import io.github.me7aben.knack.ui.interaction.TapZoneImage
 import io.github.me7aben.knack.ui.kit.BundledKit
+import io.github.me7aben.knack.ui.system.currentAppLocale
+import io.github.me7aben.knack.ui.system.languageOf
 import io.github.me7aben.knack.ui.theme.BrassButton
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -39,9 +40,9 @@ import kotlin.math.roundToInt
 
 private const val TENTHS = 10f
 
-/** The language of the device, used to pick the package text ("en" or "es"). */
+/** The language of the app, used to pick the package text ("en" or "es"). */
 @Composable
-internal fun contentLanguage(): String = Locale.current.language
+internal fun contentLanguage(): String = languageOf(currentAppLocale())
 
 /**
  * A practice on screen: the step frame from the session's state and, on the bench, the interaction
@@ -104,7 +105,7 @@ private fun StepFooter(
 ) {
     if (StepBinding.answersOnGesture(step)) return
     BrassButton(
-        stringResource(Res.string.practice_check),
+        stringResource(if (step is Step.Explore) Res.string.explore_continue else Res.string.practice_check),
         { session.submitDraft(step.id) },
         Modifier
             .fillMaxWidth()
@@ -134,28 +135,9 @@ private fun BoxScope.StepBench(
                 OrderBench(session, step, kit, language)
             }
         is Step.Checklist -> ChecklistBench(session, step, language)
-        is Step.DragToTarget ->
-            if (step.scene ==
-                Scenes.BREADBOARD
-            ) {
-                BreadboardBench(session, step, language)
-            } else {
-                DragBench(session, step, language)
-            }
-        is Step.SetValue ->
-            if (step.scene in Scenes.forSetValue) {
-                CableBench(session, step, centered, marks.values.firstOrNull() ?: Mark.None)
-            } else {
-                Dial(
-                    value = (session.displayedDraft as Draft.Value).value.toFloat(),
-                    onValueChange = { session.edit(Draft.Value(it.toDouble())) },
-                    valueRange = step.min.toFloat()..step.max.toFloat(),
-                    modifier = centered.widthIn(max = 360.dp).testTag("step-dial"),
-                    step = step.step.toFloat(),
-                    mark = marks.values.firstOrNull() ?: Mark.None,
-                    format = { v -> formatWithUnit(v, step) },
-                )
-            }
+        is Step.DragToTarget -> DragTargetBench(session, step, language)
+        is Step.Choose -> ChooseBench(session, step, language)
+        is Step.SetValue -> ValueBench(session, step, centered)
         is Step.Hold -> HoldBench(session, step, centered)
         is Step.TapZone ->
             if (step.scene == Scenes.BREADBOARD) {
@@ -166,6 +148,30 @@ private fun BoxScope.StepBench(
                 }
             }
         is Step.TapSequence -> SequenceBench(session, step, kit, centered)
+        is Step.Explore -> ExploreBench(session, step, kit, language)
+    }
+}
+
+/** A value step: a drawn scene such as the cable on a ruler, or the dial. */
+@Composable
+private fun ValueBench(
+    session: PracticeSession,
+    step: Step.SetValue,
+    centered: Modifier,
+) {
+    val mark = session.marks.values.firstOrNull() ?: Mark.None
+    if (step.scene in Scenes.forSetValue) {
+        CableBench(session, step, centered, mark)
+    } else {
+        Dial(
+            value = (session.displayedDraft as Draft.Value).value.toFloat(),
+            onValueChange = { session.edit(Draft.Value(it.toDouble())) },
+            valueRange = step.min.toFloat()..step.max.toFloat(),
+            modifier = centered.widthIn(max = 360.dp).testTag("step-dial"),
+            step = step.step.toFloat(),
+            mark = mark,
+            format = { v -> formatWithUnit(v, step) },
+        )
     }
 }
 
@@ -193,25 +199,6 @@ private fun ChecklistBench(
         StepItems.checklistItems(step, language),
         checked = checked,
         onCheckedChange = { id, on -> session.edit(Draft.Checked(if (on) checked + id else checked - id)) },
-        modifier = Modifier.fillMaxWidth(),
-        marks = session.marks,
-    )
-}
-
-@Composable
-private fun DragBench(
-    session: PracticeSession,
-    step: Step.DragToTarget,
-    language: String,
-) {
-    val placed = (session.displayedDraft as Draft.Placed).pieceToTarget
-    DragToTarget(
-        pieces = StepItems.dragPieces(step, language),
-        targets = StepItems.dropTargets(step, language),
-        placement = placed,
-        onDrop = { piece, target ->
-            session.edit(Draft.Placed(if (target == null) placed - piece else placed + (piece to target)))
-        },
         modifier = Modifier.fillMaxWidth(),
         marks = session.marks,
     )

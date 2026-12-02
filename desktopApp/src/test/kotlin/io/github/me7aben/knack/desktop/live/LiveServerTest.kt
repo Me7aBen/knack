@@ -221,6 +221,29 @@ class LiveServerTest {
             assertEquals(null, server.liveClass.current.value)
         }
 
+    @Test
+    fun aResultFinishedOfflineReachesTheTeacherOnceAfterReconnecting() =
+        live {
+            val (ana, _) = joined("Ana")
+            val port = server.port
+            server.stop()
+            ana.status.first { it is LiveStatus.Retrying }
+
+            val state = Engine.reduce(Engine.newPractice(rj45(), Mode.Exam), PracticeAction.Start(0))
+            val result = ClassResult.of(state, ResultRecord.from(state, "Ana", GradeScale.Twenty))
+            ana.sendResult(result)
+            ana.sendResult(result)
+
+            server = LiveServer(room, requestedPort = port).also { it.start() }
+            ana.status.first { it is LiveStatus.Connected }
+            val kept = server.liveClass.results.first { it.isNotEmpty() }
+            assertEquals(result.record, kept.single().record)
+            // A ping round trip after the result: anything sent twice would have arrived by now.
+            server.pingAll()
+            server.participants.first { list -> list.all { it.roundTripMillis != null } }
+            assertEquals(1, server.liveClass.results.value.size, "the same attempt is sent once")
+        }
+
     private fun rj45(): Procedure = runBlocking { (BundledKits.load(BundledKits.rj45) as KitState.Ready).procedure }
 
     private companion object {

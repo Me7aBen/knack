@@ -30,22 +30,6 @@ private class RecordingSounds : SoundPlayer {
     }
 }
 
-private class MemoryStore : SettingsStore {
-    val values = mutableMapOf<String, Boolean>()
-
-    override fun getBoolean(
-        key: String,
-        default: Boolean,
-    ) = values[key] ?: default
-
-    override fun putBoolean(
-        key: String,
-        value: Boolean,
-    ) {
-        values[key] = value
-    }
-}
-
 class FeedbackTest {
     @Test
     fun everyEventPlaysItsHapticAndSound() {
@@ -124,7 +108,7 @@ class FeedbackTest {
 
     @Test
     fun soundMutedSettingStartsOnAndIsRemembered() {
-        val store = MemoryStore()
+        val store = MemorySettingsStore()
         val first = SoundMutedSetting(store)
         assertFalse(first.state.value, "sounds are on for a fresh install")
 

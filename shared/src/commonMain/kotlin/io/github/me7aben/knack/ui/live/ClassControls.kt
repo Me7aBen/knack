@@ -1,13 +1,27 @@
 package io.github.me7aben.knack.ui.live
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.engine.Mode
 import io.github.me7aben.knack.resources.Res
@@ -18,7 +32,6 @@ import io.github.me7aben.knack.resources.class_results
 import io.github.me7aben.knack.resources.class_start_exam
 import io.github.me7aben.knack.resources.class_start_practice
 import io.github.me7aben.knack.ui.theme.BenchOutlinedButton
-import io.github.me7aben.knack.ui.theme.BenchSegmented
 import io.github.me7aben.knack.ui.theme.BrassButton
 import io.github.me7aben.knack.ui.theme.KnackTheme
 import org.jetbrains.compose.resources.stringResource
@@ -50,7 +63,7 @@ fun ClassControls(
             )
         }
         if (kits.isNotEmpty() && selected != null) {
-            BenchSegmented(kits.map { it.procedureId to it.title }, selected, onSelect, Modifier.testTag("class-kits"))
+            KitChoices(kits, selected, onSelect, Modifier.testTag("class-kits"))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             BenchOutlinedButton(
@@ -74,3 +87,48 @@ fun ClassControls(
         }
     }
 }
+
+/**
+ * The kits to start, as a list: one kit per line, its whole title shown (two lines at most), the
+ * chosen one in brass. A long list scrolls, so no kit is ever hidden at the side.
+ */
+@Composable
+private fun KitChoices(
+    kits: List<ClassKit>,
+    selected: String,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val bench = KnackTheme.bench
+    val shape = RoundedCornerShape(12.dp)
+    Column(
+        modifier.width(KitListWidth).heightIn(max = KitListMaxHeight).verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        kits.forEach { kit ->
+            val on = kit.procedureId == selected
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(shape)
+                    .background(if (on) bench.brassButton else bench.card)
+                    .border(2.dp, bench.ink, shape)
+                    .selectable(on, role = Role.RadioButton) { onSelect(kit.procedureId) }
+                    .heightIn(min = 44.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    kit.title,
+                    style = KnackTheme.type.label,
+                    color = if (on) bench.onBrass else bench.title,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+private val KitListWidth = 420.dp
+private val KitListMaxHeight = 240.dp

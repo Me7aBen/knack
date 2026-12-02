@@ -258,8 +258,9 @@ private fun DrawScope.drawCutter(
     val left = (x - tag.width / 2).coerceIn(0f, size.width - tag.width)
     val tagTop = CUTTER_TOP_DP.dp.toPx()
     val corner = CornerRadius(tag.height / 2)
+    // The stem goes under the tag: with a large font the tag reaches below the blade's top.
+    drawLine(colors.ink, Offset(x, tagTop + tag.height / 2), Offset(x, bladeTop), 3.dp.toPx())
     drawRoundRect(colors.cut, Offset(left, tagTop), tag, corner)
     drawRoundRect(colors.ink, Offset(left, tagTop), tag, corner, style = Stroke(2.dp.toPx()))
     drawText(text, topLeft = Offset(left + pad, tagTop + 2.dp.toPx()))
-    drawLine(colors.ink, Offset(x, tagTop + tag.height), Offset(x, bladeTop), 3.dp.toPx())
 }

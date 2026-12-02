@@ -15,6 +15,8 @@ data class Procedure(
     val steps: List<Step>,
     /** Optional time target for the whole practice. Going over it costs points (see scoring). */
     val timeTargetSeconds: Int? = null,
+    /** Optional exploration of a bundled 3D model, shown before a practice (not before an exam). */
+    val intro: Intro? = null,
 ) {
     companion object {
         /** The only package format version this app can read. */
@@ -53,4 +55,17 @@ data class Zone(
     val bottom: Float,
     /** Why tapping here is wrong (or what is here), shown after a wrong tap. */
     val explain: LocalizedText? = null,
+)
+
+/**
+ * A numbered point on the drawing of an explore step: where it is (its center, 0..1 of the drawing's
+ * width and height), what it is called and what it teaches.
+ */
+@Serializable
+data class ExplorePoint(
+    val id: String,
+    val label: LocalizedText,
+    val explain: LocalizedText,
+    val x: Float,
+    val y: Float,
 )

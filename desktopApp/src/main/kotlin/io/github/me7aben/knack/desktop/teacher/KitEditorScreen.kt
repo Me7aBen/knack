@@ -14,6 +14,8 @@ import io.github.me7aben.knack.ui.editor.EditorKit
 import io.github.me7aben.knack.ui.editor.KitEditorPanel
 import io.github.me7aben.knack.ui.editor.KitEditorTexts
 import io.github.me7aben.knack.ui.theme.KnackTheme
+import java.awt.Toolkit
+import java.awt.datatransfer.StringSelection
 import java.io.File
 
 /**
@@ -24,6 +26,7 @@ import java.io.File
 fun KitEditorScreen(
     folder: TeacherKitFolder,
     modifier: Modifier = Modifier,
+    copy: (String) -> Unit = ::copyToClipboard,
 ) {
     var files by remember { mutableStateOf(folder.files()) }
     var selectedId by remember { mutableStateOf(files.firstOrNull()?.id) }
@@ -63,6 +66,7 @@ fun KitEditorScreen(
                     files = folder.files()
                     (check as? DraftCheck.Ready)?.let { selectedId = it.procedure.id }
                 },
+                onCopy = copy,
                 note =
                     saved?.fold(
                         { KitEditorTexts.saved(it.parent) },
@@ -71,4 +75,9 @@ fun KitEditorScreen(
             )
         }
     }
+}
+
+/** Puts [text] on the system clipboard, ready to paste in a chat with an assistant. */
+private fun copyToClipboard(text: String) {
+    Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null)
 }
