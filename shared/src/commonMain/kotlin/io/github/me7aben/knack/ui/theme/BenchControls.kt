@@ -80,6 +80,7 @@ fun <T> BenchSegmented(
     selected: T,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    optionTag: (T) -> String? = { null },
 ) {
     val bench = KnackTheme.bench
     val shape = RoundedCornerShape(12.dp)
@@ -91,7 +92,8 @@ fun <T> BenchSegmented(
                     .background(if (on) bench.brassButton else bench.card)
                     .selectable(on, role = Role.RadioButton) { onSelect(value) }
                     .heightIn(min = 40.dp)
-                    .padding(horizontal = 14.dp),
+                    .padding(horizontal = 14.dp)
+                    .then(optionTag(value)?.let { Modifier.testTag(it) } ?: Modifier),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(label, style = KnackTheme.type.label, color = if (on) bench.onBrass else bench.title)

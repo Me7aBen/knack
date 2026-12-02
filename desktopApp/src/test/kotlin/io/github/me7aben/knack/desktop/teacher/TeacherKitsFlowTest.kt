@@ -9,6 +9,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import io.github.me7aben.knack.App
@@ -18,6 +19,7 @@ import io.github.me7aben.knack.history.AttemptHistory
 import io.github.me7aben.knack.history.KitShelf
 import io.github.me7aben.knack.history.LocalStamp
 import io.github.me7aben.knack.history.SavedKit
+import io.github.me7aben.knack.model.Step
 import io.github.me7aben.knack.results.ResultRecord
 import kotlinx.coroutines.flow.flowOf
 import java.io.File
@@ -50,6 +52,7 @@ class TeacherKitsFlowTest {
                 setContent { KitEditorScreen(folder) }
                 waitForTag("editor-check")
                 save("editor-01-template.png")
+                onNodeWithTag("editor-tab-json").performClick()
 
                 onNodeWithTag(
                     "editor-text",
@@ -83,6 +86,7 @@ class TeacherKitsFlowTest {
                 try {
                     setContent { KitEditorScreen(TeacherKitFolder(dir)) }
                     waitForTag("editor-check")
+                    onNodeWithTag("editor-tab-json").performClick()
                     onNodeWithTag("editor-text").performTextReplacement(
                         KitDraft.template
                             .replace(
@@ -107,6 +111,81 @@ class TeacherKitsFlowTest {
             Locale.setDefault(default)
         }
     }
+
+    /** Runs [block] with the app in [tag] ("en" or "es"), whatever the machine's language is. */
+    private fun inLanguage(
+        tag: String,
+        block: () -> Unit,
+    ) {
+        val default = Locale.getDefault()
+        Locale.setDefault(Locale.forLanguageTag(tag))
+        try {
+            block()
+        } finally {
+            Locale.setDefault(default)
+        }
+    }
+
+    @Test
+    fun theTeacherChangesTheKitStepByStepWithoutJson() =
+        inLanguage("es") {
+            runDesktopComposeUiTest(width = 1280, height = 900) {
+                val dir = Files.createTempDirectory("knack-kits").toFile()
+                try {
+                    val folder = TeacherKitFolder(dir)
+                    setContent { KitEditorScreen(folder) }
+                    waitForTag("editor-steps")
+                    onNodeWithTag("editor-step-1-instruction").performTextReplacement("Despeja la mesa")
+                    onNodeWithTag("editor-step-1-critical").performScrollTo().performClick()
+                    onNodeWithTag("editor-step-1-add-item").performScrollTo().performClick()
+                    onNodeWithTag("editor-add-hold").performScrollTo().performClick()
+                    waitUntil(
+                        timeoutMillis = TIMEOUT_MILLIS,
+                    ) { onAllNodes(hasTestTag("editor-step-4")).fetchSemanticsNodes().isNotEmpty() }
+                    save("editor-05-steps.png")
+                    onNodeWithTag("editor-save").performClick()
+                    waitForTag("editor-kit-my-new-kit")
+                    val saved =
+                        folder.kits.value
+                            .single()
+                            .procedure
+                    val first = saved.steps.first()
+                    assertEquals("Despeja la mesa", first.instruction.es)
+                    assertEquals("Get ready", first.instruction.en, "editing in Spanish keeps the English text")
+                    assertTrue(first.critical)
+                    assertEquals(3, (first as Step.Checklist).items.size)
+                    assertTrue(saved.steps.last() is Step.Hold)
+                } finally {
+                    dir.deleteRecursively()
+                }
+            }
+        }
+
+    @Test
+    fun aKitMadeWithAnAssistantOpensOnItsSteps() =
+        inLanguage("en") {
+            runDesktopComposeUiTest(width = 1280, height = 900) {
+                val dir = Files.createTempDirectory("knack-kits").toFile()
+                var copied = ""
+                try {
+                    setContent { KitEditorScreen(TeacherKitFolder(dir), copy = { copied = it }) }
+                    waitForTag("editor-steps")
+                    onNodeWithTag("editor-tab-ai").performClick()
+                    onNodeWithTag("editor-ai-material").performTextReplacement("1. Switch the supply off.")
+                    onNodeWithTag("editor-ai-copy").performScrollTo().performClick()
+                    assertTrue(copied.endsWith("1. Switch the supply off.\n=== END ===\n"), copied.takeLast(80))
+                    save("editor-06-ai.png")
+                    val reply =
+                        "Here it is:\n```json\n" + KitDraft.template.replace("My new kit", "Fuse swap") + "\n```"
+                    onNodeWithTag("editor-ai-reply").performScrollTo().performTextReplacement(reply)
+                    onNodeWithTag("editor-ai-use").performScrollTo().performClick()
+                    waitForTag("editor-steps")
+                    assertTrue(onAllNodes(hasText("Fuse swap")).fetchSemanticsNodes().isNotEmpty())
+                } finally {
+                    dir.deleteRecursively()
+                }
+            }
+        }
 
     @Test
     fun aKitFromTheTeacherShowsInThePhoneCatalog() =
