@@ -8,6 +8,9 @@ object IntroModels {
     /** A digital multimeter with its test leads plugged in. */
     const val MULTIMETER = "multimeter"
 
+    /** An Aedes aegypti mosquito, the one that carries dengue, enlarged. */
+    const val MOSQUITO = "mosquito"
+
     /** The marked points of each model, in the order an editor lists them. */
     val hotspots: Map<String, List<String>> =
         mapOf(
@@ -22,6 +25,7 @@ object IntroModels {
                     "probe_red",
                     "probe_black",
                 ),
+            MOSQUITO to listOf("proboscis", "eyes", "lyre", "wings", "abdomen", "legs"),
         )
 
     /** The names a kit can use. */

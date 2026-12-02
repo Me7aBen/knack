@@ -3,7 +3,9 @@ package io.github.me7aben.knack.ui.intro
 import io.github.me7aben.knack.model.IntroModels
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.intro_caption
+import io.github.me7aben.knack.resources.intro_model_mosquito
 import io.github.me7aben.knack.resources.intro_model_multimeter
+import io.github.me7aben.knack.resources.intro_title_mosquito
 import io.github.me7aben.knack.resources.intro_title_multimeter
 import org.jetbrains.compose.resources.StringResource
 
@@ -13,6 +15,7 @@ internal object IntroText {
     fun title(model: String): StringResource =
         when (model) {
             IntroModels.MULTIMETER -> Res.string.intro_title_multimeter
+            IntroModels.MOSQUITO -> Res.string.intro_title_mosquito
             else -> Res.string.intro_caption
         }
 
@@ -20,6 +23,7 @@ internal object IntroText {
     fun modelName(model: String): StringResource? =
         when (model) {
             IntroModels.MULTIMETER -> Res.string.intro_model_multimeter
+            IntroModels.MOSQUITO -> Res.string.intro_model_mosquito
             else -> null
         }
 }

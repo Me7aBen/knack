@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "id": "bike-tube-change",
+  "title": {
+    "en": "Change a bicycle inner tube",
+    "es": "Cambiar la cámara de una bicicleta"
+  },
+  "summary": {
+    "en": "Take the tyre off with levers, find what caused the flat, fit the new tube without pinching it and inflate it to the right pressure.",
+    "es": "Saca la llanta con desmontadores, encuentra qué causó el pinchazo, coloca la cámara nueva sin pellizcarla e ínflala a la presión correcta."
+  },
+  "timeTargetSeconds": 420,
+  "steps": [
+    {
+      "type": "checklist",
+      "id": "gather",
+      "instruction": {
+        "en": "Gather the tools",
+        "es": "Reúne las herramientas"
+      },
+      "hint": {
+        "en": "Use plastic tyre levers, never a screwdriver: metal tips cut the new tube and bend the rim.",
+        "es": "Usa desmontadores de plástico, nunca un destornillador: la punta de metal corta la cámara nueva y dobla el aro."
+      },
+      "items": [
+        {
+          "id": "gather-1",
+          "label": {
+            "en": "Two plastic tyre levers",
+            "es": "Dos desmontadores de plástico"
+          }
+        },
+        {
+          "id": "gather-2",
+          "label": {
+            "en": "New inner tube of the size printed on the tyre",
+            "es": "Cámara nueva de la medida impresa en la llanta"
+          }
+        },
+        {
+          "id": "gather-3",
+          "label": {
+            "en": "Pump with a pressure gauge",
+            "es": "Inflador con manómetro"
+          }
+        },
+        {
+          "id": "gather-4",
+          "label": {
+            "en": "Wrench, if the wheel has nuts",
+            "es": "Llave, si la rueda tiene tuercas"
+          }
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "remove",
+      "instruction": {
+        "en": "Put the steps to take the old tube out in order",
+        "es": "Ordena los pasos para sacar la cámara vieja"
+      },
+      "hint": {
+        "en": "Let all the air out first, or the tyre will not come off the rim. Hook two levers about 10 cm apart, then slide one around the rim.",
+        "es": "Primero saca todo el aire, o la llanta no sale del aro. Engancha dos desmontadores a unos 10 cm uno del otro y luego desliza uno alrededor del aro."
+      },
+      "items": [
+        {
+          "id": "remove-1",
+          "label": {
+            "en": "Open the brake and take the wheel off the bike",
+            "es": "Abre el freno y saca la rueda de la bicicleta"
+          }
+        },
+        {
+          "id": "remove-3",
+          "label": {
+            "en": "Hook two levers under the tyre edge and lift one side off the rim",
+            "es": "Engancha dos desmontadores bajo el borde de la llanta y saca un lado del aro"
+          }
+        },
+        {
+          "id": "remove-4",
+          "label": {
+            "en": "Push the valve out through the rim and pull the tube out",
+            "es": "Empuja la válvula por el aro y saca la cámara"
+          }
+        },
+        {
+          "id": "remove-2",
+          "label": {
+            "en": "Let all the air out through the valve",
+            "es": "Saca todo el aire por la válvula"
+          },
+          "explain": {
+            "en": "With air inside, the tyre stays locked on the rim.",
+            "es": "Con aire adentro, la llanta queda trabada en el aro."
+          }
+        }
+      ],
+      "correctOrder": [
+        "remove-1",
+        "remove-2",
+        "remove-3",
+        "remove-4"
+      ]
+    },
+    {
+      "type": "checklist",
+      "id": "find-cause",
+      "instruction": {
+        "en": "Find what caused the flat before you fit the new tube",
+        "es": "Encuentra qué causó el pinchazo antes de poner la cámara nueva"
+      },
+      "hint": {
+        "en": "A thorn or a piece of glass left inside the tyre will puncture the new tube in the first kilometre. Run your fingers slowly around the inside of the tyre and look at the outside too.",
+        "es": "Una espina o un vidrio que quede dentro de la llanta pincha la cámara nueva en el primer kilómetro. Pasa los dedos despacio por dentro de la llanta y mira también por fuera."
+      },
+      "items": [
+        {
+          "id": "find-cause-1",
+          "label": {
+            "en": "Ran fingers around the inside of the tyre",
+            "es": "Pasé los dedos por dentro de la llanta"
+          }
+        },
+        {
+          "id": "find-cause-2",
+          "label": {
+            "en": "Removed the thorn, glass or wire",
+            "es": "Saqué la espina, el vidrio o el alambre"
+          }
+        },
+        {
+          "id": "find-cause-3",
+          "label": {
+            "en": "Rim tape covers every spoke hole",
+            "es": "La cinta del aro cubre todos los agujeros de los rayos"
+          }
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "id": "fit",
+      "instruction": {
+        "en": "Put the steps to fit the new tube in order",
+        "es": "Ordena los pasos para colocar la cámara nueva"
+      },
+      "hint": {
+        "en": "A little air gives the tube shape so it does not twist. Valve first, then the rest of the tube, then push the tyre edge back with your thumbs, ending at the valve.",
+        "es": "Un poco de aire le da forma a la cámara para que no se tuerza. Primero la válvula, luego el resto de la cámara y después empuja el borde de la llanta con los pulgares, terminando en la válvula."
+      },
+      "items": [
+        {
+          "id": "fit-2",
+          "label": {
+            "en": "Push the valve through the rim hole",
+            "es": "Pasa la válvula por el agujero del aro"
+          }
+        },
+        {
+          "id": "fit-1",
+          "label": {
+            "en": "Put a little air in the new tube, just enough to give it shape",
+            "es": "Pon un poco de aire en la cámara nueva, solo para darle forma"
+          }
+        },
+        {
+          "id": "fit-4",
+          "label": {
+            "en": "Push the tyre edge back onto the rim with your thumbs, ending at the valve",
+            "es": "Empuja el borde de la llanta al aro con los pulgares, terminando en la válvula"
+          }
+        },
+        {
+          "id": "fit-3",
+          "label": {
+            "en": "Tuck the rest of the tube inside the tyre",
+            "es": "Mete el resto de la cámara dentro de la llanta"
+          }
+        }
+      ],
+      "correctOrder": [
+        "fit-1",
+        "fit-2",
+        "fit-3",
+        "fit-4"
+      ]
+    },
+    {
+      "type": "checklist",
+      "id": "no-pinch",
+      "instruction": {
+        "en": "Before you inflate, check that the tube is not pinched",
+        "es": "Antes de inflar, revisa que la cámara no esté pellizcada"
+      },
+      "hint": {
+        "en": "A tube caught between the tyre and the rim bursts when you inflate it, with a bang that can hurt your ears and hands. Squeeze the tyre all the way round and look for any tube showing under the edge.",
+        "es": "Una cámara atrapada entre la llanta y el aro revienta al inflarla, con un golpe que puede lastimar oídos y manos. Aprieta la llanta en toda la vuelta y busca si se ve la cámara bajo el borde."
+      },
+      "items": [
+        {
+          "id": "no-pinch-1",
+          "label": {
+            "en": "No tube visible under the tyre edge on either side",
+            "es": "No se ve la cámara bajo el borde de la llanta en ningún lado"
+          }
+        },
+        {
+          "id": "no-pinch-2",
+          "label": {
+            "en": "Valve stands straight, not tilted",
+            "es": "La válvula está derecha, no inclinada"
+          }
+        }
+      ],
+      "critical": true
+    },
+    {
+      "type": "setValue",
+      "id": "pressure",
+      "instruction": {
+        "en": "The tyre wall says 35–65 psi. Inflate for a dirt road: 45 psi",
+        "es": "El costado de la llanta dice 35–65 psi. Infla para un camino de tierra: 45 psi"
+      },
+      "hint": {
+        "en": "Always stay inside the range printed on the tyre wall. On dirt and stones, stay near the low end for grip; on pavement go higher. 45 psi is a good dirt-road pressure for this tyre.",
+        "es": "Mantente siempre dentro del rango impreso en el costado de la llanta. En tierra y piedras, cerca del mínimo para tener agarre; en asfalto, más alto. 45 psi es una buena presión de camino de tierra para esta llanta."
+      },
+      "min": 0,
+      "max": 90,
+      "target": 45,
+      "tolerance": 3,
+      "step": 1,
+      "unit": "psi"
+    }
+  ]
+}

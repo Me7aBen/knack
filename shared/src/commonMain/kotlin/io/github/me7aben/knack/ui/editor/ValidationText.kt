@@ -5,9 +5,12 @@ import io.github.me7aben.knack.model.ValidationCode
 import io.github.me7aben.knack.model.ValidationError
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.validation_duplicate_hotspot_ids
+import io.github.me7aben.knack.resources.validation_duplicate_point_ids
 import io.github.me7aben.knack.resources.validation_duplicate_step_ids
 import io.github.me7aben.knack.resources.validation_empty_checklist
 import io.github.me7aben.knack.resources.validation_empty_intro_text
+import io.github.me7aben.knack.resources.validation_empty_point_text
+import io.github.me7aben.knack.resources.validation_explore_point_count
 import io.github.me7aben.knack.resources.validation_fill_not_positive
 import io.github.me7aben.knack.resources.validation_image_outside_folder
 import io.github.me7aben.knack.resources.validation_intro_hotspot_count
@@ -21,6 +24,7 @@ import io.github.me7aben.knack.resources.validation_no_steps
 import io.github.me7aben.knack.resources.validation_no_wrong_option
 import io.github.me7aben.knack.resources.validation_option_count
 import io.github.me7aben.knack.resources.validation_order_not_permutation
+import io.github.me7aben.knack.resources.validation_point_outside_drawing
 import io.github.me7aben.knack.resources.validation_scene_item_count
 import io.github.me7aben.knack.resources.validation_scene_piece_count
 import io.github.me7aben.knack.resources.validation_scene_target_count
@@ -70,6 +74,10 @@ private val Texts: Map<ValidationCode, StringResource> =
         ValidationCode.NoCorrectOption to Res.string.validation_no_correct_option,
         ValidationCode.UnknownOptionIds to Res.string.validation_unknown_option_ids,
         ValidationCode.NoWrongOption to Res.string.validation_no_wrong_option,
+        ValidationCode.ExplorePointCount to Res.string.validation_explore_point_count,
+        ValidationCode.DuplicatePointIds to Res.string.validation_duplicate_point_ids,
+        ValidationCode.PointOutsideDrawing to Res.string.validation_point_outside_drawing,
+        ValidationCode.EmptyPointText to Res.string.validation_empty_point_text,
         ValidationCode.UnknownIntroModel to Res.string.validation_unknown_intro_model,
         ValidationCode.UnknownHotspotIds to Res.string.validation_unknown_hotspot_ids,
         ValidationCode.DuplicateHotspotIds to Res.string.validation_duplicate_hotspot_ids,

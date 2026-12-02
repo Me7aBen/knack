@@ -185,8 +185,10 @@ class PracticeSession(
             showingMistake = !moved && after.lastCheck?.correct == false
             frozenStep = answered
             frozenDraft = draftBefore
-            streak = if (after.lastVerdict == Verdict.Correct) streak + 1 else 0
-            stepFeedback = feedbackFor(answered.id, after.lastVerdict)
+            // Exploring is not a question: it moves on without a verdict and leaves the streak alone.
+            val explored = answered is Step.Explore
+            if (!explored) streak = if (after.lastVerdict == Verdict.Correct) streak + 1 else 0
+            stepFeedback = if (explored) null else feedbackFor(answered.id, after.lastVerdict)
         }
         StepBinding.feedbackEvents(before, after).forEach(feedback::onEvent)
     }

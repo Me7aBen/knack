@@ -231,5 +231,5 @@ private fun doThis(step: Step): StringResource =
                 else -> Res.string.mistake_do_items
             }
         is Step.Choose -> Res.string.mistake_do_choose
-        is Step.Order, is Step.Checklist -> Res.string.mistake_do_items
+        is Step.Order, is Step.Checklist, is Step.Explore -> Res.string.mistake_do_items
     }

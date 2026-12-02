@@ -138,5 +138,6 @@ object StepEdits {
             is Step.Hold -> copy(instruction = instruction, hint = hint, critical = critical)
             is Step.Checklist -> copy(instruction = instruction, hint = hint, critical = critical)
             is Step.Choose -> copy(instruction = instruction, hint = hint, critical = critical)
+            is Step.Explore -> copy(instruction = instruction, hint = hint, critical = critical)
         }
 }

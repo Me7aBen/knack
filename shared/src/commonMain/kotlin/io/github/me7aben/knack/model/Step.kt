@@ -141,4 +141,20 @@ sealed interface Step {
         override val critical: Boolean = false,
         override val image: String? = null,
     ) : Step
+
+    /**
+     * Learn before the questions: a drawing (the kit's art for this step, or [image]) with numbered
+     * [points]. Each one opens its explanation; the step is done once every point has been opened.
+     * There is no wrong answer.
+     */
+    @Serializable
+    @SerialName("explore")
+    data class Explore(
+        override val id: String,
+        override val instruction: LocalizedText,
+        val points: List<ExplorePoint>,
+        override val hint: LocalizedText? = null,
+        override val critical: Boolean = false,
+        override val image: String? = null,
+    ) : Step
 }

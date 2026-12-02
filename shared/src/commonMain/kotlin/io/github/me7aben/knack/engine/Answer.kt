@@ -41,4 +41,9 @@ sealed interface Answer {
     data class Chosen(
         val optionId: String,
     ) : Answer
+
+    /** For [io.github.me7aben.knack.model.Step.Explore]: the points opened. */
+    data class Explored(
+        val pointIds: Set<String>,
+    ) : Answer
 }

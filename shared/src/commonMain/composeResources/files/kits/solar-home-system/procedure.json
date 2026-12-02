@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "solar-home-system",
+  "title": {
+    "en": "Connect a small solar home system",
+    "es": "Conectar un sistema solar casero"
+  },
+  "summary": {
+    "en": "Wire a 12 V panel, charge controller and battery in the safe order, aim the panel and disconnect it again.",
+    "es": "Conecta un panel de 12 V, un controlador de carga y una batería en el orden seguro, orienta el panel y desconéctalo otra vez."
+  },
+  "timeTargetSeconds": 300,
+  "steps": [
+    {
+      "type": "checklist",
+      "id": "gather",
+      "instruction": {
+        "en": "Gather the parts",
+        "es": "Reúne las piezas"
+      },
+      "hint": {
+        "en": "Everything is 12 V. The fuse goes on the battery's red cable, as close to the battery as you can.",
+        "es": "Todo es de 12 V. El fusible va en el cable rojo de la batería, lo más cerca posible de la batería."
+      },
+      "items": [
+        {
+          "id": "gather-1",
+          "label": {
+            "en": "100 W solar panel",
+            "es": "Panel solar de 100 W"
+          }
+        },
+        {
+          "id": "gather-2",
+          "label": {
+            "en": "12 V, 10 A charge controller",
+            "es": "Controlador de carga de 12 V y 10 A"
+          }
+        },
+        {
+          "id": "gather-3",
+          "label": {
+            "en": "12 V battery",
+            "es": "Batería de 12 V"
+          }
+        },
+        {
+          "id": "gather-4",
+          "label": {
+            "en": "15 A inline fuse, not yet inserted",
+            "es": "Fusible en línea de 15 A, sin colocar todavía"
+          }
+        },
+        {
+          "id": "gather-5",
+          "label": {
+            "en": "Red and black cables",
+            "es": "Cables rojo y negro"
+          }
+        },
+        {
+          "id": "gather-6",
+          "label": {
+            "en": "Cardboard to cover the panel",
+            "es": "Cartón para tapar el panel"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "id": "before",
+      "instruction": {
+        "en": "Before you connect anything",
+        "es": "Antes de conectar nada"
+      },
+      "hint": {
+        "en": "A panel in the sun is always live, even with nothing connected. Cover it or turn it face down while you wire, and keep the fuse out until the battery cables are tight.",
+        "es": "Un panel al sol siempre tiene voltaje, aunque no esté conectado. Tápalo o ponlo boca abajo mientras cableas, y deja el fusible fuera hasta que los cables de la batería estén ajustados."
+      },
+      "items": [
+        {
+          "id": "before-1",
+          "label": {
+            "en": "Panel covered or face down",
+            "es": "Panel tapado o boca abajo"
+          }
+        },
+        {
+          "id": "before-2",
+          "label": {
+            "en": "Fuse out of its holder",
+            "es": "Fusible fuera de su portafusible"
+          }
+        },
+        {
+          "id": "before-3",
+          "label": {
+            "en": "Lamps and loads switched off",
+            "es": "Lámparas y cargas apagadas"
+          }
+        }
+      ],
+      "critical": true
+    },
+    {
+      "type": "order",
+      "id": "connect",
+      "instruction": {
+        "en": "Put the connections in the safe order",
+        "es": "Ordena las conexiones en el orden seguro"
+      },
+      "hint": {
+        "en": "The controller must see the battery first, so it learns it is a 12 V system. Battery first, panel second, loads last. Connecting the panel before the battery can damage the controller.",
+        "es": "El controlador debe ver primero la batería, así reconoce que el sistema es de 12 V. Primero la batería, después el panel y al final las cargas. Conectar el panel antes que la batería puede dañar el controlador."
+      },
+      "items": [
+        {
+          "id": "connect-3",
+          "label": {
+            "en": "Connect the panel cables to the controller's panel terminals",
+            "es": "Conecta los cables del panel a los bornes de panel del controlador"
+          },
+          "explain": {
+            "en": "The panel only goes on once the controller already sees the battery.",
+            "es": "El panel se conecta solo cuando el controlador ya ve la batería."
+          }
+        },
+        {
+          "id": "connect-4",
+          "label": {
+            "en": "Uncover the panel",
+            "es": "Destapa el panel"
+          }
+        },
+        {
+          "id": "connect-1",
+          "label": {
+            "en": "Connect the battery cables to the controller's battery terminals",
+            "es": "Conecta los cables de la batería a los bornes de batería del controlador"
+          }
+        },
+        {
+          "id": "connect-2",
+          "label": {
+            "en": "Insert the fuse",
+            "es": "Coloca el fusible"
+          },
+          "explain": {
+            "en": "The fuse closes the battery circuit; it goes in right after the battery cables, before the panel.",
+            "es": "El fusible cierra el circuito de la batería; va justo después de los cables de la batería, antes del panel."
+          }
+        },
+        {
+          "id": "connect-5",
+          "label": {
+            "en": "Connect the lamps to the controller's load terminals",
+            "es": "Conecta las lámparas a los bornes de carga del controlador"
+          }
+        }
+      ],
+      "correctOrder": [
+        "connect-1",
+        "connect-2",
+        "connect-3",
+        "connect-4",
+        "connect-5"
+      ],
+      "critical": true
+    },
+    {
+      "type": "setValue",
+      "id": "tilt",
+      "instruction": {
+        "en": "Tilt the panel for Arequipa, at 16° south of the equator",
+        "es": "Inclina el panel para Arequipa, a 16° al sur del ecuador"
+      },
+      "hint": {
+        "en": "Tilt the panel about as much as your latitude, facing the equator: in Arequipa, about 15° facing north. Never less than 10°, or rain cannot wash the dust off.",
+        "es": "Inclina el panel más o menos tanto como tu latitud, mirando al ecuador: en Arequipa, unos 15° mirando al norte. Nunca menos de 10°, o la lluvia no lava el polvo."
+      },
+      "min": 0,
+      "max": 60,
+      "target": 15,
+      "tolerance": 5,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "type": "setValue",
+      "id": "reading",
+      "instruction": {
+        "en": "The controller shows the battery voltage. Set the lowest value that means the battery is healthy",
+        "es": "El controlador muestra el voltaje de la batería. Indica el valor más bajo que significa que la batería está bien"
+      },
+      "hint": {
+        "en": "With the sun on the panel the controller reads between 12.0 and 14.4 V. Below 12.0 V, check the fuse and the battery cables before you connect any lamp.",
+        "es": "Con sol en el panel, el controlador marca entre 12,0 y 14,4 V. Por debajo de 12,0 V, revisa el fusible y los cables de la batería antes de conectar cualquier lámpara."
+      },
+      "min": 10,
+      "max": 15,
+      "target": 12,
+      "tolerance": 0.1,
+      "step": 0.1,
+      "unit": "V"
+    },
+    {
+      "type": "order",
+      "id": "disconnect",
+      "instruction": {
+        "en": "To take the system down, put the steps in order",
+        "es": "Para desmontar el sistema, ordena los pasos"
+      },
+      "hint": {
+        "en": "Disconnect in the reverse order: loads first, then the panel, then the battery. The battery is the last thing the controller loses.",
+        "es": "Desconecta en el orden inverso: primero las cargas, después el panel y al final la batería. La batería es lo último que el controlador pierde."
+      },
+      "items": [
+        {
+          "id": "disconnect-4",
+          "label": {
+            "en": "Take out the fuse",
+            "es": "Retira el fusible"
+          }
+        },
+        {
+          "id": "disconnect-5",
+          "label": {
+            "en": "Disconnect the battery cables",
+            "es": "Desconecta los cables de la batería"
+          }
+        },
+        {
+          "id": "disconnect-3",
+          "label": {
+            "en": "Disconnect the panel cables",
+            "es": "Desconecta los cables del panel"
+          }
+        },
+        {
+          "id": "disconnect-2",
+          "label": {
+            "en": "Cover the panel",
+            "es": "Tapa el panel"
+          }
+        },
+        {
+          "id": "disconnect-1",
+          "label": {
+            "en": "Switch off and disconnect the lamps",
+            "es": "Apaga y desconecta las lámparas"
+          }
+        }
+      ],
+      "correctOrder": [
+        "disconnect-1",
+        "disconnect-2",
+        "disconnect-3",
+        "disconnect-4",
+        "disconnect-5"
+      ],
+      "critical": true
+    }
+  ]
+}

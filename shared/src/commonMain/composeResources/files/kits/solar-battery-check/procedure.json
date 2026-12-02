@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "solar-battery-check",
+  "title": {
+    "en": "Check a 12 V solar battery with a multimeter",
+    "es": "Revisar una batería solar de 12 V con un multímetro"
+  },
+  "summary": {
+    "en": "Set up the meter safely, measure the resting voltage and turn it into a state of charge.",
+    "es": "Prepara el multímetro sin riesgo, mide el voltaje en reposo y conviértelo en estado de carga."
+  },
+  "timeTargetSeconds": 240,
+  "steps": [
+    {
+      "type": "checklist",
+      "id": "prepare",
+      "instruction": {
+        "en": "Prepare the battery and the meter",
+        "es": "Prepara la batería y el multímetro"
+      },
+      "hint": {
+        "en": "Measure at rest: switch off the lamps and the charge controller's load, and wait at least 30 minutes, or measure early in the morning before the sun charges it. A battery that is charging or working reads a false voltage.",
+        "es": "Mide en reposo: apaga las lámparas y la salida del controlador y espera al menos 30 minutos, o mide temprano, antes de que el sol la cargue. Una batería que se está cargando o trabajando da un voltaje falso."
+      },
+      "items": [
+        {
+          "id": "prepare-1",
+          "label": {
+            "en": "Loads switched off for 30 minutes",
+            "es": "Cargas apagadas desde hace 30 minutos"
+          }
+        },
+        {
+          "id": "prepare-2",
+          "label": {
+            "en": "Terminals clean and dry",
+            "es": "Bornes limpios y secos"
+          }
+        },
+        {
+          "id": "prepare-3",
+          "label": {
+            "en": "Rings and watch removed",
+            "es": "Anillos y reloj fuera"
+          }
+        },
+        {
+          "id": "prepare-4",
+          "label": {
+            "en": "Digital multimeter",
+            "es": "Multímetro digital"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "id": "leads",
+      "instruction": {
+        "en": "Before you touch the terminals, check the leads and the dial",
+        "es": "Antes de tocar los bornes, revisa las puntas y el dial"
+      },
+      "hint": {
+        "en": "Never measure voltage with the red lead in the 10 A jack or the dial on amps: the meter becomes a wire across the battery, shorts it and can burn the meter or your hand.",
+        "es": "Nunca midas voltaje con la punta roja en el conector de 10 A ni con el dial en amperios: el multímetro se vuelve un cable entre los bornes, pone la batería en corto y puede quemar el equipo o tu mano."
+      },
+      "items": [
+        {
+          "id": "leads-1",
+          "label": {
+            "en": "Black lead in COM",
+            "es": "Punta negra en COM"
+          }
+        },
+        {
+          "id": "leads-2",
+          "label": {
+            "en": "Red lead in V Ω, not in 10 A",
+            "es": "Punta roja en V Ω, no en 10 A"
+          }
+        },
+        {
+          "id": "leads-3",
+          "label": {
+            "en": "Dial on DC volts (V with a straight line)",
+            "es": "Dial en voltios de corriente continua (V con una línea recta)"
+          }
+        }
+      ],
+      "critical": true
+    },
+    {
+      "type": "setValue",
+      "id": "range",
+      "instruction": {
+        "en": "Turn the dial to the DC volts range just above 12 V",
+        "es": "Gira el dial al rango de voltios DC justo por encima de 12 V"
+      },
+      "hint": {
+        "en": "Pick the smallest range that is larger than what you expect. The meter's DC ranges are 2, 20, 200 and 600 V: a 12 V battery goes on 20 V. On 2 V the display shows 1 (over range); on 200 V you lose a decimal.",
+        "es": "Elige el rango más pequeño que sea mayor que lo que esperas. Los rangos DC del multímetro son 2, 20, 200 y 600 V: una batería de 12 V va en 20 V. En 2 V la pantalla muestra 1 (fuera de rango); en 200 V pierdes un decimal."
+      },
+      "min": 0,
+      "max": 40,
+      "target": 20,
+      "tolerance": 0,
+      "step": 1,
+      "unit": "V"
+    },
+    {
+      "type": "order",
+      "id": "probe",
+      "instruction": {
+        "en": "Put the steps of the measurement in order",
+        "es": "Ordena los pasos de la medición"
+      },
+      "hint": {
+        "en": "Black to negative first, then red to positive, read, and take them off in reverse. If the display shows a minus sign, the leads are swapped.",
+        "es": "Primero la negra al negativo, luego la roja al positivo, lees y las retiras al revés. Si la pantalla muestra un signo menos, las puntas están cruzadas."
+      },
+      "items": [
+        {
+          "id": "probe-4",
+          "label": {
+            "en": "Remove the red lead, then the black lead",
+            "es": "Retira la punta roja y luego la negra"
+          }
+        },
+        {
+          "id": "probe-3",
+          "label": {
+            "en": "Read the display once the number stops changing",
+            "es": "Lee la pantalla cuando el número deje de cambiar"
+          }
+        },
+        {
+          "id": "probe-1",
+          "label": {
+            "en": "Touch the black lead to the negative (−) terminal",
+            "es": "Toca el borne negativo (−) con la punta negra"
+          }
+        },
+        {
+          "id": "probe-2",
+          "label": {
+            "en": "Touch the red lead to the positive (+) terminal",
+            "es": "Toca el borne positivo (+) con la punta roja"
+          },
+          "explain": {
+            "en": "Red goes on + only after black is on −; a minus sign on the display means they are swapped.",
+            "es": "La roja va al + solo cuando la negra ya está en el −; un signo menos en la pantalla significa que están cruzadas."
+          }
+        }
+      ],
+      "correctOrder": [
+        "probe-1",
+        "probe-2",
+        "probe-3",
+        "probe-4"
+      ]
+    },
+    {
+      "type": "hold",
+      "id": "steady",
+      "instruction": {
+        "en": "Hold the leads still on the terminals for 3 seconds, then let go",
+        "es": "Mantén las puntas quietas en los bornes 3 segundos y suelta"
+      },
+      "hint": {
+        "en": "A loose touch jumps between numbers. Press firmly on clean metal and count three before you read.",
+        "es": "Un contacto flojo hace saltar los números. Presiona firme sobre metal limpio y cuenta tres antes de leer."
+      },
+      "fillMillis": 4500,
+      "windowStart": 0.5867,
+      "windowEnd": 0.7467
+    },
+    {
+      "type": "setValue",
+      "id": "charge",
+      "instruction": {
+        "en": "The display reads 12.2 V. Set the battery's state of charge",
+        "es": "La pantalla marca 12,2 V. Indica el estado de carga de la batería"
+      },
+      "hint": {
+        "en": "For a 12 V lead-acid battery at rest: 12.7 V is 100 %, 12.4 V is 75 %, 12.2 V is 50 %, 12.0 V is 25 %. Below 50 % the battery wears out fast: cut the loads until the sun charges it.",
+        "es": "Para una batería de plomo-ácido de 12 V en reposo: 12,7 V es 100 %, 12,4 V es 75 %, 12,2 V es 50 % y 12,0 V es 25 %. Por debajo del 50 % la batería se gasta rápido: reduce el consumo hasta que el sol la cargue."
+      },
+      "min": 0,
+      "max": 100,
+      "target": 50,
+      "tolerance": 5,
+      "step": 5,
+      "unit": "%"
+    }
+  ]
+}

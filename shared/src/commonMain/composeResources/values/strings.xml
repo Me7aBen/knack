@@ -365,7 +365,7 @@
     <string name="mistake_do_choose">Read the question again, pick another answer and tap Check.</string>
     <string name="mistake_do_swipe">Tap the marked cards to put them back, swipe them again, then tap Check.</string>
     <string name="mistake_do_match">Draw the marked lines again, then tap Check.</string>
-    <string name="swipe_all_sorted">All sorted. Tap a card in a pile to put it back.</string>
+    <string name="swipe_all_sorted">All sorted. Review the piles: tap a card to put it back.</string>
     <string name="swipe_remaining">%1$d to sort</string>
     <string name="swipe_put_back">Put back on the stack</string>
     <string name="match_joined">Matched with %1$s</string>
@@ -392,8 +392,7 @@
     <!-- Intro: a 3D model to explore before a practice -->
     <string name="intro_title_multimeter">Meet the multimeter</string>
     <string name="intro_caption">Turn it and tap each numbered point.</string>
-    <string name="intro_drag_hint">Drag to turn</string>
-    <string name="intro_pick">Tap a numbered point to see what it is.</string>
+    <string name="intro_pick">Drag the model sideways to turn it, and tap a numbered point to see what it is.</string>
     <string name="intro_seen">%1$d of %2$d seen</string>
     <string name="intro_all_seen">All seen. Ready to practice!</string>
     <string name="intro_start">Start practice</string>
@@ -419,4 +418,14 @@
     <string name="validation_duplicate_hotspot_ids">The intro names these points more than once: %1$s.</string>
     <string name="validation_intro_hotspot_count">An intro needs %1$s to %2$s points; found %3$s.</string>
     <string name="validation_empty_intro_text">The intro has an empty text: %1$s.</string>
+    <string name="validation_explore_point_count">An explore step needs %1$s to %2$s points; found %3$s.</string>
+    <string name="validation_duplicate_point_ids">These points appear more than once: %1$s.</string>
+    <string name="validation_point_outside_drawing">Point %1$s is outside the drawing (x and y go from 0 to 1).</string>
+    <string name="validation_empty_point_text">Point %1$s needs a name and an explanation.</string>
+    <string name="editor_type_explore">Explore</string>
+    <string name="explore_continue">Continue</string>
+    <string name="explore_all_seen">All seen. Continue when you are ready.</string>
+    <string name="explore_pick">Tap each numbered point to see what it is.</string>
+    <string name="intro_title_mosquito">Meet the dengue mosquito</string>
+    <string name="intro_model_mosquito">Dengue mosquito</string>
 </resources>

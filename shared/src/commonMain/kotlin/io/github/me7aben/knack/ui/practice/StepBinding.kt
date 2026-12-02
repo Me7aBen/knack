@@ -5,6 +5,7 @@ import io.github.me7aben.knack.engine.Check
 import io.github.me7aben.knack.engine.PracticeEvent
 import io.github.me7aben.knack.engine.PracticeState
 import io.github.me7aben.knack.engine.Verdict
+import io.github.me7aben.knack.intro.IntroTour
 import io.github.me7aben.knack.model.LocalizedText
 import io.github.me7aben.knack.model.Scenes
 import io.github.me7aben.knack.model.Step
@@ -43,6 +44,11 @@ sealed interface Draft {
 
     data class Checked(
         val itemIds: Set<String>,
+    ) : Draft
+
+    /** An explore step: the points opened so far and the one showing. */
+    data class Explored(
+        val tour: IntroTour,
     ) : Draft
 
     /** A choose step: the option picked so far, null before the first pick. */
@@ -84,6 +90,7 @@ object StepBinding {
             is Step.SetValue -> Draft.Value(step.min)
             is Step.Checklist -> Draft.Checked(emptySet())
             is Step.Choose -> Draft.Chosen(null)
+            is Step.Explore -> Draft.Explored(IntroTour(step.points.map { it.id }))
         }
 
     /**
@@ -109,12 +116,9 @@ object StepBinding {
             step is Step.Order -> orderAnswer(draft)
             step is Step.TapSequence && draft is Draft.Path ->
                 draft.zoneIds.takeIf { it.size >= step.correctSequence.size }?.let(Answer::TappedSequence)
-            step is Step.DragToTarget && draft is Draft.Placed ->
-                draft.pieceToTarget.takeIf { it.keys.containsAll(step.pieces.map { p -> p.id }) }?.let(Answer::Placed)
             step is Step.SetValue && draft is Draft.Value -> Answer.Value(draft.value)
             step is Step.Checklist && draft is Draft.Checked -> Answer.Checked(draft.itemIds)
-            step is Step.Choose && draft is Draft.Chosen -> draft.optionId?.let(Answer::Chosen)
-            else -> null
+            else -> questionAnswer(step, draft)
         }
 
     /** A tile order, or a full set of slots read from pin 1; null while a slot is empty. */
@@ -176,6 +180,7 @@ object StepBinding {
                 is Step.TapZone -> step.zones.associate { it.id to it.explain }
                 is Step.TapSequence -> step.zones.associate { it.id to it.explain }
                 is Step.Choose -> step.options.associate { it.id to it.explain }
+                is Step.Explore -> step.points.associate { it.id to it.explain }
                 is Step.SetValue, is Step.Hold -> emptyMap()
             }
         val explain = check.wrongIds.sorted().firstNotNullOfOrNull { explains[it] }
@@ -223,3 +228,17 @@ object StepBinding {
         }
     }
 }
+
+/** The answer of a drag, choose or explore step; null while it is incomplete. */
+private fun questionAnswer(
+    step: Step,
+    draft: Draft,
+): Answer? =
+    when {
+        step is Step.DragToTarget && draft is Draft.Placed ->
+            draft.pieceToTarget.takeIf { it.keys.containsAll(step.pieces.map { p -> p.id }) }?.let(Answer::Placed)
+        step is Step.Choose && draft is Draft.Chosen -> draft.optionId?.let(Answer::Chosen)
+        step is Step.Explore && draft is Draft.Explored ->
+            draft.tour.takeIf { it.allSeen }?.let { Answer.Explored(it.seen) }
+        else -> null
+    }

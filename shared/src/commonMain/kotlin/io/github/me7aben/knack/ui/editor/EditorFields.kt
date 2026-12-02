@@ -21,6 +21,7 @@ import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.editor_type_checklist
 import io.github.me7aben.knack.resources.editor_type_choose
 import io.github.me7aben.knack.resources.editor_type_drag
+import io.github.me7aben.knack.resources.editor_type_explore
 import io.github.me7aben.knack.resources.editor_type_hold
 import io.github.me7aben.knack.resources.editor_type_match
 import io.github.me7aben.knack.resources.editor_type_order
@@ -117,6 +118,7 @@ internal fun stepKindLabel(step: Step): String =
                     else -> Res.string.editor_type_drag
                 }
             is Step.Choose -> Res.string.editor_type_choose
+            is Step.Explore -> Res.string.editor_type_explore
         },
     )
 

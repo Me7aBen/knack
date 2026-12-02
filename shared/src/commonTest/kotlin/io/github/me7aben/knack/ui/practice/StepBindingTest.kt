@@ -7,6 +7,7 @@ import io.github.me7aben.knack.engine.Engine
 import io.github.me7aben.knack.engine.Mode
 import io.github.me7aben.knack.engine.PracticeAction
 import io.github.me7aben.knack.engine.PracticeState
+import io.github.me7aben.knack.intro.IntroTour
 import io.github.me7aben.knack.model.Choice
 import io.github.me7aben.knack.model.LocalizedText
 import io.github.me7aben.knack.model.Scenes
@@ -40,6 +41,8 @@ class StepBindingTest {
                     is Answer.Value -> Draft.Value(right.value)
                     is Answer.Checked -> Draft.Checked(right.itemIds)
                     is Answer.Chosen -> Draft.Chosen(right.optionId)
+                    is Answer.Explored ->
+                        Draft.Explored(IntroTour(right.pointIds.toList(), right.pointIds, right.pointIds.firstOrNull()))
                     is Answer.Tapped, is Answer.Released -> Draft.Gesture
                 }
             val answer =

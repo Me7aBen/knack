@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "id": "earthquake-ready",
+  "title": {
+    "en": "Be ready for an earthquake",
+    "es": "Prepárate para un sismo"
+  },
+  "summary": {
+    "en": "Peru sits on the Pacific Ring of Fire. Pack the emergency backpack, find the safe zone and know what to do after.",
+    "es": "El Perú está en el Cinturón de Fuego del Pacífico. Arma la mochila de emergencia, ubica la zona segura y sabe qué hacer después."
+  },
+  "timeTargetSeconds": 300,
+  "steps": [
+    {
+      "id": "safe-zones",
+      "type": "explore",
+      "instruction": {
+        "en": "Look at your home with earthquake eyes. Tap each point",
+        "es": "Mira tu casa con ojos de sismo. Toca cada punto"
+      },
+      "points": [
+        {
+          "id": "column",
+          "label": {
+            "en": "Beside a column",
+            "es": "Junto a una columna"
+          },
+          "explain": {
+            "en": "Concrete columns and walls are safe zones inside. Mark them now so you go there without thinking.",
+            "es": "Las columnas y muros de concreto son zonas seguras internas. Márcalas desde ahora para ir allí sin pensar."
+          },
+          "x": 0.6477,
+          "y": 0.1091
+        },
+        {
+          "id": "table",
+          "label": {
+            "en": "Under a sturdy table",
+            "es": "Debajo de una mesa firme"
+          },
+          "explain": {
+            "en": "If you cannot reach a safe zone, drop under a sturdy table, cover your head and hold on to a leg.",
+            "es": "Si no llegas a una zona segura, agáchate bajo una mesa firme, cúbrete la cabeza y sujétate de una pata."
+          },
+          "x": 0.4205,
+          "y": 0.7636
+        },
+        {
+          "id": "window",
+          "label": {
+            "en": "Away from windows",
+            "es": "Lejos de las ventanas"
+          },
+          "explain": {
+            "en": "Glass can break and fly. Do not stay near windows or mirrors.",
+            "es": "Los vidrios pueden romperse y salir disparados. No te quedes cerca de ventanas ni de espejos."
+          },
+          "x": 0.1432,
+          "y": 0.3636
+        },
+        {
+          "id": "shelf",
+          "label": {
+            "en": "Tall furniture",
+            "es": "Muebles altos"
+          },
+          "explain": {
+            "en": "A shelf that is not fixed can fall on someone. Fix it to the wall and keep heavy things off the top.",
+            "es": "Un estante sin fijar puede caer encima de alguien. Asegúralo a la pared y no pongas cosas pesadas arriba."
+          },
+          "x": 0.7841,
+          "y": 0.1758
+        },
+        {
+          "id": "exit",
+          "label": {
+            "en": "The way out",
+            "es": "La salida"
+          },
+          "explain": {
+            "en": "Keep the door and the hallway clear. Go out when the shaking stops, along your evacuation route, without running.",
+            "es": "Mantén la puerta y el pasillo libres. Sal cuando termine el sismo, por tu ruta de evacuación, sin correr."
+          },
+          "x": 0.9273,
+          "y": 0.1758
+        }
+      ],
+      "hint": {
+        "en": "Tap the numbers. There are no wrong answers in this step.",
+        "es": "Toca los números. No hay respuestas malas en este paso."
+      }
+    },
+    {
+      "type": "dragToTarget",
+      "id": "backpack",
+      "scene": "swipe",
+      "instruction": {
+        "en": "Does it go in the emergency backpack?",
+        "es": "¿Va en la mochila de emergencia?"
+      },
+      "hint": {
+        "en": "INDECI: the backpack is for the first 24 hours, one per two people, 8 kg at most. Only the essentials.",
+        "es": "INDECI: la mochila es para las primeras 24 horas, una por cada dos personas, de 8 kg como máximo. Solo lo esencial."
+      },
+      "targets": [
+        {
+          "id": "in",
+          "label": {
+            "en": "In the backpack",
+            "es": "Va en la mochila"
+          }
+        },
+        {
+          "id": "out",
+          "label": {
+            "en": "Leave it out",
+            "es": "No va"
+          }
+        }
+      ],
+      "pieces": [
+        {
+          "id": "water",
+          "label": {
+            "en": "Still water",
+            "es": "Agua sin gas"
+          }
+        },
+        {
+          "id": "torch",
+          "label": {
+            "en": "Torch and spare batteries",
+            "es": "Linterna y pilas de repuesto"
+          }
+        },
+        {
+          "id": "radio",
+          "label": {
+            "en": "Portable radio",
+            "es": "Radio portátil"
+          },
+          "explain": {
+            "en": "With no signal or power, the radio tells you what the authorities say.",
+            "es": "Sin señal ni luz, la radio te dice lo que indican las autoridades."
+          }
+        },
+        {
+          "id": "copies",
+          "label": {
+            "en": "Copies of your ID in a plastic sleeve",
+            "es": "Copias de tu DNI en un sobre plastificado"
+          }
+        },
+        {
+          "id": "first-aid",
+          "label": {
+            "en": "First-aid kit and your family's medicines",
+            "es": "Botiquín y los medicamentos de tu familia"
+          }
+        },
+        {
+          "id": "console",
+          "label": {
+            "en": "Video game console",
+            "es": "Consola de videojuegos"
+          },
+          "explain": {
+            "en": "It weighs and does not help you survive the first 24 hours.",
+            "es": "Pesa y no te ayuda a pasar las primeras 24 horas."
+          }
+        },
+        {
+          "id": "soda",
+          "label": {
+            "en": "Fizzy drinks",
+            "es": "Gaseosas"
+          },
+          "explain": {
+            "en": "INDECI asks for still water.",
+            "es": "INDECI pide agua sin gas."
+          }
+        },
+        {
+          "id": "originals",
+          "label": {
+            "en": "Your original documents",
+            "es": "Tus documentos originales"
+          },
+          "explain": {
+            "en": "Copies go in the backpack; keep the originals safe at home.",
+            "es": "En la mochila van copias; los originales se guardan a salvo en casa."
+          }
+        }
+      ],
+      "placement": {
+        "water": "in",
+        "torch": "in",
+        "radio": "in",
+        "copies": "in",
+        "first-aid": "in",
+        "console": "out",
+        "soda": "out",
+        "originals": "out"
+      }
+    },
+    {
+      "type": "choose",
+      "id": "how-long",
+      "instruction": {
+        "en": "How long is the emergency backpack meant for?",
+        "es": "¿Para cuánto tiempo es la mochila de emergencia?"
+      },
+      "hint": {
+        "en": "There is also a reserve box at home for the days after; it is not carried when you evacuate.",
+        "es": "En casa también hay una caja de reserva para los días siguientes; esa no se lleva al evacuar."
+      },
+      "options": [
+        {
+          "id": "day",
+          "label": {
+            "en": "The first 24 hours",
+            "es": "Las primeras 24 horas"
+          }
+        },
+        {
+          "id": "week",
+          "label": {
+            "en": "A whole week",
+            "es": "Una semana entera"
+          },
+          "explain": {
+            "en": "From day 2 to day 4 you use the reserve box, which stays at home.",
+            "es": "Del 2.º al 4.º día se usa la caja de reserva, que se queda en casa."
+          }
+        },
+        {
+          "id": "month",
+          "label": {
+            "en": "A month",
+            "es": "Un mes"
+          },
+          "explain": {
+            "en": "Too much to carry: the backpack must stay under 8 kg.",
+            "es": "Sería demasiado peso: la mochila no debe pasar de 8 kg."
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "day"
+      ]
+    },
+    {
+      "type": "choose",
+      "id": "during",
+      "critical": true,
+      "instruction": {
+        "en": "You are on the fourth floor and a strong earthquake starts. What do you do?",
+        "es": "Estás en el cuarto piso y empieza un sismo fuerte. ¿Qué haces?"
+      },
+      "hint": {
+        "en": "While it shakes, protect yourself where you are; evacuate when it stops.",
+        "es": "Mientras tiembla, protégete donde estás; evacúa cuando pare."
+      },
+      "options": [
+        {
+          "id": "safe-zone",
+          "label": {
+            "en": "Drop, cover and hold on in the safe zone, by a column, away from windows",
+            "es": "Me agacho, me cubro y me agarro en la zona segura, junto a una columna y lejos de ventanas"
+          }
+        },
+        {
+          "id": "lift",
+          "label": {
+            "en": "Take the lift down fast",
+            "es": "Bajo rápido en el ascensor"
+          },
+          "explain": {
+            "en": "Never use the lift in an earthquake: it can stop or fall, and you would be trapped.",
+            "es": "Nunca uses el ascensor en un sismo: puede detenerse o caer y quedarías atrapado."
+          }
+        },
+        {
+          "id": "run",
+          "label": {
+            "en": "Run down the stairs while it shakes",
+            "es": "Bajo corriendo por la escalera mientras tiembla"
+          },
+          "explain": {
+            "en": "Running while it shakes is how most people get hurt. Wait for it to stop.",
+            "es": "Correr mientras tiembla es como más gente se lastima. Espera a que pare."
+          }
+        }
+      ],
+      "correctOptionIds": [
+        "safe-zone"
+      ]
+    },
+    {
+      "type": "order",
+      "id": "after",
+      "instruction": {
+        "en": "Put in order what you do when the shaking stops",
+        "es": "Ordena lo que haces cuando deja de temblar"
+      },
+      "hint": {
+        "en": "Leave calmly by the marked route, to the meeting point your family agreed on.",
+        "es": "Sal con calma por la ruta señalizada, al punto de reunión que acordó tu familia."
+      },
+      "items": [
+        {
+          "id": "message",
+          "label": {
+            "en": "Let your family know with a text message",
+            "es": "Avisar a tu familia con un mensaje de texto"
+          }
+        },
+        {
+          "id": "route",
+          "label": {
+            "en": "Leave by the marked evacuation route",
+            "es": "Salir por la ruta de evacuación señalizada"
+          }
+        },
+        {
+          "id": "wait",
+          "label": {
+            "en": "Wait for the shaking to stop",
+            "es": "Esperar a que deje de temblar"
+          }
+        },
+        {
+          "id": "meet",
+          "label": {
+            "en": "Go to the meeting point",
+            "es": "Ir al punto de reunión"
+          }
+        },
+        {
+          "id": "bag",
+          "label": {
+            "en": "Take the emergency backpack",
+            "es": "Tomar la mochila de emergencia"
+          }
+        }
+      ],
+      "correctOrder": [
+        "wait",
+        "bag",
+        "route",
+        "meet",
+        "message"
+      ]
+    },
+    {
+      "type": "dragToTarget",
+      "id": "situations",
+      "scene": "match",
+      "instruction": {
+        "en": "Match each situation with what to do",
+        "es": "Une cada situación con lo que debes hacer"
+      },
+      "hint": {
+        "en": "After an earthquake: no flames until you know there is no gas, texts instead of calls, and watch for aftershocks.",
+        "es": "Después de un sismo: nada de fuego hasta saber que no hay gas, mensajes en vez de llamadas y cuidado con las réplicas."
+      },
+      "pieces": [
+        {
+          "id": "gas",
+          "label": {
+            "en": "You smell gas",
+            "es": "Hueles a gas"
+          }
+        },
+        {
+          "id": "lines",
+          "label": {
+            "en": "Phone lines are jammed",
+            "es": "Las líneas están saturadas"
+          }
+        },
+        {
+          "id": "sea",
+          "label": {
+            "en": "You live near the sea",
+            "es": "Vives cerca del mar"
+          }
+        },
+        {
+          "id": "hurt",
+          "label": {
+            "en": "Someone is hurt",
+            "es": "Hay un herido"
+          }
+        },
+        {
+          "id": "damaged",
+          "label": {
+            "en": "Your house is damaged",
+            "es": "Tu casa está dañada"
+          }
+        }
+      ],
+      "targets": [
+        {
+          "id": "no-flame",
+          "label": {
+            "en": "No matches or lighters; get out",
+            "es": "Nada de fósforos ni encendedores; salir"
+          }
+        },
+        {
+          "id": "text-119",
+          "label": {
+            "en": "Text or leave a voice message on 119",
+            "es": "Mandar SMS o voz al 119"
+          }
+        },
+        {
+          "id": "high-ground",
+          "label": {
+            "en": "Go to high ground, away from the sea",
+            "es": "Subir a zona alta, lejos del mar"
+          }
+        },
+        {
+          "id": "call-106",
+          "label": {
+            "en": "Call 106 (SAMU) or 116",
+            "es": "Llamar al 106 (SAMU) o al 116"
+          }
+        },
+        {
+          "id": "stay-away",
+          "label": {
+            "en": "Stay out: aftershocks can bring it down",
+            "es": "No entrar: las réplicas pueden tumbarla"
+          }
+        }
+      ],
+      "placement": {
+        "gas": "no-flame",
+        "lines": "text-119",
+        "sea": "high-ground",
+        "hurt": "call-106",
+        "damaged": "stay-away"
+      }
+    },
+    {
+      "type": "checklist",
+      "id": "before",
+      "instruction": {
+        "en": "Before the next earthquake, with your family",
+        "es": "Antes del próximo sismo, con tu familia"
+      },
+      "hint": {
+        "en": "The national multi-hazard drills are a good day to try your plan.",
+        "es": "Los simulacros nacionales multipeligro son un buen día para probar tu plan."
+      },
+      "items": [
+        {
+          "id": "zones",
+          "label": {
+            "en": "Find the safe zones at home",
+            "es": "Ubicar las zonas seguras de tu casa"
+          }
+        },
+        {
+          "id": "pack",
+          "label": {
+            "en": "Pack the backpack (8 kg at most) near the door",
+            "es": "Armar la mochila (8 kg como máximo) cerca de la salida"
+          }
+        },
+        {
+          "id": "point",
+          "label": {
+            "en": "Agree on a meeting point",
+            "es": "Acordar un punto de reunión"
+          }
+        },
+        {
+          "id": "119",
+          "label": {
+            "en": "Learn the 119: record with 119+1, listen with 119+2",
+            "es": "Aprender a usar el 119: grabar con 119+1, escuchar con 119+2"
+          }
+        },
+        {
+          "id": "drill",
+          "label": {
+            "en": "Take part in the national drill",
+            "es": "Participar en el simulacro nacional"
+          }
+        }
+      ]
+    }
+  ]
+}

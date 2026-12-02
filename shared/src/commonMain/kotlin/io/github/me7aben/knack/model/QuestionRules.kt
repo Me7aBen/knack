@@ -9,9 +9,12 @@ internal class QuestionProblem(
 
 /**
  * The rules of the question steps, apart from [ProcedureValidator] so each stays short: a
- * drag-to-target step shown as swipe cards or as lines to match, and a choose step.
+ * drag-to-target step shown as swipe cards or as lines to match, a choose step and an explore step.
  */
 internal object QuestionRules {
+    /** How many points an explore step can have: enough to be worth it, few enough to read. */
+    val explorePoints: IntRange = 2..8
+
     /** How many options a choose step can have. */
     val chooseOptions: IntRange = 3..4
 
@@ -47,6 +50,43 @@ internal object QuestionRules {
                 }
             ids.all { it in step.correctOptionIds } ->
                 QuestionProblem(ValidationCode.NoWrongOption, "every option is correct: add a wrong one")
+            else -> null
+        }
+    }
+
+    fun explore(step: Step.Explore): QuestionProblem? {
+        val count = step.points.size
+        val repeated =
+            step.points
+                .groupingBy { it.id }
+                .eachCount()
+                .filterValues { it > 1 }
+                .keys
+        val outside = step.points.firstOrNull { it.x !in 0f..1f || it.y !in 0f..1f }
+        val blank = step.points.firstOrNull { it.label.isBlank() || it.explain.isBlank() }
+        return when {
+            count !in explorePoints ->
+                QuestionProblem(
+                    ValidationCode.ExplorePointCount,
+                    "an explore step needs ${explorePoints.first} to ${explorePoints.last} points, found $count",
+                    listOf(explorePoints.first.toString(), explorePoints.last.toString(), count.toString()),
+                )
+            repeated.isNotEmpty() ->
+                repeated.joinToString().let {
+                    QuestionProblem(ValidationCode.DuplicatePointIds, "duplicate point ids: $it", listOf(it))
+                }
+            outside != null ->
+                QuestionProblem(
+                    ValidationCode.PointOutsideDrawing,
+                    "point ${outside.id} is outside the drawing (x and y go from 0 to 1)",
+                    listOf(outside.id),
+                )
+            blank != null ->
+                QuestionProblem(
+                    ValidationCode.EmptyPointText,
+                    "point ${blank.id} needs a name and an explanation",
+                    listOf(blank.id),
+                )
             else -> null
         }
     }
@@ -96,4 +136,6 @@ internal object QuestionRules {
             )
         }
     }
+
+    private fun LocalizedText.isBlank(): Boolean = en.isBlank() || es?.isBlank() == true
 }

@@ -20,6 +20,7 @@ import io.github.me7aben.knack.model.Step
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.catalog_exam
 import io.github.me7aben.knack.resources.catalog_practice
+import io.github.me7aben.knack.resources.explore_continue
 import io.github.me7aben.knack.resources.practice_check
 import io.github.me7aben.knack.ui.buddy.rememberBuddyState
 import io.github.me7aben.knack.ui.feedback.Feedback
@@ -104,7 +105,7 @@ private fun StepFooter(
 ) {
     if (StepBinding.answersOnGesture(step)) return
     BrassButton(
-        stringResource(Res.string.practice_check),
+        stringResource(if (step is Step.Explore) Res.string.explore_continue else Res.string.practice_check),
         { session.submitDraft(step.id) },
         Modifier
             .fillMaxWidth()
@@ -136,20 +137,7 @@ private fun BoxScope.StepBench(
         is Step.Checklist -> ChecklistBench(session, step, language)
         is Step.DragToTarget -> DragTargetBench(session, step, language)
         is Step.Choose -> ChooseBench(session, step, language)
-        is Step.SetValue ->
-            if (step.scene in Scenes.forSetValue) {
-                CableBench(session, step, centered, marks.values.firstOrNull() ?: Mark.None)
-            } else {
-                Dial(
-                    value = (session.displayedDraft as Draft.Value).value.toFloat(),
-                    onValueChange = { session.edit(Draft.Value(it.toDouble())) },
-                    valueRange = step.min.toFloat()..step.max.toFloat(),
-                    modifier = centered.widthIn(max = 360.dp).testTag("step-dial"),
-                    step = step.step.toFloat(),
-                    mark = marks.values.firstOrNull() ?: Mark.None,
-                    format = { v -> formatWithUnit(v, step) },
-                )
-            }
+        is Step.SetValue -> ValueBench(session, step, centered)
         is Step.Hold -> HoldBench(session, step, centered)
         is Step.TapZone ->
             if (step.scene == Scenes.BREADBOARD) {
@@ -160,6 +148,30 @@ private fun BoxScope.StepBench(
                 }
             }
         is Step.TapSequence -> SequenceBench(session, step, kit, centered)
+        is Step.Explore -> ExploreBench(session, step, kit, language)
+    }
+}
+
+/** A value step: a drawn scene such as the cable on a ruler, or the dial. */
+@Composable
+private fun ValueBench(
+    session: PracticeSession,
+    step: Step.SetValue,
+    centered: Modifier,
+) {
+    val mark = session.marks.values.firstOrNull() ?: Mark.None
+    if (step.scene in Scenes.forSetValue) {
+        CableBench(session, step, centered, mark)
+    } else {
+        Dial(
+            value = (session.displayedDraft as Draft.Value).value.toFloat(),
+            onValueChange = { session.edit(Draft.Value(it.toDouble())) },
+            valueRange = step.min.toFloat()..step.max.toFloat(),
+            modifier = centered.widthIn(max = 360.dp).testTag("step-dial"),
+            step = step.step.toFloat(),
+            mark = mark,
+            format = { v -> formatWithUnit(v, step) },
+        )
     }
 }
 

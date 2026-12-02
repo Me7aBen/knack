@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +55,7 @@ import io.github.me7aben.knack.ui.theme.CuttingMat
 import io.github.me7aben.knack.ui.theme.KnackTheme
 import io.github.me7aben.knack.ui.theme.PaperCard
 import io.github.me7aben.knack.ui.theme.drawShield
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -67,6 +69,24 @@ enum class KitArt {
 
     /** A generic kit: a small toolbox. */
     Toolbox,
+
+    /** A digital multimeter with its leads. */
+    Multimeter,
+
+    /** A solar panel under the sun. */
+    Solar,
+
+    /** A bicycle wheel. */
+    Wheel,
+
+    /** The dengue mosquito. */
+    Mosquito,
+
+    /** An emergency backpack. */
+    Backpack,
+
+    /** A phone with a suspicious message. */
+    ScamPhone,
 }
 
 /** One kit on the catalog, as the screen shows it. */
@@ -140,6 +160,13 @@ fun CatalogScreen(
             // No belly sign here: signs answer engine events, and nothing happened yet.
             // The open join card needs the corner, so the buddy steps aside.
             if (showBuddy && liveClass == null) {
+                // On a phone the thought floats over the scrolling kits, so it leaves on its own.
+                if (thought != null) {
+                    LaunchedEffect(thought) {
+                        delay(PHONE_THOUGHT_MILLIS)
+                        onThoughtDismiss()
+                    }
+                }
                 BuddyWithThought(
                     buddy,
                     thought,
@@ -239,6 +266,12 @@ internal fun KitCardView(
                         KitArt.Connector -> drawConnectorArt(bench)
                         KitArt.Breadboard -> drawBreadboardArt(bench)
                         KitArt.Toolbox -> drawToolboxArt(bench)
+                        KitArt.Multimeter -> drawMultimeterArt(bench)
+                        KitArt.Solar -> drawSolarArt(bench)
+                        KitArt.Wheel -> drawWheelArt(bench)
+                        KitArt.Mosquito -> drawMosquitoArt(bench)
+                        KitArt.Backpack -> drawBackpackArt(bench)
+                        KitArt.ScamPhone -> drawScamPhoneArt(bench)
                     }
                 }
                 if (kit.fromTeacher) {
@@ -338,3 +371,6 @@ private fun KitCounts(kit: KitCard) {
         }
     }
 }
+
+/** How long the buddy's thought stays over the phone catalog before it goes. */
+private const val PHONE_THOUGHT_MILLIS = 8_000L

@@ -76,7 +76,56 @@ object BundledKits {
             traceStops = { step -> if (step.id == "trace-current") BreadboardTrace.Stops else null },
         )
 
-    val all: List<BundledKit> = listOf(rj45, breadboard)
+    /**
+     * Measuring a battery with a multimeter: it opens with the turning 3D model and uses the question
+     * steps (swipe, match, choose). Everything it shows is in its package and the model's frames.
+     */
+    val multimeter: BundledKit = BundledKit(folder = "files/kits/multimeter-battery", art = KitArt.Multimeter)
+
+    /**
+     * Stopping dengue at home: the Aedes aegypti mosquito in 3D, then finding and removing breeding
+     * sites. The patio drawing stands in for a photo on the step where the hidden breeding site is found.
+     */
+    val dengue: BundledKit =
+        BundledKit(
+            folder = "files/kits/dengue-breeding-sites",
+            art = KitArt.Mosquito,
+            stepArt = { step ->
+                when (step.id) {
+                    "life-cycle" -> MosquitoCyclePainter()
+                    "find-the-site" -> PatioPainter()
+                    else -> null
+                }
+            },
+        )
+
+    /** Checking a 12 V solar battery with a multimeter. */
+    val solarBattery: BundledKit = BundledKit(folder = "files/kits/solar-battery-check", art = KitArt.Multimeter)
+
+    /** Connecting a small solar home system. */
+    val solarHome: BundledKit = BundledKit(folder = "files/kits/solar-home-system", art = KitArt.Solar)
+
+    /** Changing a bicycle inner tube. */
+    val bikeTube: BundledKit = BundledKit(folder = "files/kits/bike-tube-change", art = KitArt.Wheel)
+
+    /** Being ready for an earthquake: the emergency backpack, the safe zone and what to do after. */
+    val earthquake: BundledKit =
+        BundledKit(
+            folder = "files/kits/earthquake-ready",
+            art = KitArt.Backpack,
+            stepArt = { step -> if (step.id == "safe-zones") SafeHomePainter() else null },
+        )
+
+    /** Spotting a digital scam: fake bank texts, stolen WhatsApp accounts and what to do. */
+    val scam: BundledKit =
+        BundledKit(
+            folder = "files/kits/spot-a-scam",
+            art = KitArt.ScamPhone,
+            stepArt = { step -> if (step.id == "fake-message") ScamSmsPainter() else null },
+        )
+
+    val all: List<BundledKit> =
+        listOf(rj45, breadboard, multimeter, dengue, earthquake, scam, solarBattery, solarHome, bikeTube)
 
     /**
      * Reads and validates the package of [kit] through [PackageLoader]. Bundled kits have no image

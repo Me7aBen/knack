@@ -1,17 +1,12 @@
 package io.github.me7aben.knack.ui.intro
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,7 +27,6 @@ import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.intro.IntroTour
 import io.github.me7aben.knack.model.Intro
 import io.github.me7aben.knack.resources.Res
-import io.github.me7aben.knack.resources.intro_drag_hint
 import io.github.me7aben.knack.resources.intro_loading
 import io.github.me7aben.knack.resources.intro_model_view
 import io.github.me7aben.knack.resources.intro_turn_left
@@ -102,13 +96,6 @@ internal fun TurntableViewer(
                 )
             }
         }
-        AnimatedVisibility(
-            table != null && !state.touched,
-            Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp),
-            exit = fadeOut(),
-        ) {
-            DragHint()
-        }
     }
 }
 
@@ -147,21 +134,6 @@ private fun TurntablePlate() {
     }
 }
 
-@Composable
-private fun DragHint() {
-    val bench = KnackTheme.bench
-    Text(
-        "←  " + stringResource(Res.string.intro_drag_hint) + "  →",
-        style = KnackTheme.type.smallBold,
-        color = bench.title,
-        modifier =
-            Modifier
-                .testTag("intro-drag-hint")
-                .background(bench.card, HintShape)
-                .padding(horizontal = 12.dp, vertical = 6.dp),
-    )
-}
-
 /** How far a finger moves to turn the model by one frame (10 degrees). */
 private val FrameDrag: Dp = 14.dp
 
@@ -171,4 +143,3 @@ private const val FULL_TURN = 360
 private const val PLATE_WIDTH = 0.78f
 private const val PLATE_FLATNESS = 0.22f
 private const val PLATE_TOP = 0.80f
-private val HintShape = RoundedCornerShape(10.dp)

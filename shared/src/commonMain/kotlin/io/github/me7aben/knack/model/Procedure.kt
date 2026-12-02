@@ -56,3 +56,16 @@ data class Zone(
     /** Why tapping here is wrong (or what is here), shown after a wrong tap. */
     val explain: LocalizedText? = null,
 )
+
+/**
+ * A numbered point on the drawing of an explore step: where it is (its center, 0..1 of the drawing's
+ * width and height), what it is called and what it teaches.
+ */
+@Serializable
+data class ExplorePoint(
+    val id: String,
+    val label: LocalizedText,
+    val explain: LocalizedText,
+    val x: Float,
+    val y: Float,
+)

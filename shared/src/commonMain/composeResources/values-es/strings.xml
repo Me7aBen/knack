@@ -365,7 +365,7 @@
     <string name="mistake_do_choose">Vuelve a leer la pregunta, elige otra respuesta y toca Comprobar.</string>
     <string name="mistake_do_swipe">Toca las tarjetas marcadas para devolverlas, deslízalas otra vez y toca Comprobar.</string>
     <string name="mistake_do_match">Vuelve a trazar las líneas marcadas y toca Comprobar.</string>
-    <string name="swipe_all_sorted">Todo clasificado. Toca una tarjeta de una pila para devolverla.</string>
+    <string name="swipe_all_sorted">Todo clasificado. Revisa las pilas: toca una tarjeta para devolverla.</string>
     <string name="swipe_remaining">Faltan %1$d</string>
     <string name="swipe_put_back">Devolver al mazo</string>
     <string name="match_joined">Unido con %1$s</string>
@@ -392,8 +392,7 @@
     <!-- Intro: a 3D model to explore before a practice -->
     <string name="intro_title_multimeter">Conoce el multímetro</string>
     <string name="intro_caption">Gíralo y toca cada punto numerado.</string>
-    <string name="intro_drag_hint">Arrastra para girar</string>
-    <string name="intro_pick">Toca un punto numerado para ver qué es.</string>
+    <string name="intro_pick">Arrastra el modelo hacia los lados para girarlo y toca un punto numerado para ver qué es.</string>
     <string name="intro_seen">%1$d de %2$d vistos</string>
     <string name="intro_all_seen">Todo visto. ¡A practicar!</string>
     <string name="intro_start">Empezar la práctica</string>
@@ -419,4 +418,14 @@
     <string name="validation_duplicate_hotspot_ids">La introducción nombra estos puntos más de una vez: %1$s.</string>
     <string name="validation_intro_hotspot_count">Una introducción necesita de %1$s a %2$s puntos; hay %3$s.</string>
     <string name="validation_empty_intro_text">La introducción tiene un texto vacío: %1$s.</string>
+    <string name="validation_explore_point_count">Un paso «Explora» necesita de %1$s a %2$s puntos; hay %3$s.</string>
+    <string name="validation_duplicate_point_ids">Estos puntos se repiten: %1$s.</string>
+    <string name="validation_point_outside_drawing">El punto %1$s está fuera del dibujo (x e y van de 0 a 1).</string>
+    <string name="validation_empty_point_text">El punto %1$s necesita un nombre y una explicación.</string>
+    <string name="editor_type_explore">Explora</string>
+    <string name="explore_continue">Continuar</string>
+    <string name="explore_all_seen">Todo visto. Continúa cuando quieras.</string>
+    <string name="explore_pick">Toca cada punto numerado para ver qué es.</string>
+    <string name="intro_title_mosquito">Conoce al zancudo del dengue</string>
+    <string name="intro_model_mosquito">Zancudo del dengue</string>
 </resources>

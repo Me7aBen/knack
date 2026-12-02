@@ -39,7 +39,7 @@ class IntroRulesTest {
     fun theModelMustBeOneOfTheApp() {
         val errors = ProcedureValidator.validate(procedure(intro.copy(model = "oscilloscope")))
         assertEquals(listOf(ValidationCode.UnknownIntroModel), errors.map { it.code })
-        assertEquals(listOf("oscilloscope", IntroModels.MULTIMETER), errors.single().args)
+        assertEquals(listOf("oscilloscope", IntroModels.names.joinToString()), errors.single().args)
         assertNull(errors.single().stepId, "an intro problem belongs to no step")
     }
 

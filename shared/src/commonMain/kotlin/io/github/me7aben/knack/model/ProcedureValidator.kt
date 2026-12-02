@@ -62,6 +62,18 @@ enum class ValidationCode {
     /** Every option of a choose step is right, so there is nothing to choose. */
     NoWrongOption,
 
+    /** args: fewest points, most points, points found. */
+    ExplorePointCount,
+
+    /** args: the repeated ids, comma-separated. */
+    DuplicatePointIds,
+
+    /** args: the point id that is outside the drawing (x or y not in 0..1). */
+    PointOutsideDrawing,
+
+    /** args: the point id whose name or explanation is blank. */
+    EmptyPointText,
+
     /** args: model, known models comma-separated. */
     UnknownIntroModel,
 
@@ -188,6 +200,7 @@ object ProcedureValidator {
             is Step.Checklist ->
                 if (step.items.isEmpty()) Issue(ValidationCode.EmptyChecklist, "the checklist has no items") else null
             is Step.Choose -> QuestionRules.choose(step)?.let { Issue(it.code, it.message, *it.args.toTypedArray()) }
+            is Step.Explore -> QuestionRules.explore(step)?.let { Issue(it.code, it.message, *it.args.toTypedArray()) }
         }
 
     private fun orderProblem(step: Step.Order): Issue? =
