@@ -12,12 +12,14 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -58,6 +60,12 @@ class IntroFlowTest {
 
     /** The practice (0) or exam (1) button of the intro kit's card. */
     private fun ComposeUiTest.kitButton(index: Int): SemanticsNodeInteraction {
+        // The catalog only builds the cards on screen; the teacher's kit comes after the bundled ones.
+        waitForTag("catalog-join")
+        waitUntil(timeoutMillis = TIMEOUT_MILLIS) {
+            onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().isNotEmpty()
+        }
+        onAllNodes(hasScrollToNodeAction())[0].performScrollToNode(hasTestTag(KIT_TAG))
         waitForTag(KIT_TAG)
         return onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag(KIT_TAG)))[index]
     }
@@ -167,7 +175,7 @@ class IntroFlowTest {
         runDesktopComposeUiTest(width = PHONE_WIDTH, height = PHONE_HEIGHT) {
             openIntro()
             onNodeWithTag("step-close").performClick()
-            waitForTag(KIT_TAG)
+            waitForTag("catalog-join")
             assertEquals(false, exists("intro"))
             assertNull(IntroShowing.model.value)
         }

@@ -9,9 +9,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -27,6 +32,8 @@ import io.github.me7aben.knack.ui.theme.KnackTheme
 import io.github.me7aben.knack.ui.theme.PaperCard
 import org.jetbrains.compose.resources.stringResource
 
+private const val CARD_FADE = 32
+
 /** What the open point is and what it is for, with how many points have been seen. */
 @Composable
 internal fun IntroInfoCard(
@@ -36,8 +43,25 @@ internal fun IntroInfoCard(
     modifier: Modifier = Modifier,
 ) {
     val bench = KnackTheme.bench
+    val scroll = rememberScrollState()
+    val paper = bench.paper
     PaperCard(modifier.fillMaxWidth().testTag("intro-card")) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        // A long explanation scrolls inside the card; its bottom fades while there is more to read.
+        Column(
+            Modifier
+                .drawWithContent {
+                    drawContent()
+                    if (scroll.canScrollForward) {
+                        val fade = CARD_FADE.dp.toPx()
+                        drawRect(
+                            Brush.verticalGradient(listOf(paper.copy(alpha = 0f), paper), startY = size.height - fade),
+                            topLeft = Offset(0f, size.height - fade),
+                        )
+                    }
+                }.verticalScroll(scroll)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             Text(
                 if (tour.allSeen) {
                     stringResource(Res.string.intro_all_seen)

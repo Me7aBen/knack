@@ -4,12 +4,14 @@ import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import io.github.me7aben.knack.App
@@ -191,6 +193,12 @@ class TeacherKitsFlowTest {
     fun aKitFromTheTeacherShowsInThePhoneCatalog() =
         runDesktopComposeUiTest(width = PHONE_WIDTH, height = PHONE_HEIGHT) {
             setContent { App(history = NoAttempts, shelf = OneTeacherKit) }
+            // The teacher's kit comes after the bundled ones: scroll the catalog down to it.
+            waitForTag("catalog-join")
+            waitUntil(timeoutMillis = TIMEOUT_MILLIS) {
+                onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().isNotEmpty()
+            }
+            onAllNodes(hasScrollToNodeAction())[0].performScrollToNode(hasTestTag("kit-my-new-kit"))
             waitForTag("kit-from-teacher")
             assertTrue(onAllNodes(hasTestTag("kit-my-new-kit")).fetchSemanticsNodes().isNotEmpty())
             save("catalog-teacher-kit.png")

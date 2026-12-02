@@ -1,11 +1,15 @@
 package io.github.me7aben.knack.ui.intro
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -27,6 +31,8 @@ import io.github.me7aben.knack.model.Intro
 import io.github.me7aben.knack.resources.Res
 import io.github.me7aben.knack.resources.intro_caption
 import io.github.me7aben.knack.resources.intro_start
+import io.github.me7aben.knack.ui.buddy.BenchBuddy
+import io.github.me7aben.knack.ui.buddy.BuddyState
 import io.github.me7aben.knack.ui.buddy.rememberBuddyState
 import io.github.me7aben.knack.ui.feedback.Feedback
 import io.github.me7aben.knack.ui.feedback.FeedbackEvent
@@ -91,8 +97,8 @@ fun IntroScreen(
         muted = muted,
         actions = StepActions(onClose = onClose, onMuteChange = onMuteChange),
         modifier = modifier.testTag("intro"),
-        // While a point is open the buddy looks up at the model.
-        gaze = if (tour.selected != null) BuddyLooksAtModel else null,
+        // The buddy leaves the corner and sits by the model, watching what the learner opens.
+        buddyInCorner = false,
         footer = {
             BrassButton(
                 stringResource(Res.string.intro_start),
@@ -106,7 +112,7 @@ fun IntroScreen(
             )
         },
     ) {
-        IntroBench(IntroParts(intro, images, turntable, tour, language), open, openFromList)
+        IntroBench(IntroParts(intro, images, turntable, tour, language, buddy), open, openFromList)
     }
 }
 
@@ -117,9 +123,14 @@ private class IntroParts(
     val turntable: TurntableState,
     val tour: IntroTour,
     val language: String,
+    val buddy: BuddyState,
 )
 
-/** The model and the card side by side on a wide bench, one above the other on a phone. */
+/**
+ * The model and the card side by side on a wide bench, one above the other on a phone. On a phone the
+ * model takes whatever height is left and never scrolls away; the card keeps a fixed height and only
+ * its text scrolls, so opening a long point never pushes the model off the screen.
+ */
 @Composable
 private fun IntroBench(
     parts: IntroParts,
@@ -133,7 +144,20 @@ private fun IntroBench(
             TurntableViewer(parts.intro, parts.images, parts.turntable, parts.tour, parts.language, open, it)
         }
         val panel: @Composable () -> Unit = {
-            IntroInfoCard(parts.intro, parts.tour, parts.language)
+            // The buddy peeks over the card's corner, beside the model and never on top of it.
+            Box(Modifier.fillMaxWidth()) {
+                IntroInfoCard(parts.intro, parts.tour, parts.language, Modifier.heightIn(max = CardMax))
+                BenchBuddy(
+                    parts.buddy,
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 6.dp, y = -IntroBuddy * BUDDY_PEEK)
+                        .size(IntroBuddy)
+                        .testTag("intro-buddy"),
+                    belly = null,
+                    gaze = if (parts.tour.selected != null) BuddyLooksAtModel else null,
+                )
+            }
             IntroPointList(parts.intro, parts.tour, parts.language, openFromList)
         }
         if (width >= WideBench) {
@@ -150,24 +174,30 @@ private fun IntroBench(
             }
         } else {
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                viewer(Modifier.size(min(width, (height - PanelRoom).coerceAtLeast(MinViewer))))
+                viewer(Modifier.weight(1f).aspectRatio(1f, matchHeightConstraintsFirst = true))
                 panel()
             }
         }
     }
 }
 
-/** From the corner, up and to the left: where the model is. */
+/** From the card's corner, up and to the left: where the model is. */
 private val BuddyLooksAtModel = Offset(-0.8f, -0.6f)
+
+/** How much of the buddy rises above the card's top edge. */
+private const val BUDDY_PEEK = 0.72f
+
+/** The buddy beside the model, smaller than in a practice corner. */
+private val IntroBuddy = 72.dp
+
+/** On a phone, the card's height; a longer explanation scrolls inside it. */
+private val CardMax = 170.dp
 
 /** From this width the card goes beside the model. */
 private val WideBench = 600.dp
 
-/** On a phone, the room kept under the model for the card and the list of points. */
-private val PanelRoom = 250.dp
-private val MinViewer = 200.dp
 private const val VIEWER_SHARE = 0.55f

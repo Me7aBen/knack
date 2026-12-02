@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -34,7 +35,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.github.me7aben.knack.resources.Res
@@ -45,6 +45,7 @@ import io.github.me7aben.knack.ui.feedback.FeedbackEvent
 import io.github.me7aben.knack.ui.feedback.Haptic
 import io.github.me7aben.knack.ui.feedback.rememberFeedback
 import io.github.me7aben.knack.ui.feedback.rememberHaptics
+import io.github.me7aben.knack.ui.theme.FitText
 import io.github.me7aben.knack.ui.theme.InkWidth
 import io.github.me7aben.knack.ui.theme.KnackTheme
 import io.github.me7aben.knack.ui.theme.drawBrassTarget
@@ -138,7 +139,7 @@ private fun StatementCard(
     Box(
         modifier
             .fillMaxWidth(CARD_WIDTH)
-            .heightIn(min = CardHeight)
+            .height(CardHeight)
             .padding(bottom = 22.dp)
             .drawBehind {
                 if (!faded) {
@@ -152,17 +153,17 @@ private fun StatementCard(
                 }
             }.background(bench.paper, shape)
             .border(if (strong) MarkWidth else InkWidth, if (strong) bench.brass else bench.ink, shape)
-            .padding(horizontal = 20.dp, vertical = 18.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
         if (!faded) {
-            Text(
+            // The whole sentence, always: the largest size it fits in, never cut.
+            val type = KnackTheme.type
+            FitText(
                 text,
-                style = KnackTheme.type.title,
-                color = bench.onPaper,
+                listOf(type.title, type.bodyBold, type.captionBold, type.smallBold),
+                bench.onPaper,
                 textAlign = TextAlign.Center,
-                maxLines = 4,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         stamp?.let {
@@ -186,8 +187,9 @@ private fun StatementCard(
 }
 
 /**
- * The two piles under the stack, with the cards sorted so far. The pile the top card leans to
- * glows brass. A sorted card is a button that puts it back on the stack.
+ * The two piles, with the cards sorted so far. The pile the top card leans to glows brass. A sorted
+ * card is a button that puts it back on the stack. [compact] piles are short trays with smaller
+ * cards, the newest first and whole, so the deck keeps the room while sorting.
  */
 @Composable
 internal fun SwipePiles(
@@ -198,6 +200,7 @@ internal fun SwipePiles(
     leaning: Int,
     enabled: Boolean,
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
     onPutBack: (String) -> Unit,
 ) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -205,10 +208,11 @@ internal fun SwipePiles(
             val hot = (leaning < 0 && i == 0) || (leaning > 0 && i == 1)
             Pile(
                 pile,
-                cards.filter { placement[it.id] == pile.id },
+                cards.filter { placement[it.id] == pile.id }.let { if (compact) it.reversed() else it },
                 marks,
                 hot,
                 enabled,
+                compact,
                 Modifier.weight(1f).fillMaxHeight().testTag("swipe-pile-${pile.id}"),
                 onPutBack,
             )
@@ -223,6 +227,7 @@ private fun Pile(
     marks: Map<String, Mark>,
     hot: Boolean,
     enabled: Boolean,
+    compact: Boolean,
     modifier: Modifier,
     onPutBack: (String) -> Unit,
 ) {
@@ -247,7 +252,7 @@ private fun Pile(
             Text("${sorted.size}", style = KnackTheme.type.bodyBold, color = bench.help)
         }
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            sorted.forEach { SortedCard(it, marks[it.id] ?: Mark.None, enabled) { onPutBack(it.id) } }
+            sorted.forEach { SortedCard(it, marks[it.id] ?: Mark.None, enabled, compact) { onPutBack(it.id) } }
         }
     }
 }
@@ -257,6 +262,7 @@ private fun SortedCard(
     card: DragPiece,
     mark: Mark,
     enabled: Boolean,
+    compact: Boolean,
     onPutBack: () -> Unit,
 ) {
     val bench = KnackTheme.bench
@@ -266,10 +272,9 @@ private fun SortedCard(
     val shape = MaterialTheme.shapes.small
     Text(
         card.label,
-        style = KnackTheme.type.captionBold,
+        style = if (compact) KnackTheme.type.smallBold else KnackTheme.type.captionBold,
         color = bench.onPaper,
-        maxLines = 3,
-        overflow = TextOverflow.Ellipsis,
+        // Whole, never cut: a long card just takes another line; the pile scrolls.
         modifier =
             Modifier
                 .fillMaxWidth()

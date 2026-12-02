@@ -162,10 +162,10 @@ private fun MatchChip(
             }.background(bench.paper, shape)
             .border(if (thick || mark != Mark.None) MarkWidth else InkWidth, border, shape)
             .heightIn(min = ItemHeight)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = 10.dp, vertical = 8.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(label, style = KnackTheme.type.captionBold, color = bench.onPaper)
+        Text(label, style = KnackTheme.type.smallBold, color = bench.onPaper)
     }
 }
 
@@ -225,7 +225,7 @@ private fun DrawScope.drawPeg(
     drawCircle(if (filled) colors.bench.brassButton else colors.bench.paper, r - InkWidth.toPx() / 2, at)
 }
 
-private val ItemHeight = 56.dp
+private val ItemHeight = 48.dp
 private val Wire = 4.dp
 private val WireInk = 8.dp
 private val PegRadius = 7.dp

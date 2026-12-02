@@ -153,8 +153,8 @@ fun MatchLines(
     }
 }
 
-private val ItemGap = 12.dp
+private val ItemGap = 8.dp
 
 /** Room between the columns where the lines run. */
-internal val LineGap = 56.dp
+internal val LineGap = 44.dp
 private val SnapDistance = 20.dp

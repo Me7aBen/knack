@@ -1,6 +1,7 @@
 package io.github.me7aben.knack.ui.interaction
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector2D
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -9,9 +10,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,6 +25,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.testTag
@@ -33,8 +37,8 @@ import io.github.me7aben.knack.ui.feedback.FeedbackEvent
 import io.github.me7aben.knack.ui.feedback.Haptic
 import io.github.me7aben.knack.ui.feedback.rememberFeedback
 import io.github.me7aben.knack.ui.feedback.rememberHaptics
-import io.github.me7aben.knack.ui.theme.BenchOutlinedButton
 import io.github.me7aben.knack.ui.theme.KnackTheme
+import io.github.me7aben.knack.ui.theme.RoundBenchButton
 import io.github.me7aben.knack.ui.theme.prefersReducedMotion
 import kotlinx.coroutines.launch
 
@@ -97,37 +101,41 @@ fun SwipeCards(
         }
     }
     val leaning = swipeSide(offset.value.x, width)
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(
-            Modifier.fillMaxWidth().height(StackHeight).onSizeChanged { width = it.width.toFloat() },
-            contentAlignment = Alignment.Center,
-        ) {
-            if (top == null) {
-                Text(
-                    allSortedText(),
-                    style = KnackTheme.type.body,
-                    color = KnackTheme.bench.help,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 16.dp).testTag("swipe-done"),
-                )
-            } else {
-                CardStack(remaining, offset.value, width, piles, leaning, enabled && !flying) { gesture ->
-                    when (gesture) {
-                        is CardGesture.Move -> scope.launch { offset.snapTo(offset.value + gesture.by) }
-                        is CardGesture.Release ->
-                            swipeSide(offset.value.x, width).let { side ->
-                                if (side != 0) {
-                                    send(side)
-                                } else {
-                                    scope.launch { offset.animateTo(Offset.Zero, spring()) }
-                                }
-                            }
-                    }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        // The piles are compact trays on top while sorting, so the card gets the room; once everything
+        // is sorted they fill the bench for the review.
+        val sorting = top != null
+        SwipePiles(
+            cards,
+            piles,
+            placement,
+            marks,
+            leaning,
+            enabled,
+            if (sorting) Modifier.height(TrayHeight) else Modifier.weight(1f),
+            compact = sorting,
+        ) { onSort(it, null) }
+        if (top == null) {
+            // Everything is sorted: the deck and its arrows step aside and the piles take the room,
+            // so every card can be reviewed (and put back) before checking.
+            Text(
+                allSortedText(),
+                style = KnackTheme.type.help,
+                color = KnackTheme.bench.help,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().testTag("swipe-done"),
+            )
+        } else {
+            Deck(remaining, offset, width, piles, leaning, enabled && !flying, send, { width = it }) { gesture ->
+                when (gesture) {
+                    is CardGesture.Move -> scope.launch { offset.snapTo(offset.value + gesture.by) }
+                    is CardGesture.Release ->
+                        swipeSide(offset.value.x, width).let { side ->
+                            if (side != 0) send(side) else scope.launch { offset.animateTo(Offset.Zero, spring()) }
+                        }
                 }
             }
         }
-        SwipeButtons(piles, enabled && top != null && !flying, send)
-        SwipePiles(cards, piles, placement, marks, leaning, enabled, Modifier.weight(1f)) { onSort(it, null) }
     }
 }
 
@@ -173,35 +181,76 @@ internal fun Modifier.swipeGestures(
         )
     }
 
+/** The deck between its two arrows; the arrows send the top card the same way a swipe does. */
 @Composable
-private fun SwipeButtons(
+private fun Deck(
+    remaining: List<DragPiece>,
+    offset: Animatable<Offset, AnimationVector2D>,
+    width: Float,
     piles: List<DropTarget>,
+    leaning: Int,
     enabled: Boolean,
     send: (Int) -> Unit,
+    onWidth: (Float) -> Unit,
+    onGesture: (CardGesture) -> Unit,
 ) {
-    val haptic = rememberHaptics()
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        BenchOutlinedButton(
-            "← ${piles[0].label}",
-            {
-                haptic.perform(Haptic.Selection)
-                send(-1)
-            },
-            Modifier.weight(1f).testTag("swipe-left"),
-            enabled = enabled,
-        )
-        BenchOutlinedButton(
-            "${piles[1].label} →",
-            {
-                haptic.perform(Haptic.Selection)
-                send(1)
-            },
-            Modifier.weight(1f).testTag("swipe-right"),
-            enabled = enabled,
-        )
+    Row(
+        Modifier.fillMaxWidth().height(StackHeight),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        SideArrow(piles[0].label, left = true, enabled, send, Modifier.testTag("swipe-left"))
+        Box(
+            Modifier.weight(1f).fillMaxHeight().onSizeChanged { onWidth(it.width.toFloat()) },
+            contentAlignment = Alignment.Center,
+        ) { CardStack(remaining, offset.value, width, piles, leaning, enabled, onGesture) }
+        SideArrow(piles[1].label, left = false, enabled, send, Modifier.testTag("swipe-right"))
     }
 }
 
+/**
+ * A round arrow beside the deck that sends the top card to the pile on its side: the way for a
+ * mouse, a headset pointer or a screen reader, which hears the pile's name.
+ */
+@Composable
+private fun SideArrow(
+    pile: String,
+    left: Boolean,
+    enabled: Boolean,
+    send: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val haptic = rememberHaptics()
+    RoundBenchButton(
+        onClick = {
+            if (enabled) {
+                haptic.perform(Haptic.Selection)
+                send(if (left) -1 else 1)
+            }
+        },
+        contentDescription = pile,
+        modifier = modifier,
+    ) { color -> drawSideArrow(color, left) }
+}
+
+/** An arrow across its box, pointing left or right, with a rounded stroke. */
+private fun DrawScope.drawSideArrow(
+    color: Color,
+    left: Boolean,
+) {
+    val stroke = size.minDimension * ARROW_STROKE
+    val y = size.height / 2
+    val tip = if (left) 0f else size.width
+    val tail = size.width - tip
+    val back = if (left) size.width * ARROW_HEAD else size.width * (1 - ARROW_HEAD)
+    drawLine(color, Offset(tail, y), Offset(tip, y), stroke, StrokeCap.Round)
+    drawLine(color, Offset(tip, y), Offset(back, y - size.height * ARROW_HEAD), stroke, StrokeCap.Round)
+    drawLine(color, Offset(tip, y), Offset(back, y + size.height * ARROW_HEAD), stroke, StrokeCap.Round)
+}
+
 private val StackHeight = 184.dp
+private val TrayHeight = 168.dp
+private const val ARROW_STROKE = 0.12f
+private const val ARROW_HEAD = 0.38f
 private const val FLY_OUT = 1.3f
 private const val FLY_MILLIS = 200
