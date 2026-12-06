@@ -24,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.resources.Res
-import io.github.me7aben.knack.resources.catalog_kits
 import io.github.me7aben.knack.resources.catalog_offline
 import io.github.me7aben.knack.ui.buddy.BenchBuddy
 import io.github.me7aben.knack.ui.buddy.BuddyState
@@ -64,6 +63,7 @@ internal fun WideCatalog(
     thought: String?,
     onThoughtDismiss: () -> Unit,
 ) {
+    val sections = kitSections(kits)
     Row(
         Modifier
             .fillMaxSize()
@@ -96,14 +96,17 @@ internal fun WideCatalog(
             horizontalArrangement = Arrangement.spacedBy(KitGap),
             verticalArrangement = Arrangement.spacedBy(KitGap),
         ) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                // Level with the top bar of the welcome pane.
-                SectionLabel(stringResource(Res.string.catalog_kits), Modifier.padding(top = Bench.Gutter + 14.dp))
-            }
             notice?.let { item(span = { GridItemSpan(maxLineSpan) }) { it() } }
             if (kits.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { EmptyCatalog() }
-            items(kits, key = { it.id }) { kit ->
-                KitCardView(kit, { onPractice(kit) }, { onExam(kit) }, artHeight = WideArtHeight, titleLines = 2)
+            sections.forEachIndexed { index, section ->
+                item(key = section.tag, span = { GridItemSpan(maxLineSpan) }) {
+                    // The first title is level with the top bar of the welcome pane.
+                    val top = if (index == 0) Bench.Gutter + 14.dp else 12.dp
+                    SectionLabel(section.title, Modifier.padding(top = top).testTag(section.tag))
+                }
+                items(section.kits, key = { it.id }) { kit ->
+                    KitCardView(kit, { onPractice(kit) }, { onExam(kit) }, artHeight = WideArtHeight, titleLines = 2)
+                }
             }
             item(span = { GridItemSpan(maxLineSpan) }) { Column(Modifier.padding(bottom = Bench.Gutter)) {} }
         }

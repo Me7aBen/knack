@@ -15,8 +15,9 @@ This page lists what the app does today, how it is built and tested, its known l
 
 ### Learner (phone, tablet, desktop, XR panel)
 
-- **Catalog** of kits on a cutting-mat home screen, each with *Practice* and *Exam*. Kits from a teacher show a
-  *From your teacher* label.
+- **Catalog** of kits on a cutting-mat home screen, each with *Practice* and *Exam*, on two shelves: *Stay safe in
+  Peru* first, then *Technical skills*. On a phone each shelf slides sideways, so both show on the first screen. Kits
+  from a teacher get a third shelf and a *From your teacher* label.
 - **Nine bundled kits**, every text in English and Spanish:
 
   | Kit | Steps | What it practices |
@@ -164,7 +165,7 @@ This page lists what the app does today, how it is built and tested, its known l
 
 ### Submission
 
-- [ ] #30 README with a judge's walkthrough (draft in `README.md`).
+- [x] #30 README with a judge's walkthrough.
 - [ ] #31 300-word essay.
 - [ ] #32 3–5 minute video.
 - [ ] #38 Downloadable builds (Android APK, desktop app).

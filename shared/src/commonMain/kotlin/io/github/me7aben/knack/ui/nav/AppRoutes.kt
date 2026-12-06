@@ -56,6 +56,7 @@ internal fun KitState.Ready.card(): KitCard {
         criticalSteps = procedure.steps.count { it.critical },
         art = kit.art,
         fromTeacher = isFromTeacher,
+        category = kit.category,
     )
 }
 
