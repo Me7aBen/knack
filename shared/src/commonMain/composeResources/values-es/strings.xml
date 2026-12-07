@@ -38,7 +38,8 @@
     <string name="live_menu_room">Clase en vivo</string>
     <string name="live_window_title">Knack · Clase en vivo</string>
     <string name="catalog_title">¿Qué practicamos hoy?</string>
-    <string name="catalog_kits">Prácticas</string>
+    <string name="catalog_section_peru">Cuídate en el Perú</string>
+    <string name="catalog_section_skills">Conocimientos técnicos</string>
     <string name="catalog_empty">Todavía no hay prácticas. Importa una para empezar.</string>
     <string name="catalog_offline">Funciona sin internet. Sin cuenta. Tus intentos se quedan en este dispositivo.</string>
     <string name="catalog_join">Unirse a una clase en vivo</string>

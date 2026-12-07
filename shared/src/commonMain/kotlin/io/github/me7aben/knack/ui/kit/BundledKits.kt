@@ -12,6 +12,7 @@ import io.github.me7aben.knack.resources.trace_stop_minus
 import io.github.me7aben.knack.resources.trace_stop_plus
 import io.github.me7aben.knack.resources.trace_stop_resistor
 import io.github.me7aben.knack.ui.catalog.KitArt
+import io.github.me7aben.knack.ui.catalog.KitCategory
 import io.github.me7aben.knack.ui.interaction.Swatch
 import org.jetbrains.compose.resources.MissingResourceException
 
@@ -28,6 +29,8 @@ class BundledKit(
     val swatchFor: (String) -> Swatch? = { null },
     /** For a tap-sequence step that follows the current: its stops, in order, for the legend. */
     val traceStops: (Step) -> List<TraceStop>? = { null },
+    /** The catalog shelf it sits on. */
+    val category: KitCategory = KitCategory.Skills,
 ) {
     /** The kit's id: the name of its folder, e.g. `rj45-t568b`. */
     val id: String get() = folder.substringAfterLast('/')
@@ -97,6 +100,7 @@ object BundledKits {
                     else -> null
                 }
             },
+            category = KitCategory.Peru,
         )
 
     /** Checking a 12 V solar battery with a multimeter. */
@@ -114,6 +118,7 @@ object BundledKits {
             folder = "files/kits/earthquake-ready",
             art = KitArt.Backpack,
             stepArt = { step -> if (step.id == "safe-zones") SafeHomePainter() else null },
+            category = KitCategory.Peru,
         )
 
     /** Spotting a digital scam: fake bank texts, stolen WhatsApp accounts and what to do. */
@@ -122,6 +127,7 @@ object BundledKits {
             folder = "files/kits/spot-a-scam",
             art = KitArt.ScamPhone,
             stepArt = { step -> if (step.id == "fake-message") ScamSmsPainter() else null },
+            category = KitCategory.Peru,
         )
 
     val all: List<BundledKit> =

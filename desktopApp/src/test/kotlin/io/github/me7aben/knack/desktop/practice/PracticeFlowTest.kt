@@ -124,7 +124,7 @@ class PracticeFlowTest {
         runDesktopComposeUiTest(width = WIDTH, height = HEIGHT) {
             setContent { App() }
             waitForTag(kit)
-            kitButton(EXAM).performClick()
+            kitButton(EXAM).performSemanticsAction(SemanticsActions.OnClick)
             onStep("gather")
             check()
             next()
@@ -161,7 +161,7 @@ class PracticeFlowTest {
             setContent { App() }
             waitForTag(kit)
             save("flow-01-catalog.png")
-            kitButton(EXAM).performClick()
+            kitButton(EXAM).performSemanticsAction(SemanticsActions.OnClick)
 
             onStep("gather", "flow-02-exam-gather.png")
             onNodeWithTag("step-hint").assertDoesNotExist()
@@ -216,7 +216,7 @@ class PracticeFlowTest {
         runDesktopComposeUiTest(width = WIDTH, height = HEIGHT) {
             setContent { App() }
             waitForTag(kit)
-            kitButton(PRACTICE).performClick()
+            kitButton(PRACTICE).performSemanticsAction(SemanticsActions.OnClick)
 
             onStep("gather")
             val instruction = titleText()
@@ -241,7 +241,7 @@ class PracticeFlowTest {
         runDesktopComposeUiTest(width = WIDTH, height = HEIGHT) {
             setContent { App() }
             waitForTag(kit)
-            kitButton(PRACTICE).performClick()
+            kitButton(PRACTICE).performSemanticsAction(SemanticsActions.OnClick)
             onStep("gather")
             val footer = listOf("step-check", "step-hint", "step-buddy")
 
@@ -287,7 +287,7 @@ class PracticeFlowTest {
         runDesktopComposeUiTest(width = WIDTH, height = HEIGHT) {
             setContent { App() }
             waitForTag(kit)
-            kitButton(PRACTICE).performClick()
+            kitButton(PRACTICE).performSemanticsAction(SemanticsActions.OnClick)
             onStep("gather")
             checkEveryItem()
             check()
@@ -306,7 +306,7 @@ class PracticeFlowTest {
         runDesktopComposeUiTest(width = WIDTH, height = HEIGHT) {
             setContent { App() }
             waitForTag(kit)
-            kitButton(EXAM).performClick()
+            kitButton(EXAM).performSemanticsAction(SemanticsActions.OnClick)
             onStep("gather")
             check()
             waitForTag("feedback-neutral")

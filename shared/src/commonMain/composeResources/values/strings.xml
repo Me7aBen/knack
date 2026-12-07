@@ -38,7 +38,8 @@
     <string name="live_menu_room">Live class</string>
     <string name="live_window_title">Knack · Live class</string>
     <string name="catalog_title">What are we practicing today?</string>
-    <string name="catalog_kits">Kits</string>
+    <string name="catalog_section_peru">Stay safe in Peru</string>
+    <string name="catalog_section_skills">Technical skills</string>
     <string name="catalog_empty">No kits yet. Import one to start.</string>
     <string name="catalog_offline">Works offline. No account. Your attempts stay on this device.</string>
     <string name="catalog_join">Join a live class</string>

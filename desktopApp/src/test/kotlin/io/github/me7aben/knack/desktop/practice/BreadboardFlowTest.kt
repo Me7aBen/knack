@@ -134,7 +134,9 @@ class BreadboardFlowTest {
     private fun ComposeUiTest.upToTheBuild(prefix: String) {
         setContent { App() }
         waitUntil(timeoutMillis = TIMEOUT_MILLIS) { onAllNodes(hasTestTag(kit)).fetchSemanticsNodes().isNotEmpty() }
-        onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag(kit)))[0].performClick()
+        onAllNodes(
+            hasClickAction() and hasAnyAncestor(hasTestTag(kit)),
+        )[0].performSemanticsAction(SemanticsActions.OnClick)
         onStep("gather", "$prefix-gather.png")
         checkEverything()
         next()
@@ -248,7 +250,9 @@ class BreadboardFlowTest {
             setContent { App() }
             waitUntil(timeoutMillis = TIMEOUT_MILLIS) { onAllNodes(hasTestTag(kit)).fetchSemanticsNodes().isNotEmpty() }
             save("board-01-catalog.png")
-            onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag(kit)))[0].performClick()
+            onAllNodes(
+                hasClickAction() and hasAnyAncestor(hasTestTag(kit)),
+            )[0].performSemanticsAction(SemanticsActions.OnClick)
 
             onStep("gather", "board-02-gather.png")
             checkEverything()

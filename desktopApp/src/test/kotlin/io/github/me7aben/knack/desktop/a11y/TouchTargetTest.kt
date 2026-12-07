@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import io.github.me7aben.knack.App
 import kotlin.test.Test
@@ -56,7 +57,9 @@ class TouchTargetTest {
                 timeoutMillis = 10_000,
             ) { onAllNodes(hasTestTag("kit-rj45-t568b")).fetchSemanticsNodes().isNotEmpty() }
             assertTargets("catalog")
-            onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag("kit-rj45-t568b")))[0].performClick()
+            onAllNodes(
+                hasClickAction() and hasAnyAncestor(hasTestTag("kit-rj45-t568b")),
+            )[0].performSemanticsAction(SemanticsActions.OnClick)
             waitUntil(
                 timeoutMillis = 10_000,
             ) { onAllNodes(hasTestTag("step-close")).fetchSemanticsNodes().isNotEmpty() }

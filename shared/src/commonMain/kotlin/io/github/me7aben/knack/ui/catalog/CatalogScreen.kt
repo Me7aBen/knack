@@ -89,6 +89,15 @@ enum class KitArt {
     ScamPhone,
 }
 
+/** Which shelf of the catalog a kit sits on. */
+enum class KitCategory {
+    /** Everyday safety in Peru: dengue, earthquakes, scams. Shown first. */
+    Peru,
+
+    /** Workshop and technical skills. */
+    Skills,
+}
+
 /** One kit on the catalog, as the screen shows it. */
 @Immutable
 data class KitCard(
@@ -99,6 +108,7 @@ data class KitCard(
     val art: KitArt = KitArt.Toolbox,
     /** True for a kit downloaded from a teacher's class, not shipped with the app. */
     val fromTeacher: Boolean = false,
+    val category: KitCategory = KitCategory.Skills,
 )
 
 /**
