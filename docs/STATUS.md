@@ -1,6 +1,6 @@
 # Knack: project status
 
-Last updated: **2026-12-06**. Submission for the Kotlin Multiplatform Contest: **2026-12-06**.
+Last updated: **2026-12-07**. Submission for the Kotlin Multiplatform Contest: **2026-12-07**.
 
 Knack turns a procedure written as data (`procedure.json`) into a guided, graded practice that runs on Android, iOS,
 desktop and Android XR headsets. It started with workshop skills (crimping a network cable, lighting an LED) and now

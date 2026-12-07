@@ -5,6 +5,8 @@ into a guided, graded practice on Android, iOS, desktop and Android XR, built wi
 Multiplatform. About 89 % of the code is shared. A teacher can run a live class from the desktop and export the grades
 for an LMS. Everything works offline, with no account.
 
+Built for the [Kotlin Multiplatform Contest](https://kotlinconf.com/contest/) (KotlinConf 2027).
+
 ![Knack's home screen on a phone and on a tablet: kits on two shelves, Peru first](docs/design/08-catalog-today.jpg)
 
 - **What it does, how it is built and tested, and what is left:** [docs/STATUS.md](docs/STATUS.md)
