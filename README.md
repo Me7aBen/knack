@@ -16,8 +16,11 @@ Built for the [Kotlin Multiplatform Contest](https://kotlinconf.com/contest/) (K
 
 ## Try it in five minutes
 
-Every target can be built from this repository (see *Run it*); ready-made builds (Android APK and desktop app), when
-attached to a release, are on the repository's **Releases** page. The app follows the device language (English or
+Every target can be built from this repository (see *Run it*). Ready-made builds are on the
+[latest release](https://github.com/Me7aBen/knack/releases/latest): the Android APK, the desktop app for macOS (`.dmg`)
+and Windows (`.msi`, which adds Knack to the Start menu and the desktop), and an iOS Simulator build, with their SHA-256
+sums. The installers are not signed: Windows may show *Windows protected your PC* (choose *More info → Run anyway*).
+The app follows the device language (English or
 Spanish); *Settings* changes it, and also offers Quechua (beta) for the learner screens and the three Peru kits.
 
 1. **A workshop skill.** On the home screen, open *Crimp an RJ45 cable* → *Practice*. Strip the jacket by sliding the
@@ -35,6 +38,44 @@ Spanish); *Settings* changes it, and also offers Quechua (beta) for the learner 
    bench fills in as the learner works, and *End class* shows the grades with *Export* for Canvas, Moodle or xAPI.
 7. **Write a kit.** On the desktop, *Teacher → Kit editor*: edit a kit step by step and see each step as a phone shows
    it, or paste a manual into *Create with AI*. Saved kits reach the phones the next time they join the live class.
+   See *Write your own kit* below for where the menu is.
+
+### Write your own kit
+
+Kits are written on the **desktop app**; the phones only receive them.
+
+1. **Open the editor.** The desktop app has a **Teacher** menu (*Docente* in Spanish) with *Live class* and
+   *Kit editor*. On macOS it is in the **menu bar at the top of the screen**, not inside the window: click the Knack
+   window first so its menus show. On Windows and Linux it is in the window's own menu bar. Starting the app with
+   `KNACK_KIT_EDITOR=1 ./gradlew :desktopApp:run` opens the editor directly.
+2. **Start a kit.** *New kit*, or pick one under *Your kits*. Give it a title and what it practices.
+3. **Add steps** in the *Steps* tab: choose a type (checklist, put in order, set a value, press and hold, tap the spot,
+   tap in order, drag into place, swipe cards, match with lines, pick the answer), write what the student does, an
+   optional hint and whether the step is critical. A preview shows each step as a phone will.
+4. **Or start from a manual** in *Create with AI*: paste your notes, *Copy instructions for the AI*, paste them into any
+   chat assistant, then paste its whole reply and *Use this kit*. The result is checked like any other kit.
+5. **Save.** It is enabled once the kit is valid; any problem is listed with its step. Kits are saved in
+   `~/Documents/Knack/kits/`.
+6. **Send it to the phones.** Open *Teacher → Live class*: the phones download new or changed kits when they join and
+   keep them offline afterwards.
+
+### If a phone stays on *Connecting*
+
+The phones connect straight to the teacher's computer on TCP port **8765**, with no internet, so both must be on the
+**same network**. School and campus networks often break this:
+
+- **Same network.** Compare the computer's address in the room window with the phone's (*Settings → Wi-Fi*). If they
+  start differently (for example `172.16.…` and `172.22.…`), they are on different networks: a computer on a cable and
+  phones on Wi-Fi often are. Put everyone on the same Wi-Fi.
+- **Check from the phone.** Open `http://<computer address>:8765/catalog?room=<room code>` in the phone's browser.
+  Text in brackets means the network is fine; a page that never loads means the phone cannot reach the computer.
+- **Guest Wi-Fi.** Many guest and student networks stop devices from reaching each other. Use a network of your own:
+  the computer's mobile hotspot (Windows: *Settings → Network & internet → Mobile hotspot*), a small router or a phone's
+  hotspot.
+- **Firewall.** On Windows, allow Knack (or Java, when run from Gradle) when the room first opens, or allow the port from an administrator PowerShell:
+  `New-NetFirewallRule -DisplayName "Knack live class" -Direction Inbound -Protocol TCP -LocalPort 8765 -Action Allow`.
+- **The computer changed network.** The room shows the address it had when it opened; close it and open it again.
+- **iPhone.** Allow Knack in *Settings → Privacy & Security → Local Network*.
 
 ## Run it
 
@@ -54,7 +95,8 @@ Samsung Galaxy XR headset:
 
 | Target | Command |
 |---|---|
-| Desktop | `./gradlew :desktopApp:run` (add `KNACK_LIVE_ROOM=1` to open the live room, `KNACK_KIT_EDITOR=1` for the kit editor) |
+| Desktop (macOS, Windows) | `./gradlew :desktopApp:run` (add `KNACK_LIVE_ROOM=1` to open the live room, `KNACK_KIT_EDITOR=1` for the kit editor). On Windows use `gradlew.bat`; the JetBrains JDK 21 is required |
+| Desktop installer | `./gradlew :desktopApp:packageDmg` on macOS, `gradlew.bat :desktopApp:packageMsi` on Windows (`desktopApp/build/compose/binaries/main/`) |
 | Android | `./gradlew :androidApp:installDebug` |
 | Android XR | The same Android app: run `./gradlew :androidApp:installDebug` with an Android XR headset or the Android XR emulator connected |
 | iOS | Open `iosApp/iosApp.xcodeproj` in Xcode and run the `iosApp` scheme |
