@@ -38,6 +38,20 @@ Spanish); *Settings* changes it, and also offers Quechua (beta) for the learner 
 
 ## Run it
 
+One codebase, four kinds of device. Screens from an Android phone emulator, the iOS Simulator, the desktop app and a
+Samsung Galaxy XR headset:
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/platforms/android-phone.jpg" height="360" alt="Android phone: the RJ45 kit, sliding the cutter along a ruler to strip the jacket"><br><b>Android phone</b><br>The RJ45 bench</td>
+    <td align="center"><img src="docs/platforms/iphone.jpg" height="360" alt="iPhone: the dengue mosquito as a 3D turntable with six numbered points"><br><b>iPhone</b><br>3D turntable of the mosquito</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/platforms/desktop-live-class.jpg" height="250" alt="Desktop: the teacher's live class with the room QR code and four learners' benches"><br><b>Desktop (teacher)</b><br>Live class: room code and each learner's bench</td>
+    <td align="center"><img src="docs/platforms/android-xr.jpg" height="250" alt="Android XR: the 3D mosquito placed in the room next to Knack's spatial panel"><br><b>Android XR (Galaxy XR)</b><br>The same APK: the model placed in the room</td>
+  </tr>
+</table>
+
 | Target | Command |
 |---|---|
 | Desktop | `./gradlew :desktopApp:run` (add `KNACK_LIVE_ROOM=1` to open the live room, `KNACK_KIT_EDITOR=1` for the kit editor) |
@@ -65,10 +79,12 @@ flowchart TB
         ui --> engine
         ui --> data
     end
-    android["androidApp<br/>phone + Android XR spatial panel"] --> shared
+    android["androidApp<br/>one APK"] --> shared
+    phone["Android phone / tablet"] --> android
+    xr["Android XR headset<br/>spatial panel + .glb model in the room"] --> android
     ios["iosApp<br/>SwiftUI host for the Compose UI"] --> shared
     desktop["desktopApp<br/>teacher: live room (Ktor server) + kit editor"] --> shared
-    desktop -. "live class: local Wi-Fi, WebSocket, no internet" .- android
+    desktop -. "live class: local Wi-Fi, WebSocket, no internet" .- phone
     desktop -. "live class: local Wi-Fi, WebSocket, no internet" .- ios
 ```
 
