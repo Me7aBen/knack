@@ -47,7 +47,13 @@ compose.desktop {
             packageName = "Knack"
             packageVersion = "1.0.0"
             macOS { iconFile.set(project.file("icons/knack.icns")) }
-            windows { iconFile.set(project.file("icons/knack.ico")) }
+            windows {
+                iconFile.set(project.file("icons/knack.ico"))
+                // Start menu entry and desktop shortcut, so Knack can be found after installing it.
+                menu = true
+                menuGroup = "Knack"
+                shortcut = true
+            }
             linux { iconFile.set(project.file("icons/knack.png")) }
         }
     }
