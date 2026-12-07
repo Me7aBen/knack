@@ -311,20 +311,16 @@ class PracticeFlowTest {
             check()
             waitForTag("feedback-neutral")
             save("panel-02-exam-saved.png")
-            listOf(
-                "feedback-correct",
-                "feedback-mistake",
-                "feedback-critical",
-            ).forEach { onNodeWithTag(it).assertDoesNotExist() }
+            for (tag in listOf("feedback-correct", "feedback-mistake", "feedback-critical")) {
+                onNodeWithTag(tag).assertDoesNotExist()
+            }
             next()
             onStep("strip-jacket")
             check()
             waitForTag("feedback-neutral")
-            listOf(
-                "feedback-correct",
-                "feedback-mistake",
-                "feedback-critical",
-            ).forEach { onNodeWithTag(it).assertDoesNotExist() }
+            for (tag in listOf("feedback-correct", "feedback-mistake", "feedback-critical")) {
+                onNodeWithTag(tag).assertDoesNotExist()
+            }
         }
 
     @Test

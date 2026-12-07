@@ -99,7 +99,7 @@ private fun Shelf(
                 .padding(horizontal = Bench.Gutter),
             horizontalArrangement = Arrangement.spacedBy(KitGap),
         ) {
-            section.kits.forEach { kit ->
+            for (kit in section.kits) {
                 Box(Modifier.width(cardWidth)) {
                     KitCardView(kit, { onPractice(kit) }, { onExam(kit) }, artHeight = ShelfArtHeight)
                 }

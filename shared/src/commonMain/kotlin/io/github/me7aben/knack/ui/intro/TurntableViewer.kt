@@ -81,8 +81,8 @@ internal fun TurntableViewer(
             modifier = Modifier.align(Alignment.Center),
         )
         if (table != null && images.pictureFor(frame) != null) {
-            intro.hotspots.forEach { hotspot ->
-                val spot = table.spot(frame, hotspot.id) ?: return@forEach
+            for (hotspot in intro.hotspots) {
+                val spot = table.spot(frame, hotspot.id) ?: continue
                 HotspotMarker(
                     number = tour.numberOf(hotspot.id),
                     label = hotspot.label.forLanguage(language),

@@ -37,8 +37,10 @@ import java.util.Locale
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * A kit with an intro, opened from the phone's catalog: the model turns with a drag, each point opens
@@ -98,9 +100,9 @@ class IntroFlowTest {
     private fun inBothLanguages(block: (String) -> Unit) {
         val default = Locale.getDefault()
         try {
-            listOf("en", "es").forEach {
-                Locale.setDefault(Locale.forLanguageTag(it))
-                block(it)
+            for (code in listOf("en", "es")) {
+                Locale.setDefault(Locale.forLanguageTag(code))
+                block(code)
             }
         } finally {
             Locale.setDefault(default)
@@ -119,8 +121,7 @@ class IntroFlowTest {
 
                 // A point on the model itself, seen from the front.
                 onNodeWithTag("intro-spot-socket_com").performClick()
-                assertEquals(
-                    true,
+                assertTrue(
                     says(
                         if (language ==
                             "es"
@@ -158,7 +159,7 @@ class IntroFlowTest {
             save("6-wide")
             val model = onNodeWithTag("intro-model").fetchSemanticsNode().boundsInRoot
             val card = onNodeWithTag("intro-card").fetchSemanticsNode().boundsInRoot
-            assertEquals(true, card.left >= model.right, "the card is beside the model, not under it")
+            assertTrue(card.left >= model.right, "the card is beside the model, not under it")
         }
 
     @Test
@@ -167,7 +168,7 @@ class IntroFlowTest {
             setContent { App(history = NoAttempts, shelf = IntroShelf) }
             kitButton(1).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             waitForTag("practice-prepare")
-            assertEquals(false, exists("intro"))
+            assertFalse(exists("intro"))
         }
 
     @Test
@@ -176,7 +177,7 @@ class IntroFlowTest {
             openIntro()
             onNodeWithTag("step-close").performClick()
             waitForTag("catalog-join")
-            assertEquals(false, exists("intro"))
+            assertFalse(exists("intro"))
             assertNull(IntroShowing.model.value)
         }
 

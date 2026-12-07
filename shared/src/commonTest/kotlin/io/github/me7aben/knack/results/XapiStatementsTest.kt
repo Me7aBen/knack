@@ -67,7 +67,7 @@ class XapiStatementsTest {
     fun everyStatementHasTheRequiredFields() {
         val iso = Regex("""\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z""")
         val uuid = Regex("[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")
-        Json.parseToJsonElement(xapi.toJson(statements)).jsonArray.forEach { element ->
+        for (element in Json.parseToJsonElement(xapi.toJson(statements)).jsonArray) {
             val s = element.jsonObject
             assertTrue(uuid.matches(s.string("id")), "id is a UUID v5")
             val actor = s.obj("actor")

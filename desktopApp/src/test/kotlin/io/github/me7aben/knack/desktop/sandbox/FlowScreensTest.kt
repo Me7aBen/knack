@@ -88,7 +88,7 @@ class FlowScreensTest {
     @Test
     fun stepFrameStates() {
         phone("14-step.png") {
-            PracticeStepFrame(header, BuddyState().focus(true), muted = false, actions = actions) {
+            PracticeStepFrame(header, BuddyState().focus(on = true), muted = false, actions = actions) {
                 OrderList(T568B.items, onOrderChanged = {}, modifier = Modifier.fillMaxWidth())
             }
         }

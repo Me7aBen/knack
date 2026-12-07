@@ -107,7 +107,7 @@ fun JoinLiveCard(
             when (message.envelope.type) {
                 // The welcome only teaches us who was already here; it is not worth a line.
                 MessageType.WELCOME -> {
-                    payload.members().forEach { (id, name) -> names[id] = name }
+                    for ((id, name) in payload.members()) names[id] = name
                     return@collect
                 }
                 MessageType.JOINED ->
@@ -149,7 +149,7 @@ fun JoinLiveCard(
                     client.join(it, form.name.ifBlank { defaultName })
                 }, onLeave = client::leave, onPing = { client.ping() })
                 StatusLine(status, client.name)
-                recent.forEach { MessageLine(it, names) }
+                for (entry in recent) MessageLine(entry, names)
             }
         }
     }

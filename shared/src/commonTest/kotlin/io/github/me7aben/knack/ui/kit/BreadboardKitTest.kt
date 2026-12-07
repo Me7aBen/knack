@@ -30,19 +30,23 @@ class BreadboardKitTest {
     fun loadsWithTheStepTypesItNeeds() =
         runTest {
             val types = loadBreadboard().steps.map { it::class }.toSet()
-            listOf(
-                Step.Checklist::class,
-                Step.TapZone::class,
-                Step.SetValue::class,
-                Step.DragToTarget::class,
-                Step.TapSequence::class,
-            ).forEach { assertTrue(it in types, "missing ${it.simpleName}") }
+            val expectedTypes =
+                listOf(
+                    Step.Checklist::class,
+                    Step.TapZone::class,
+                    Step.SetValue::class,
+                    Step.DragToTarget::class,
+                    Step.TapSequence::class,
+                )
+            for (expected in expectedTypes) {
+                assertTrue(expected in types, "missing ${expected.simpleName}")
+            }
         }
 
     @Test
     fun speaksBothLanguagesAndHasNoImages() =
         runTest {
-            loadBreadboard().steps.forEach { step ->
+            for (step in loadBreadboard().steps) {
                 assertNull(step.image, step.id)
                 assertNotNull(step.instruction.es, "${step.id} has no Spanish instruction")
                 assertNotNull(step.hint?.es, "${step.id} has no Spanish hint")
@@ -76,7 +80,7 @@ class BreadboardKitTest {
                 build.targets.all { it.id in BreadboardGeometry.Spans },
                 "every target is a span the scene draws",
             )
-            build.placement.forEach { (piece, target) ->
+            for ((piece, target) in build.placement) {
                 assertTrue(PartKind.of(piece).fits(BreadboardGeometry.Spans.getValue(target)), "$piece fits $target")
             }
             assertEquals(BuiltPlacement, build.placement, "the power-on scene draws this same build")
@@ -198,14 +202,11 @@ class BreadboardKitTest {
             val touch = TOUCH_TARGET_DP / scale
             val zones = StepItems.tapZones(trace.zones)
             val targets = zones.map { it.toRect(BreadboardGeometry.DesignSize).atLeast(touch) }
-            targets.forEachIndexed { i, a ->
+            for ((i, a) in targets.withIndex()) {
                 targets.drop(i + 1).forEach { b -> assertTrue(!a.overlaps(b), "tap targets overlap: $a and $b") }
             }
             val badges = stops.map { stop -> badgeRect(badgeCenter(zones.single { it.id == stop.zoneId }, stop)) }
-            badges.forEachIndexed {
-                i,
-                a,
-                ->
+            for ((i, a) in badges.withIndex()) {
                 badges.drop(i + 1).forEach { b -> assertTrue(!a.overlaps(b), "badges overlap: $a and $b") }
             }
         }

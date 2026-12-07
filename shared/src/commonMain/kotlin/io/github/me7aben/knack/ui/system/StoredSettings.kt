@@ -38,7 +38,7 @@ internal class StoredSettings(
 
     /** Whether the first-run screen was already shown and closed with Start. */
     var firstRunDone: Boolean
-        get() = store.getBoolean(FIRST_RUN_DONE_KEY, false)
+        get() = store.getBoolean(FIRST_RUN_DONE_KEY, default = false)
         set(value) = store.putBoolean(FIRST_RUN_DONE_KEY, value)
 
     companion object {

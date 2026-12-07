@@ -90,5 +90,5 @@ private val Texts: Map<ValidationCode, StringResource> =
 
 /** This problem worded in the app's language (English or Spanish), from its code and arguments. */
 @Composable
-fun ValidationError.localized(): String =
+internal fun ValidationError.localized(): String =
     validationText(code)?.let { stringResource(it, *args.toTypedArray()) } ?: message

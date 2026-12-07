@@ -16,7 +16,7 @@ private const val PRESSED_SCALE = 0.94f
  * instead, so the feedback keeps the shape of a drawn object (the buddy, a coin).
  */
 @Composable
-fun Modifier.squashClickable(
+internal fun Modifier.squashClickable(
     enabled: Boolean = true,
     onClickLabel: String? = null,
     onClick: () -> Unit,

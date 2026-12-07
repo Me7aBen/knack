@@ -140,7 +140,7 @@ private fun bodyPath(p: BuddyShape): Path {
         }
     return Path().apply {
         moveTo(points[0].x, points[0].y)
-        for (i in 0 until n) {
+        for (i in 0..<n) {
             val a = points[(i - 1 + n) % n]
             val b = points[i]
             val c = points[(i + 1) % n]
@@ -193,7 +193,7 @@ private fun eyePath(
     outerSign: Float,
 ): Path =
     Path().apply {
-        for (i in 0 until EYE_POINTS) {
+        for (i in 0..<EYE_POINTS) {
             val t = i.toFloat() / EYE_POINTS * 2 * PI.toFloat()
             val x = center.x + cos(t) * r
             var y = center.y + sin(t) * r

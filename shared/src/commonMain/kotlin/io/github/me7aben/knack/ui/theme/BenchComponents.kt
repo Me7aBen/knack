@@ -319,11 +319,7 @@ fun StepBeads(
         repeat(total) { i ->
             Canvas(Modifier.width(Bench.PillWidth).height(Bench.PillHeight)) {
                 val radius = CornerRadius(size.height / 2)
-                val base =
-                    when {
-                        i == current -> bench.paper
-                        else -> bench.title.copy(alpha = FAINT_PILL_ALPHA)
-                    }
+                val base = if (i == current) bench.paper else bench.title.copy(alpha = FAINT_PILL_ALPHA)
                 drawRoundRect(base, cornerRadius = radius)
                 val done = (filled - i).coerceIn(0f, 1f)
                 if (done > 0f) {

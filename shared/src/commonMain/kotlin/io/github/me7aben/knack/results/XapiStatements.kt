@@ -146,7 +146,9 @@ private class Attempt(
                         mapOf(
                             extension("verdict") to JsonPrimitive(event.verdict.name),
                             extension("wrong-ids") to
-                                buildJsonArray { event.wrongIds.forEach { add(JsonPrimitive(it)) } },
+                                buildJsonArray {
+                                    for (wrongId in event.wrongIds) add(JsonPrimitive(wrongId))
+                                },
                         ),
                 ),
             parent = true,
@@ -252,7 +254,7 @@ internal fun iriSegment(id: String): String =
         if (c in UNRESERVED) {
             c.toString()
         } else {
-            "%" + code.toString(HEX).uppercase().padStart(2, '0')
+            "%${code.toString(HEX).uppercase().padStart(2, '0')}"
         }
     }
 

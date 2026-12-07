@@ -192,7 +192,7 @@ internal fun DrawScope.drawPlug(
         CornerRadius(SHINE_CORNER),
     )
     drawRoundRect(SceneInk.Ink, body.topLeft, body.size, CornerRadius(BODY_CORNER), style = Stroke(INK))
-    for (i in 0 until G.SLOTS) {
+    for (i in 0..<G.SLOTS) {
         val mark = look.marks[i] ?: Mark.None
         translate(if (mark.isMistake) look.shake else 0f, 0f) {
             val wire = look.slots[i]?.takeIf { it != look.dragged }?.let(look.byId::get)

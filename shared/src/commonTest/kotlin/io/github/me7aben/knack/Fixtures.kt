@@ -113,7 +113,7 @@ object Fixtures {
     /** Starts [initial] at 0 and answers every step right, one second apart. */
     fun completeSample(initial: PracticeState): PracticeState {
         var state = Engine.reduce(initial, PracticeAction.Start(0))
-        rightAnswers.forEachIndexed { i, answer ->
+        for ((i, answer) in rightAnswers.withIndex()) {
             state = Engine.reduce(state, PracticeAction.Submit(allSteps[i].id, answer, (i + 1) * 1_000L))
         }
         return state

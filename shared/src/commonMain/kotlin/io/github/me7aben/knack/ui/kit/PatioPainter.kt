@@ -159,7 +159,7 @@ class PatioPainter : Painter() {
         )
         drawPath(roof, Roof)
         drawPath(roof, SceneInk.Ink, style = Stroke(INK))
-        for (i in 0 until TIRES) {
+        for (i in 0..<TIRES) {
             val top = TiresBox.bottom - TIRE_HEIGHT * (i + 1) - 2f
             val box = Rect(TiresBox.left, top, TiresBox.right, top + TIRE_HEIGHT)
             drawRoundRect(Tire, box.topLeft, box.size, CornerRadius(TIRE_HEIGHT / 2))
@@ -302,7 +302,7 @@ class PatioPainter : Painter() {
         )
         drawPath(pot, SceneInk.Ink, style = Stroke(INK))
         val cx = PlantBox.center.x
-        for (i in 0 until LEAVES) {
+        for (i in 0..<LEAVES) {
             val t = i / (LEAVES - 1f) - 0.5f
             val tip = Offset(cx + t * LEAF_SPREAD * 2, PlantBox.top + LEAF_RISE * kotlin.math.abs(t) * 0.6f - 8f)
             val base = Offset(cx, PlantBox.top + LEAF_RISE)

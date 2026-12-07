@@ -93,7 +93,7 @@ class BenchScenesTest {
     fun wiresDraggedIntoSlotsGiveTheOrderPinOneToEight() =
         runDesktopComposeUiTest(width = WIDTH, height = HEIGHT) {
             plug()
-            T568B.ids.forEachIndexed { pin, wire -> dragWire(tipOf(wire), slotPoint(pin) + Offset(MISS, 0f)) }
+            for ((pin, wire) in T568B.ids.withIndex()) dragWire(tipOf(wire), slotPoint(pin) + Offset(MISS, 0f))
             assertEquals(T568B.ids, slots, "a drop slightly off the slot still snaps into it")
         }
 

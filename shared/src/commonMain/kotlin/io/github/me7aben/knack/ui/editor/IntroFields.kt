@@ -88,9 +88,7 @@ private fun IntroDetails(
     )
     val range = IntroModels.hotspotCount
     SectionLabel(stringResource(Res.string.editor_intro_points, range.first, range.last), Modifier.padding(top = 4.dp))
-    IntroModels.hotspots[intro.model].orEmpty().forEach { id ->
-        PointFields(procedure, intro, id, language, onChange)
-    }
+    for (id in IntroModels.hotspots[intro.model].orEmpty()) PointFields(procedure, intro, id, language, onChange)
 }
 
 /** One point of the model: a switch to include it and, when included, its two texts. */

@@ -429,4 +429,14 @@
     <string name="explore_pick">Tap each numbered point to see what it is.</string>
     <string name="intro_title_mosquito">Meet the dengue mosquito</string>
     <string name="intro_model_mosquito">Dengue mosquito</string>
+    <!-- The other form of each plural, for a language without plural rules in Compose (Quechua). -->
+    <string name="count_catalog_steps">%1$d steps</string>
+    <string name="count_catalog_critical">%1$d critical</string>
+    <string name="count_catalog_streak">%1$d-day streak</string>
+    <string name="count_progress_streak">day streak</string>
+    <string name="count_buddy_streak_keep">%1$d days in a row. Practice today to keep it!</string>
+    <string name="count_buddy_streak_done">%1$d days in a row! See you tomorrow.</string>
+    <string name="count_catalog_streak_short">%1$d days</string>
+    <string name="count_editor_ready">Ready to share: %1$d steps</string>
+    <string name="count_editor_problems">%1$d problems to fix</string>
 </resources>

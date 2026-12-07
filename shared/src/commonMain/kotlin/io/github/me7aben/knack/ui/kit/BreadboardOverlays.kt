@@ -62,12 +62,12 @@ internal fun DrawScope.drawGhost(
 ) {
     translucent(GHOST_ALPHA) { drawPart(piece, span) }
     val ring = Stroke(GHOST_RING_WIDTH, pathEffect = PathEffect.dashPathEffect(GhostDash))
-    listOf(span.from, span.to).forEach { drawCircle(SceneInk.Brass, GHOST_RING, B.position(it), style = ring) }
+    for (hole in listOf(span.from, span.to)) drawCircle(SceneInk.Brass, GHOST_RING, B.position(hole), style = ring)
 }
 
 /** A soft glow on every hole a picked-up part can reach; it never says which one is right. */
 internal fun DrawScope.drawValidHoles(holes: Set<Hole>) {
-    holes.forEach { drawCircle(SceneInk.Brass.copy(alpha = VALID_ALPHA), VALID_HOLE, B.position(it)) }
+    for (hole in holes) drawCircle(SceneInk.Brass.copy(alpha = VALID_ALPHA), VALID_HOLE, B.position(hole))
 }
 
 /**
@@ -81,9 +81,9 @@ internal fun DrawScope.drawPulse(
     text: TextMeasurer,
 ) {
     val color = SceneInk.BrassButton.copy(alpha = phase)
-    listOf(span.from, span.to).forEach {
-        drawCircle(color.copy(alpha = phase * VALID_ALPHA), PULSE_RADIUS, B.position(it))
-        drawCircle(color, PULSE_RADIUS, B.position(it), style = Stroke(PULSE_RING))
+    for (hole in listOf(span.from, span.to)) {
+        drawCircle(color.copy(alpha = phase * VALID_ALPHA), PULSE_RADIUS, B.position(hole))
+        drawCircle(color, PULSE_RADIUS, B.position(hole), style = Stroke(PULSE_RING))
     }
     val chip = text.measure(label, designText(CHIP_TEXT, FontWeight.Bold))
     val size = Size(chip.size.width + 2 * CHIP_PAD_X, chip.size.height + 2 * CHIP_PAD_Y)
@@ -125,7 +125,7 @@ internal fun DrawScope.drawTray(
     val tray = B.Tray
     drawRoundRect(TrayFill, tray.topLeft, tray.size, CornerRadius(TRAY_CORNER))
     drawRoundRect(SceneInk.Ink, tray.topLeft, tray.size, CornerRadius(TRAY_CORNER), style = Stroke(THIN_INK))
-    for (i in 0 until slots) {
+    for (i in 0..<slots) {
         val center = B.traySlot(i)
         drawCircle(TraySlot, TRAY_SLOT, center)
         when (i) {

@@ -52,8 +52,8 @@ internal fun SwipeFields(
 ) {
     SectionLabel(stringResource(Res.string.editor_piles), Modifier.padding(top = 4.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf(Res.string.editor_pile_left, Res.string.editor_pile_right).forEachIndexed { i, label ->
-            val pile = step.targets.getOrNull(i) ?: return@forEachIndexed
+        for ((i, label) in listOf(Res.string.editor_pile_left, Res.string.editor_pile_right).withIndex()) {
+            val pile = step.targets.getOrNull(i) ?: continue
             EditorField(
                 pile.label.forLanguage(language),
                 { onStepChange(QuestionEdits.setLabel(step, QuestionList.Targets, i, language, it)) },
@@ -64,7 +64,7 @@ internal fun SwipeFields(
     }
     SectionLabel(stringResource(Res.string.editor_cards), Modifier.padding(top = 4.dp))
     val piles = step.targets.take(Scenes.SWIPE_PILES).mapIndexed { i, t -> i to t.label.forLanguage(language) }
-    step.pieces.forEachIndexed { i, card ->
+    for ((i, card) in step.pieces.withIndex()) {
         QuestionItem(step, QuestionList.Pieces, i, card, Res.string.editor_card, number, language, onStepChange) {
             BenchSegmented(
                 piles,
@@ -86,7 +86,7 @@ internal fun MatchFields(
     onStepChange: (Step) -> Unit,
 ) {
     SectionLabel(stringResource(Res.string.editor_pairs), Modifier.padding(top = 4.dp))
-    step.pieces.forEachIndexed { i, item ->
+    for ((i, item) in step.pieces.withIndex()) {
         val partner = step.targets.indexOfFirst { it.id == step.placement[item.id] }
         QuestionItem(step, QuestionList.Pieces, i, item, Res.string.editor_item, number, language, onStepChange) {
             step.targets.getOrNull(partner)?.let { match ->
@@ -111,7 +111,7 @@ internal fun ChooseFields(
     onStepChange: (Step) -> Unit,
 ) {
     SectionLabel(stringResource(Res.string.editor_options), Modifier.padding(top = 4.dp))
-    step.options.forEachIndexed { i, option ->
+    for ((i, option) in step.options.withIndex()) {
         val right = option.id in step.correctOptionIds
         QuestionItem(step, QuestionList.Options, i, option, Res.string.editor_option, number, language, onStepChange) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

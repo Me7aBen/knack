@@ -58,7 +58,7 @@ internal fun FeedbackDemo(modifier: Modifier = Modifier) {
 
     DemoCard("Feedback", "Every event plays a haptic and a short synthesized sound (unless muted).", modifier) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            FeedbackEvent.entries.forEach { event ->
+            for (event in FeedbackEvent.entries) {
                 FilledTonalButton(
                     onClick = {
                         feedback.play(event)

@@ -119,7 +119,7 @@ class TeacherLiveFlowTest {
                         ?.mode == Mode.Exam
                 }
 
-                phones.forEachIndexed { i, phone ->
+                for ((i, phone) in phones.withIndex()) {
                     phone.send(ClassProgress(procedure.id, Mode.Exam, 2 + i, procedure.steps.size, i % 2).toEnvelope())
                 }
                 waitUntil(timeoutMillis = TIMEOUT_MILLIS) { server.participants.value.all { it.progress != null } }

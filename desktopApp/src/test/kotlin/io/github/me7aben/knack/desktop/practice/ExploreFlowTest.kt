@@ -60,7 +60,7 @@ class ExploreFlowTest {
         waitUntil(timeoutMillis = TIMEOUT_MILLIS) { exists("explore-drawing") }
         onNodeWithTag("step-check").assertIsNotEnabled()
         val first = onNodeWithTag("explore-point-${step.points.first().id}").getBoundsInRoot()
-        step.points.forEach { point ->
+        for (point in step.points) {
             onNodeWithTag("explore-point-${point.id}").performClick()
             mainClock.advanceTimeBy(SETTLE_MILLIS)
             assertTrue(exists("explore-explain"), "${point.id} opens its explanation")

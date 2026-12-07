@@ -115,7 +115,7 @@ private fun ExploreDrawing(
             Modifier.fillMaxSize(),
             contentScale = ContentScale.FillBounds,
         )
-        step.points.forEach { point ->
+        for (point in step.points) {
             HotspotMarker(
                 number = tour.numberOf(point.id),
                 label = point.label.forLanguage(language),

@@ -30,12 +30,15 @@ class QuestionStepsTest {
 
     @Test
     fun choosingTheRightOptionIsCorrect() {
-        assertEquals(Check(true), Checker.check(QuestionFixtures.choose, Answer.Chosen("same")))
+        assertEquals(Check(correct = true), Checker.check(QuestionFixtures.choose, Answer.Chosen("same")))
     }
 
     @Test
     fun aWrongOptionIsTheWrongId() {
-        assertEquals(Check(false, setOf("wire")), Checker.check(QuestionFixtures.choose, Answer.Chosen("wire")))
+        assertEquals(
+            Check(correct = false, wrongIds = setOf("wire")),
+            Checker.check(QuestionFixtures.choose, Answer.Chosen("wire")),
+        )
     }
 
     @Test
@@ -52,14 +55,20 @@ class QuestionStepsTest {
     @Test
     fun swipedCardsOnTheWrongPileAreWrong() {
         val wrong = Answer.Placed(swipeRight.pieceToTarget + ("power-off" to "danger"))
-        assertEquals(Check(false, setOf("power-off")), Checker.check(QuestionFixtures.swipe, wrong))
+        assertEquals(
+            Check(correct = false, wrongIds = setOf("power-off")),
+            Checker.check(QuestionFixtures.swipe, wrong),
+        )
         assertTrue(Checker.check(QuestionFixtures.swipe, swipeRight).correct)
     }
 
     @Test
     fun crossedLinesMarkBothLeftItems() {
         val crossed = Answer.Placed(matchRight.pieceToTarget + ("crimper" to "check-pins") + ("tester" to "seat-plug"))
-        assertEquals(Check(false, setOf("crimper", "tester")), Checker.check(QuestionFixtures.match, crossed))
+        assertEquals(
+            Check(correct = false, wrongIds = setOf("crimper", "tester")),
+            Checker.check(QuestionFixtures.match, crossed),
+        )
         assertTrue(Checker.check(QuestionFixtures.match, matchRight).correct)
     }
 

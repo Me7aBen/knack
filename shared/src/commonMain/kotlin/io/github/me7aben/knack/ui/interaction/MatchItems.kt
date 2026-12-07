@@ -183,9 +183,10 @@ internal fun DrawScope.drawMatchLines(
     val o = board.origin
     val starts = board.lefts.mapValues { (_, r) -> Offset(r.right, r.center.y) - o }
     val ends = board.rights.mapValues { (_, r) -> Offset(r.left, r.center.y) - o }
-    pairs.forEach { (l, r) ->
-        val from = starts[l] ?: return@forEach
-        val to = ends[r] ?: return@forEach
+    for ((l, r) in pairs) {
+        val from = starts[l]
+        val to = ends[r]
+        if (from == null || to == null) continue
         val wire = colors.feedback.colorFor(marks[l] ?: Mark.None, colors.bench.brass)
         drawWire(from, to, wire, colors.bench.ink, dashed = false)
     }
@@ -194,7 +195,7 @@ internal fun DrawScope.drawMatchLines(
         drawWire(from, drag.pointer, colors.bench.brass, colors.bench.ink, dashed = true)
     }
     val linked = pairs.keys + pairs.values + listOfNotNull(board.drag?.from)
-    (starts + ends).forEach { (id, at) -> drawPeg(at, id in linked, colors) }
+    for ((id, at) in starts + ends) drawPeg(at, id in linked, colors)
 }
 
 private fun DrawScope.drawWire(

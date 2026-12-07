@@ -24,7 +24,7 @@ class ExploreKitsTest {
         val step = assertIs<Step.Explore>(firstStep(kit), "${kit.folder} opens with an explore step")
         assertNotNull(kit.stepArt(step), "${step.id} needs its drawing")
         assertEquals(drawn.keys, step.points.map { it.id }.toSet())
-        step.points.forEach { point ->
+        for (point in step.points) {
             val at = drawn.getValue(point.id)
             assertTrue(abs(point.x - at.x) < TOLERANCE && abs(point.y - at.y) < TOLERANCE, "${point.id} moved")
         }

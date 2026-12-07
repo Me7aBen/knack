@@ -142,7 +142,7 @@ internal fun DrawScope.drawHead(
         style = Stroke(CAVITY_STROKE),
     )
     drawRoundRect(SceneInk.PlugBody, PlugInDie.topLeft, PlugInDie.size, CornerRadius(PLUG_CORNER))
-    SceneInk.DiePins.forEachIndexed { i, color ->
+    for ((i, color) in SceneInk.DiePins.withIndex()) {
         val x = PIN_LEFT + i * PIN_PITCH
         drawRect(SceneInk.Contact, Offset(x, CONTACT_TOP), Size(PIN_WIDTH, CONTACT_HEIGHT))
         drawRect(color, Offset(x, WIRE_TOP), Size(PIN_WIDTH, WIRE_HEIGHT))
@@ -167,7 +167,7 @@ private fun DrawScope.drawHandle(
 ) {
     drawPath(path, SceneInk.HandleRed)
     drawPath(path, SceneInk.Ink, style = Stroke(INK))
-    for (i in 0 until GRIPS) {
+    for (i in 0..<GRIPS) {
         val y = GRIP_TOP + i * GRIP_PITCH
         drawLine(
             SceneInk.HandleShade,
@@ -218,7 +218,15 @@ private fun DrawScope.gaugeArc(
     val topLeft = C.GaugeCenter - Offset(r, r)
     val start = C.angleAt(from).degrees()
     val sweep = C.angleAt(to).degrees() - start
-    drawArc(color, start, sweep, false, topLeft, Size(2 * r, 2 * r), style = Stroke(width, cap = StrokeCap.Butt))
+    drawArc(
+        color,
+        start,
+        sweep,
+        useCenter = false,
+        topLeft,
+        Size(2 * r, 2 * r),
+        style = Stroke(width, cap = StrokeCap.Butt),
+    )
 }
 
 /** The green "CLICK" chip over the middle of the window. */

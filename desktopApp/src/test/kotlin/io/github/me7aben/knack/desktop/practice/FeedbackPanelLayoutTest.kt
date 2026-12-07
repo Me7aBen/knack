@@ -83,7 +83,7 @@ class FeedbackPanelLayoutTest {
 
     @Test
     fun theBuddyIsBigAndTheTitleFitsOnPhones() {
-        WIDTHS.forEach { width ->
+        for (width in WIDTHS) {
             runDesktopComposeUiTest(width = width, height = HEIGHT) {
                 panel(correct)
                 mainClock.advanceTimeBy(SETTLE_MILLIS)

@@ -36,7 +36,7 @@ private class IosSoundPlayer(
     }
 
     override fun release() {
-        players.values.forEach { it?.stop() }
+        for (player in players.values) player?.stop()
         players.clear()
     }
 }

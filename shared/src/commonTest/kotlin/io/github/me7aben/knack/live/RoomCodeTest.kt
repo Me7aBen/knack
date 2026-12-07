@@ -16,8 +16,8 @@ class RoomCodeTest {
 
     @Test
     fun anythingElseIsNotACode() {
-        listOf(null, "", "427", "04271", "04a7", "04 7", "-427", "٠٤٢٧").forEach {
-            assertNull(RoomCode.parse(it), "'$it' should not be a room code")
+        for (code in listOf(null, "", "427", "04271", "04a7", "04 7", "-427", "٠٤٢٧")) {
+            assertNull(RoomCode.parse(code), "'$code' should not be a room code")
         }
     }
 

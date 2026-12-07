@@ -11,6 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class ResultRecordTest {
     private val record = ResultRecord.from(ResultsFixtures.hintAndMistake(), "Lucía Quispe", GradeScale.Twenty)
@@ -20,11 +21,11 @@ class ResultRecordTest {
         assertEquals("rj45-t568b", record.procedureId)
         assertEquals("Crimp an RJ45 cable", record.procedureTitle.en)
         assertEquals(Mode.Practice, record.mode)
-        assertEquals(true, record.completed)
+        assertTrue(record.completed)
         assertEquals(155, record.points)
         assertEquals(200, record.maxPoints)
         assertEquals(78, record.percent)
-        assertEquals(true, record.passed)
+        assertTrue(record.passed)
         assertEquals("16/20", record.grade)
         assertEquals(ResultsFixtures.T0, record.startedAtMillis)
         assertEquals(ResultsFixtures.T0 + 21_000, record.finishedAtMillis)

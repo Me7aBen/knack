@@ -19,6 +19,9 @@ enum class AppLanguage(
     System(null),
     English("en"),
     Spanish("es"),
+
+    /** Southern Quechua, chosen in the settings; few devices are set to it. */
+    Quechua("qu"),
 }
 
 /** A time of day on the device's clock, e.g. 19:00 for the daily reminder. */
@@ -28,7 +31,7 @@ data class ReminderTime(
     val minute: Int,
 ) {
     init {
-        require(hour in 0 until HOURS_PER_DAY && minute in 0 until MINUTES_PER_HOUR) { "No such time: $hour:$minute" }
+        require(hour in 0..<HOURS_PER_DAY && minute in 0..<MINUTES_PER_HOUR) { "No such time: $hour:$minute" }
     }
 
     /** Minutes since midnight. */
@@ -47,7 +50,7 @@ data class ReminderTime(
 
         /** The time [minutes] after midnight, or null when there is no such minute in a day. */
         fun ofMinuteOfDay(minutes: Int): ReminderTime? =
-            if (minutes in 0 until HOURS_PER_DAY * MINUTES_PER_HOUR) {
+            if (minutes in 0..<HOURS_PER_DAY * MINUTES_PER_HOUR) {
                 ReminderTime(minutes / MINUTES_PER_HOUR, minutes % MINUTES_PER_HOUR)
             } else {
                 null

@@ -59,7 +59,7 @@ class ResultLayoutTest {
 
     @Test
     fun lastStepScrollsClearOfTheButtonsOnPhones() {
-        PHONES.forEach { (width, height) ->
+        for ((width, height) in PHONES) {
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { KnackTheme { ResultScreen("Crimpar un cable RJ45 (T568B)", score, titles, {}, {}) } }
                 mainClock.advanceTimeBy(SETTLE_MILLIS)

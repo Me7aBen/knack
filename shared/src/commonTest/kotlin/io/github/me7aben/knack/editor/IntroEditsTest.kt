@@ -36,7 +36,7 @@ class IntroEditsTest {
     @Test
     fun pointsAreIncludedWithTheirWordsAndTakenOut() {
         val start = IntroEdits.setModel(kit, IntroModels.MULTIMETER)
-        val more = IntroEdits.include(start, "probe_red", true)
+        val more = IntroEdits.include(start, "probe_red", on = true)
         assertEquals(
             "probe_red",
             more.intro
@@ -52,10 +52,10 @@ class IntroEditsTest {
                 ?.label
                 ?.en,
         )
-        assertEquals(more, IntroEdits.include(more, "probe_red", true), "a point is only there once")
-        val fewer = IntroEdits.include(more, "display", false)
+        assertEquals(more, IntroEdits.include(more, "probe_red", on = true), "a point is only there once")
+        val fewer = IntroEdits.include(more, "display", on = false)
         assertTrue(fewer.intro?.hotspots?.none { it.id == "display" } == true)
-        assertEquals(kit, IntroEdits.include(kit, "display", true), "no intro, nothing to add to")
+        assertEquals(kit, IntroEdits.include(kit, "display", on = true), "no intro, nothing to add to")
     }
 
     @Test
@@ -90,9 +90,9 @@ class IntroEditsTest {
     fun theAssistantKnowsTheModelsAndTheirPoints() {
         val prompt = KitPrompt.build("")
         assertTrue("\"intro\"" in prompt)
-        IntroModels.hotspots.forEach { (model, ids) ->
+        for ((model, ids) in IntroModels.hotspots) {
             assertTrue("\"$model\"" in prompt)
-            ids.forEach { assertTrue("\"$it\"" in prompt, it) }
+            for (id in ids) assertTrue("\"$id\"" in prompt, id)
         }
     }
 }

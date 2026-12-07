@@ -26,8 +26,8 @@ class QuestionTouchTargetTest {
     private fun SemanticsNode.all(): List<SemanticsNode> = listOf(this) + children.flatMap { it.all() }
 
     @Test
-    fun questionControls() =
-        listOf("swipe", "match", "choose").forEach { step ->
+    fun questionControls() {
+        for (step in listOf("swipe", "match", "choose")) {
             runDesktopComposeUiTest(width = 412, height = 915) {
                 val session = PracticeSession(QuestionKit.procedure(listOf(step)), Mode.Practice, { 0L })
                 setContent {
@@ -36,7 +36,7 @@ class QuestionTouchTargetTest {
                             session,
                             BundledKit("tests/questions", KitArt.Toolbox),
                             rememberFeedback(),
-                            true,
+                            muted = true,
                             {},
                             {},
                             {},
@@ -61,4 +61,5 @@ class QuestionTouchTargetTest {
                 assertEquals(emptyList(), small, "touch targets under 48 dp on the $step step")
             }
         }
+    }
 }

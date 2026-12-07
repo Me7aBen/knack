@@ -115,7 +115,7 @@ internal fun IntroPointList(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        intro.hotspots.forEach { hotspot ->
+        for (hotspot in intro.hotspots) {
             HotspotMarker(
                 number = tour.numberOf(hotspot.id),
                 label = hotspot.label.forLanguage(language),

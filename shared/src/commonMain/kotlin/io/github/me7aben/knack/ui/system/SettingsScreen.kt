@@ -134,12 +134,25 @@ private fun DevicePanel(
     var pickingTime by remember { mutableStateOf(false) }
     BenchPanel(Modifier.fillMaxWidth()) {
         Column {
-            SettingRow(stringResource(Res.string.settings_language), divider = false) {
+            // The four choices beside the label, or under it where the phone is too narrow for both.
+            FlowRow(
+                Modifier.fillMaxWidth().heightIn(min = Bench.ListRowHeight).padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = KnackTheme.type.body,
+                    color = KnackTheme.bench.title,
+                    modifier = Modifier.padding(end = 12.dp),
+                )
                 BenchSegmented(
                     listOf(
                         AppLanguage.System to stringResource(Res.string.settings_language_system),
                         AppLanguage.English to "EN",
                         AppLanguage.Spanish to "ES",
+                        AppLanguage.Quechua to "QU",
                     ),
                     settings.language,
                     { onChange(settings.copy(language = it)) },
@@ -210,7 +223,7 @@ private fun ReminderTimePicker(
             ) { drawStroke(it, plus = true) }
         }
         BenchSegmented(
-            QUARTERS.map { it to ":" + it.toString().padStart(2, '0') },
+            QUARTERS.map { it to ":${it.toString().padStart(2, '0')}" },
             time.minute,
             { onChange(time.copy(minute = it)) },
             Modifier.testTag("settings-reminder-minute"),

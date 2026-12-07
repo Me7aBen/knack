@@ -78,7 +78,7 @@ class BuddyStateTest {
     @Test
     fun facesFollowTheRules() {
         assertEquals(Expression.Calm, expressionFor(BuddyState()))
-        assertEquals(Expression.Focus, expressionFor(BuddyState().focus(true)))
+        assertEquals(Expression.Focus, expressionFor(BuddyState().focus(on = true)))
         assertEquals(Expression.Happy, expressionFor(BuddyState().after(FeedbackEvent.Correct)))
         assertEquals(Expression.Party, expressionFor(BuddyState().after(FeedbackEvent.PracticeComplete)))
         assertEquals(Expression.Worried, expressionFor(BuddyState().after(FeedbackEvent.Error)))
@@ -88,7 +88,7 @@ class BuddyStateTest {
 
     @Test
     fun focusSurvivesEventsAndOnlyShowsWhenCalm() {
-        val focused = BuddyState().focus(true).after(FeedbackEvent.Error)
+        val focused = BuddyState().focus(on = true).after(FeedbackEvent.Error)
         assertTrue(focused.focused)
         assertEquals(Expression.Worried, expressionFor(focused))
         assertEquals(Expression.Focus, expressionFor(focused.settle()))

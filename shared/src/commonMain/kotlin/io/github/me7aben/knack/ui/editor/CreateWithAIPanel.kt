@@ -38,7 +38,7 @@ import org.jetbrains.compose.resources.stringResource
  * ([onKit] gets its JSON). Nothing here talks to the network.
  */
 @Composable
-internal fun AiKitHelper(
+internal fun CreateWithAIPanel(
     onCopy: (String) -> Unit,
     onKit: (String) -> Unit,
     modifier: Modifier = Modifier,

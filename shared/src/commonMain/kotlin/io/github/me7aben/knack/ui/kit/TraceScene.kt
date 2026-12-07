@@ -157,8 +157,8 @@ private fun DrawScope.drawTrace(
     text: TextMeasurer,
 ) {
     val rects = look.zones.associate { it.id to it.toRect(B.DesignSize) }
-    rects.values.forEach {
-        drawRect(SceneInk.EmptySlot.copy(alpha = ZONE_OUTLINE_ALPHA), it.topLeft, it.size, style = Stroke(2f))
+    for (rect in rects.values) {
+        drawRect(SceneInk.EmptySlot.copy(alpha = ZONE_OUTLINE_ALPHA), rect.topLeft, rect.size, style = Stroke(2f))
     }
     look.next?.let { id ->
         rects[id]?.let { drawCircle(SceneInk.BrassButton, NEXT_RING, it.center, style = Stroke(NEXT_RING_WIDTH)) }
@@ -183,8 +183,8 @@ private fun DrawScope.drawTrace(
         )
     }
     val offsets = look.stops.associate { it.zoneId to it.badgeOffset }
-    look.path.forEachIndexed { i, id ->
-        val rect = rects[id] ?: return@forEachIndexed
+    for ((i, id) in look.path.withIndex()) {
+        val rect = rects[id] ?: continue
         val wrong = look.marks[id]?.let { it != Mark.None } == true || i >= look.correctPrefix.size
         drawBadge(
             rect.center + (offsets[id] ?: Offset.Zero),
@@ -236,7 +236,7 @@ private fun TraceLegend(
     Column(Modifier.fillMaxWidth().testTag("trace-legend"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         stops.withIndex().chunked(LEGEND_COLUMNS).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                row.forEach { (i, stop) ->
+                for ((i, stop) in row) {
                     LegendStop(i, stop, done = path.getOrNull(i) == stop.zoneId, isNext = stop.zoneId == next)
                 }
                 repeat(LEGEND_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }

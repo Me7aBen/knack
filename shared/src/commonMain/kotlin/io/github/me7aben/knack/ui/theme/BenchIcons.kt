@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 // Drawn icons. No icon font: everything on the bench is drawn with the same ink.
 
 /** A shield with an exclamation mark, the sign of a critical step. */
-fun DrawScope.drawShield(
+internal fun DrawScope.drawShield(
     color: Color,
     mark: Color,
 ) {
@@ -37,7 +37,7 @@ fun DrawScope.drawShield(
 }
 
 /** A warning triangle with an exclamation mark, drawn centered at [center]. */
-fun DrawScope.drawWarningTriangle(
+internal fun DrawScope.drawWarningTriangle(
     center: Offset,
     side: Float,
     fill: Color,
@@ -64,7 +64,7 @@ fun DrawScope.drawWarningTriangle(
 }
 
 /** A light bulb of height [height] centered at [center]. */
-fun DrawScope.drawBulb(
+internal fun DrawScope.drawBulb(
     center: Offset,
     height: Float,
     glass: Color,
@@ -80,7 +80,7 @@ fun DrawScope.drawBulb(
 }
 
 /** A check mark in a box of [size]. */
-fun DrawScope.drawCheck(
+internal fun DrawScope.drawCheck(
     color: Color,
     width: Float = size.minDimension * 0.14f,
 ) {
@@ -94,7 +94,7 @@ fun DrawScope.drawCheck(
 }
 
 /** A cross (close). */
-fun DrawScope.drawCross(color: Color) {
+internal fun DrawScope.drawCross(color: Color) {
     val s = size.minDimension
     val w = s * 0.13f
     drawLine(color, Offset(s * 0.15f, s * 0.15f), Offset(s * 0.85f, s * 0.85f), w, StrokeCap.Round)
@@ -102,7 +102,7 @@ fun DrawScope.drawCross(color: Color) {
 }
 
 /** A dashed outline with a soft halo: where something goes. */
-fun DrawScope.drawBrassTarget(
+internal fun DrawScope.drawBrassTarget(
     color: Color,
     corner: Float,
     halo: Boolean,
@@ -126,7 +126,7 @@ fun DrawScope.drawBrassTarget(
 }
 
 /** A speaker, with sound waves or, when [muted], a cross. */
-fun DrawScope.drawSpeaker(
+internal fun DrawScope.drawSpeaker(
     color: Color,
     muted: Boolean,
 ) {
@@ -148,7 +148,7 @@ fun DrawScope.drawSpeaker(
         drawLine(color, Offset(w * 0.66f, h * 0.36f), Offset(w * 0.94f, h * 0.64f), stroke, StrokeCap.Round)
         drawLine(color, Offset(w * 0.94f, h * 0.36f), Offset(w * 0.66f, h * 0.64f), stroke, StrokeCap.Round)
     } else {
-        listOf(0.18f, 0.32f).forEach { r ->
+        for (r in listOf(0.18f, 0.32f)) {
             drawArc(
                 color,
                 startAngle = -50f,

@@ -13,16 +13,16 @@ class PlugGeometryTest {
 
     @Test
     fun slotsRunLeftToRightInsideThePlug() {
-        val xs = (0 until PlugGeometry.SLOTS).map(PlugGeometry::slotX)
+        val xs = (0..<PlugGeometry.SLOTS).map(PlugGeometry::slotX)
         assertEquals(xs.sorted(), xs, "pin 1 is the leftmost slot")
-        xs.forEach {
+        for (x in xs) {
             assertTrue(
-                it - PlugGeometry.SLOT_HALF_WIDTH > PlugGeometry.Body.left &&
-                    it + PlugGeometry.SLOT_HALF_WIDTH < PlugGeometry.Body.right,
+                x - PlugGeometry.SLOT_HALF_WIDTH > PlugGeometry.Body.left &&
+                    x + PlugGeometry.SLOT_HALF_WIDTH < PlugGeometry.Body.right,
             )
         }
-        (1 until xs.size).forEach {
-            assertTrue(xs[it] - xs[it - 1] >= 2 * PlugGeometry.SLOT_HALF_WIDTH, "channels must not overlap")
+        for (i in 1..<xs.size) {
+            assertTrue(xs[i] - xs[i - 1] >= 2 * PlugGeometry.SLOT_HALF_WIDTH, "channels must not overlap")
         }
     }
 
@@ -54,19 +54,19 @@ class PlugGeometryTest {
 
     @Test
     fun loseTipsAreFoundByTouchAndDoNotOverlap() {
-        val tips = (0 until PlugGeometry.SLOTS).associate { "w$it" to PlugGeometry.fanTip(it) }
+        val tips = (0..<PlugGeometry.SLOTS).associate { "w$it" to PlugGeometry.fanTip(it) }
         assertEquals("w3", PlugGeometry.tipAt(tips.getValue("w3") + Offset(10f, -10f), tips))
         assertNull(PlugGeometry.tipAt(Offset(195f, 100f), tips))
         val points = tips.values.toList()
         for (i in points.indices) {
-            for (j in i + 1 until points.size) {
+            for (j in i + 1..<points.size) {
                 assertTrue(
                     (points[i] - points[j]).getDistance() > PlugGeometry.TIP_TOUCH_RADIUS,
                     "tips $i and $j are too close",
                 )
             }
         }
-        points.forEach { assertTrue(it.y > PlugGeometry.Body.bottom, "loose tips wait below the plug") }
+        for (point in points) assertTrue(point.y > PlugGeometry.Body.bottom, "loose tips wait below the plug")
     }
 
     @Test

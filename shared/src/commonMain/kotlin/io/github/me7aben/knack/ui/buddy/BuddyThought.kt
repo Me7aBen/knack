@@ -58,11 +58,9 @@ fun BuddyThought(
     val dots = List(3) { remember { Animatable(0f) } }
     val card = remember { Animatable(0f) }
     LaunchedEffect(text) {
-        dots.forEach { it.snapTo(0f) }
+        for (dot in dots) dot.snapTo(0f)
         card.snapTo(0f)
-        dots.forEach {
-            it.animateTo(1f, tween(DOT_STAGGER_MILLIS))
-        }
+        for (dot in dots) dot.animateTo(1f, tween(DOT_STAGGER_MILLIS))
         delay(CARD_DELAY_MILLIS)
         card.animateTo(1f, spring(dampingRatio = 0.6f))
         delay(showMillis)
@@ -96,7 +94,7 @@ fun BuddyThought(
         }
         // Three dots rising from the buddy, smallest closest to it.
         Row(Modifier.padding(end = 28.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            listOf(14.dp, 10.dp, 7.dp).forEachIndexed { i, size ->
+            for ((i, size) in listOf(14.dp, 10.dp, 7.dp).withIndex()) {
                 val paper = KnackTheme.bench.paper
                 val ink = KnackTheme.bench.ink
                 Canvas(Modifier.size(size).graphicsLayer { alpha = dots[2 - i].value }) {

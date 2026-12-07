@@ -100,7 +100,7 @@ object PlugGeometry {
         point: Offset,
         magnet: Float = MAGNET,
     ): Int? =
-        (0 until SLOTS)
+        (0..<SLOTS)
             .minBy { abs(point.x - slotX(it)) }
             .takeIf {
                 abs(point.x - slotX(it)) <= magnet &&

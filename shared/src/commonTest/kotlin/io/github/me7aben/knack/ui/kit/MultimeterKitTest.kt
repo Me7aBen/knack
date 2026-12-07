@@ -28,7 +28,7 @@ class MultimeterKitTest {
     @Test
     fun everyBundledKitLoads() =
         runTest {
-            BundledKits.all.forEach { kit ->
+            for (kit in BundledKits.all) {
                 assertIs<KitState.Ready>(BundledKits.load(kit, ::readBundled), "${kit.id} must load")
             }
         }

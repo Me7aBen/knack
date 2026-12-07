@@ -77,7 +77,7 @@ class GradebookCsvTest {
                 "Ana,,,,,200,90",
                 "\"José \"\"Pepe\"\" Ñahui\",,,,,0,70",
                 "\"Quispe, Lucía\",,,,,150,",
-            ).joinToString("") { it + "\r\n" }
+            ).joinToString("") { "$it\r\n" }
 
         private val MOODLE_GOLDEN =
             listOf(
@@ -85,7 +85,7 @@ class GradebookCsvTest {
                 "Ana,a.flores,100,90",
                 "\"José \"\"Pepe\"\" Ñahui\",,0,70",
                 "\"Quispe, Lucía\",,75,",
-            ).joinToString("") { it + "\r\n" }
+            ).joinToString("") { "$it\r\n" }
 
         fun record(
             learner: String,

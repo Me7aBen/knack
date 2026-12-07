@@ -150,8 +150,7 @@ class LiveClient(
     }
 
     private fun flushResults() {
-        results.pending.value.entries
-            .forEach { (key, envelope) -> outbox?.trySend(Outgoing(envelope, key)) }
+        for ((key, envelope) in results.pending.value.entries) outbox?.trySend(Outgoing(envelope, key))
     }
 
     /** Pings [to] (one client id) or everyone in the room; their pongs arrive with the round trip time. */

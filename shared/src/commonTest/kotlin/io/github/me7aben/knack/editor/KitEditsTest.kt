@@ -82,7 +82,7 @@ class KitEditsTest {
 
     @Test
     fun everyKindOfNewStepMakesAKitThePhonesAccept() {
-        NewStep.entries.forEach { kind ->
+        for (kind in NewStep.entries) {
             val kit = KitEdits.addStep(template, kind, "Do it", "First thing")
             val check = KitDraft.check(KitEdits.write(kit))
             assertIs<DraftCheck.Ready>(check, "$kind: $check")

@@ -90,7 +90,7 @@ data class GradebookCsv(
                 if (format == GradebookFormat.Canvas && value == GradeValue.Points) {
                     add(listOf(POINTS_POSSIBLE, "", "", "", "") + maxPoints.map { it.toString() })
                 }
-                byLearner.forEach { (learner, own) ->
+                for ((learner, own) in byLearner) {
                     add(identity(learner) + procedures.map { id -> cell(chosen(own.filter { it.procedureId == id })) })
                 }
             }
@@ -138,7 +138,7 @@ data class GradebookCsv(
         /** One RFC 4180 field: quoted only when it holds a comma, a double quote, CR or LF. */
         fun field(text: String): String =
             if (text.any { it in NEEDS_QUOTES }) {
-                "\"" + text.replace("\"", "\"\"") + "\""
+                "\"${text.replace("\"", "\"\"")}\""
             } else {
                 text
             }

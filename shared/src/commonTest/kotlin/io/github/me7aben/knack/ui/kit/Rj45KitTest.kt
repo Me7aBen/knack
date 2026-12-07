@@ -28,20 +28,24 @@ class Rj45KitTest {
         runTest {
             val procedure = loadRj45()
             val types = procedure.steps.map { it::class }.toSet()
-            listOf(
-                Step.Order::class,
-                Step.TapZone::class,
-                Step.Hold::class,
-                Step.Checklist::class,
-                Step.SetValue::class,
-            ).forEach { assertTrue(it in types, "missing ${it.simpleName}") }
+            val expectedTypes =
+                listOf(
+                    Step.Order::class,
+                    Step.TapZone::class,
+                    Step.Hold::class,
+                    Step.Checklist::class,
+                    Step.SetValue::class,
+                )
+            for (expected in expectedTypes) {
+                assertTrue(expected in types, "missing ${expected.simpleName}")
+            }
         }
 
     @Test
     fun hasNoImagesAndSpeaksBothLanguages() =
         runTest {
             val procedure = loadRj45()
-            procedure.steps.forEach { step ->
+            for (step in procedure.steps) {
                 assertEquals(null, step.image, step.id)
                 assertNotNull(step.instruction.es, "${step.id} has no Spanish instruction")
                 assertNotNull(step.hint?.es, "${step.id} has no Spanish hint")
@@ -54,7 +58,7 @@ class Rj45KitTest {
             val order = loadRj45().steps.filterIsInstance<Step.Order>().single()
             assertEquals(T568B.ids, order.correctOrder)
             assertTrue(order.items.map { it.id } != order.correctOrder, "the tiles must start shuffled")
-            order.items.forEach { assertNotNull(T568B.swatchFor(it.id), "no color for ${it.id}") }
+            for (item in order.items) assertNotNull(T568B.swatchFor(item.id), "no color for ${item.id}")
         }
 
     @Test
@@ -65,12 +69,16 @@ class Rj45KitTest {
             assertEquals(setOf("end${SHORT_WIRE_INDEX + 1}"), step.correctZoneIds, "the short wire is the answer")
             assertEquals(InspectionZones.map { it.id }, step.zones.map { it.id })
             step.zones.zip(InspectionZones).forEach { (zone, drawn) ->
-                listOf(
-                    zone.left to drawn.left,
-                    zone.top to drawn.top,
-                    zone.right to drawn.right,
-                    zone.bottom to drawn.bottom,
-                ).forEach { (a, b) -> assertTrue(abs(a - b) < 1e-3f, "${zone.id}: $a vs $b") }
+                val edges =
+                    listOf(
+                        zone.left to drawn.left,
+                        zone.top to drawn.top,
+                        zone.right to drawn.right,
+                        zone.bottom to drawn.bottom,
+                    )
+                for ((a, b) in edges) {
+                    assertTrue(abs(a - b) < 1e-3f, "${zone.id}: $a vs $b")
+                }
             }
         }
 

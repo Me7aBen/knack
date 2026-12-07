@@ -86,7 +86,7 @@ internal const val SOUND_MUTED_KEY = "feedback.soundMuted"
 internal class SoundMutedSetting(
     private val store: SettingsStore,
 ) {
-    val state: MutableState<Boolean> = mutableStateOf(store.getBoolean(SOUND_MUTED_KEY, false))
+    val state: MutableState<Boolean> = mutableStateOf(store.getBoolean(SOUND_MUTED_KEY, default = false))
 
     fun set(muted: Boolean) {
         state.value = muted
