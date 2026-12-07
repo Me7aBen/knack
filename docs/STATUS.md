@@ -92,6 +92,7 @@ This page lists what the app does today, how it is built and tested, its known l
 | Android | Runs on emulators (API 36). |
 | iOS | Runs on a physical iPhone 16 Pro Max and on the iOS 26 simulator. Live class needs Wi-Fi and the local network permission. |
 | Desktop (macOS, JVM) | Runs; it also hosts the teacher's live room and kit editor. |
+| Desktop (Windows, JVM) | The `.msi` installer was installed and opened on a physical Windows PC; it adds Start menu and desktop shortcuts. |
 | Android XR | The same Compose UI in a spatial panel, and the intro model in the room. Runs on a Samsung Galaxy XR headset (Android 14) and on the XR emulator. |
 
 ---

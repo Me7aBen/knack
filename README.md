@@ -21,7 +21,8 @@ Built for the [Kotlin Multiplatform Contest](https://kotlinconf.com/contest/) (K
 Every target can be built from this repository (see *Run it*). Ready-made builds are on the
 [latest release](https://github.com/Me7aBen/knack/releases/latest): the Android APK, the desktop app for macOS (`.dmg`)
 and Windows (`.msi`, which adds Knack to the Start menu and the desktop), and an iOS Simulator build, with their SHA-256
-sums. The installers are not signed: Windows may show *Windows protected your PC* (choose *More info → Run anyway*).
+sums. The installers are not signed: Windows may show *Windows protected your PC* (choose *More info → Run anyway*), and
+macOS may block the first launch (open *System Settings → Privacy & Security* and choose *Open Anyway*).
 The app follows the device language (English or
 Spanish); *Settings* changes it, and also offers Quechua (beta) for the learner screens and the three Peru kits.
 
