@@ -7,6 +7,8 @@ for an LMS. Everything works offline, with no account.
 
 Built for the [Kotlin Multiplatform Contest](https://kotlinconf.com/contest/) (KotlinConf 2027). **Watch the video (4:47):** <https://www.youtube.com/watch?v=6wwKTTOEnMM>
 
+[![Watch the Knack video on YouTube (4:47)](docs/video-thumbnail.jpg)](https://www.youtube.com/watch?v=6wwKTTOEnMM)
+
 ![Knack's home screen on a phone and on a tablet: kits on two shelves, Peru first](docs/design/08-catalog-today.jpg)
 
 - **What it does, how it is built and tested, and what is left:** [docs/STATUS.md](docs/STATUS.md)
