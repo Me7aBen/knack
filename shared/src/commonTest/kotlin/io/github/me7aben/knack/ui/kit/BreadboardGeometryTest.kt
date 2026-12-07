@@ -125,12 +125,12 @@ class BreadboardGeometryTest {
         val right = BreadboardGeometry.columnX(6) - BreadboardGeometry.columnX(5)
         assertTrue(left > right, "columns a–e, where the circuit goes, are wider than f–j")
         for (row in BreadboardGeometry.FIRST_ROW..BreadboardGeometry.LAST_ROW) {
-            for (column in 0 until BreadboardGeometry.COLUMNS) {
+            for (column in 0..<BreadboardGeometry.COLUMNS) {
                 assertTrue(BreadboardGeometry.Board.contains(BreadboardGeometry.position(Hole.Row(column, row))))
             }
         }
         val gaps =
-            (BreadboardGeometry.FIRST_ROW until BreadboardGeometry.LAST_ROW).map {
+            (BreadboardGeometry.FIRST_ROW..<BreadboardGeometry.LAST_ROW).map {
                 BreadboardGeometry.rowY(it + 1) -
                     BreadboardGeometry.rowY(it)
             }

@@ -64,7 +64,7 @@ private fun pinLeft(index: Int): Float = FIRST_PIN_X + index * PIN_PITCH
 
 /** One tap zone per contact, ids "1".."8", slightly larger than the contact itself. */
 val PinZones: List<TapZone> =
-    (0 until PIN_COUNT).map { i ->
+    (0..<PIN_COUNT).map { i ->
         TapZone(
             id = (i + 1).toString(),
             left = (pinLeft(i) - ZONE_MARGIN) / DesignSize.width,
@@ -89,8 +89,8 @@ class ConnectorPainter(
             drawRoundRect(HousingFill, HousingTopLeft, HousingSize, HousingCorner)
             drawRoundRect(HousingEdge, HousingTopLeft, HousingSize, HousingCorner, style = Stroke(HOUSING_STROKE))
             drawRoundRect(LatchFill, LatchTopLeft, LatchSize, LatchCorner)
-            wires.forEachIndexed { i, wire -> drawWire(i, wire) }
-            for (i in 0 until PIN_COUNT) drawPin(i, bent = i == bentPin)
+            for ((i, wire) in wires.withIndex()) drawWire(i, wire)
+            for (i in 0..<PIN_COUNT) drawPin(i, bent = i == bentPin)
         }
     }
 

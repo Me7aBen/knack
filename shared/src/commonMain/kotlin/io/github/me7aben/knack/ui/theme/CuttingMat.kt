@@ -18,7 +18,7 @@ private val LongTick = 8.dp
  * Draws the cutting mat behind the content: the mat color, a thin grid line every 16 dp, a stronger
  * one every 80 dp and fine ruler ticks along the top edge.
  */
-fun Modifier.cuttingMat(colors: BenchColors): Modifier =
+internal fun Modifier.cuttingMat(colors: BenchColors): Modifier =
     drawBehind {
         drawRect(colors.mat)
         val line = 1.dp.toPx()

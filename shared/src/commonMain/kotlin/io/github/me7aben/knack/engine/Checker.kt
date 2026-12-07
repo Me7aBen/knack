@@ -55,7 +55,14 @@ object Checker {
     private fun tapZone(
         step: Step.TapZone,
         answer: Answer.Tapped,
-    ): Check = if (answer.zoneId in step.correctZoneIds) Check(true) else Check(false, setOf(answer.zoneId))
+    ): Check =
+        if (answer.zoneId in
+            step.correctZoneIds
+        ) {
+            Check(correct = true)
+        } else {
+            Check(correct = false, wrongIds = setOf(answer.zoneId))
+        }
 
     /** Taps that do not match the expected zone at their position; a short path also misses the rest. */
     private fun sequence(
@@ -128,7 +135,14 @@ object Checker {
     private fun choose(
         step: Step.Choose,
         answer: Answer.Chosen,
-    ): Check = if (answer.optionId in step.correctOptionIds) Check(true) else Check(false, setOf(answer.optionId))
+    ): Check =
+        if (answer.optionId in
+            step.correctOptionIds
+        ) {
+            Check(correct = true)
+        } else {
+            Check(correct = false, wrongIds = setOf(answer.optionId))
+        }
 
     /** Every point opened; the unopened ones are missing. */
     private fun explore(

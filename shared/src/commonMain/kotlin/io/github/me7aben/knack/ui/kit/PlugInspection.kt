@@ -98,10 +98,10 @@ private fun zone(
  * front), `contact1`…`contact8` and `jacket` (the jacket under the wedge).
  */
 val InspectionZones: List<TapZone> =
-    (0 until WIRES).map { i ->
+    (0..<WIRES).map { i ->
         zone("end${i + 1}", END_ZONE_LEFT, channelTop(i), HOUSING_RIGHT, channelTop(i) + CHANNEL)
     } +
-        (0 until WIRES).map { i ->
+        (0..<WIRES).map { i ->
             zone("contact${i + 1}", CONTACT_ZONE_LEFT, channelTop(i), CONTACT_ZONE_RIGHT, channelTop(i) + CHANNEL)
         } +
         zone("jacket", JACKET_ZONE_LEFT, JACKET_TOP, JACKET_ZONE_RIGHT, JACKET_BOTTOM)
@@ -126,13 +126,13 @@ class PlugTopPainter(
             scale(size.height / Design.width, size.width / Design.height, pivot = Offset.Zero)
         }) {
             drawJacket()
-            wires.forEachIndexed { i, color ->
+            for ((i, color) in wires.withIndex()) {
                 val y = channelTop(i) + CHANNEL / 2
                 val end = if (i == shortWire) SHORT_WIRE_END else WIRE_FRONT
                 drawInsulatedWire(JACKET_END - CHANNEL, end, y, CHANNEL * WIRE_THICKNESS, color)
             }
             drawHousing()
-            for (i in 0 until WIRES) drawContact(i)
+            for (i in 0..<WIRES) drawContact(i)
             drawGuides()
         }
     }
@@ -142,12 +142,14 @@ class PlugTopPainter(
         val dash = PathEffect.dashPathEffect(floatArrayOf(GUIDE_DASH, GUIDE_DASH))
         val color = SceneInk.BrassButton.copy(alpha = GUIDE_ALPHA)
         val across = Size(0f, CHANNEL * WIRES)
-        listOf(
-            Offset(END_ZONE_LEFT, CHANNEL_TOP) to Size(HOUSING_RIGHT - END_ZONE_LEFT, across.height),
-            Offset(CONTACT_ZONE_LEFT, CHANNEL_TOP) to Size(CONTACT_ZONE_RIGHT - CONTACT_ZONE_LEFT, across.height),
-            Offset(JACKET_ZONE_LEFT, JACKET_TOP) to
-                Size(JACKET_ZONE_RIGHT - JACKET_ZONE_LEFT, JACKET_BOTTOM - JACKET_TOP),
-        ).forEach { (topLeft, guide) ->
+        val guides =
+            listOf(
+                Offset(END_ZONE_LEFT, CHANNEL_TOP) to Size(HOUSING_RIGHT - END_ZONE_LEFT, across.height),
+                Offset(CONTACT_ZONE_LEFT, CHANNEL_TOP) to Size(CONTACT_ZONE_RIGHT - CONTACT_ZONE_LEFT, across.height),
+                Offset(JACKET_ZONE_LEFT, JACKET_TOP) to
+                    Size(JACKET_ZONE_RIGHT - JACKET_ZONE_LEFT, JACKET_BOTTOM - JACKET_TOP),
+            )
+        for ((topLeft, guide) in guides) {
             drawRoundRect(
                 color,
                 topLeft + Offset(GUIDE_INSET, GUIDE_INSET),
@@ -188,7 +190,7 @@ class PlugTopPainter(
         val housing = Size(HOUSING_RIGHT - HOUSING_LEFT, HOUSING_BOTTOM - HOUSING_TOP)
         drawRoundRect(ClearPlastic, Offset(HOUSING_LEFT, HOUSING_TOP), housing, CornerRadius(HOUSING_CORNER))
         // Channel ridges and the wedge that will press on the jacket.
-        for (i in 1 until WIRES) {
+        for (i in 1..<WIRES) {
             val y = channelTop(i)
             drawLine(
                 PlasticEdge.copy(alpha = RIDGE_ALPHA),

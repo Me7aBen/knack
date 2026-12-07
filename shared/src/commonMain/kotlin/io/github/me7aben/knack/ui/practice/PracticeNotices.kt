@@ -214,7 +214,7 @@ private fun labels(items: List<String>): String {
     return when (items.size) {
         0 -> ""
         1 -> items.single()
-        else -> items.dropLast(1).joinToString(", ") + " $and " + items.last()
+        else -> "${items.dropLast(1).joinToString(", ")} $and ${items.last()}"
     }
 }
 

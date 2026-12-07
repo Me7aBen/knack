@@ -185,7 +185,7 @@ private fun CriticalWhatHappened(note: CriticalNote) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             SectionLabel(stringResource(Res.string.what_happened))
             Text(
-                stringResource(Res.string.result_step, note.stepNumber) + " · " + note.stepTitle,
+                "${stringResource(Res.string.result_step, note.stepNumber)} · ${note.stepTitle}",
                 style = KnackTheme.type.body,
                 color = bench.title,
             )
@@ -236,9 +236,10 @@ private fun InspectionTag(
                     maxLines = 1,
                     modifier = Modifier.testTag("result-grade"),
                 )
+                val verdict =
+                    stringResource(if (score.passed) Res.string.result_passed else Res.string.result_not_passed)
                 Text(
-                    "${score.percent}% · " +
-                        stringResource(if (score.passed) Res.string.result_passed else Res.string.result_not_passed),
+                    "${score.percent}% · $verdict",
                     style = KnackTheme.type.bodyBold,
                     color = if (score.passed) PassedInk else feedback.critical,
                 )
@@ -277,7 +278,7 @@ private fun History(
     BenchPanel(Modifier.widthIn(max = 640.dp).fillMaxWidth()) {
         Column {
             SectionLabel(stringResource(Res.string.result_history), Modifier.padding(bottom = 4.dp))
-            score.steps.forEachIndexed { i, step ->
+            for ((i, step) in score.steps.withIndex()) {
                 if (i > 0) HorizontalDivider(color = KnackTheme.bench.title.copy(alpha = 0.1f))
                 StepRow(
                     firstNumber + i,

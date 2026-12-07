@@ -29,7 +29,7 @@ class QuestionBindingTest {
     @Test
     fun aWrongPickIsMarkedAndExplained() {
         val step = QuestionFixtures.choose
-        val check = Check(false, setOf("bigger"))
+        val check = Check(correct = false, wrongIds = setOf("bigger"))
         assertEquals(mapOf("bigger" to Mark.Wrong), StepBinding.marksFor(step, check))
         assertEquals("why bigger", StepBinding.mistakeFor(step, check)?.explain?.en)
         assertEquals(mapOf("bigger" to Mark.Critical), StepBinding.marksFor(step.copy(critical = true), check))
@@ -41,7 +41,10 @@ class QuestionBindingTest {
         assertNull(StepBinding.answerFor(step, Draft.Placed(mapOf("wet-hands" to "danger"))))
         val all = Draft.Placed(step.placement)
         assertEquals(Answer.Placed(step.placement), StepBinding.answerFor(step, all))
-        assertEquals("why power-off", StepBinding.mistakeFor(step, Check(false, setOf("power-off")))?.explain?.en)
+        assertEquals(
+            "why power-off",
+            StepBinding.mistakeFor(step, Check(correct = false, wrongIds = setOf("power-off")))?.explain?.en,
+        )
     }
 
     @Test
@@ -68,16 +71,18 @@ class QuestionBindingTest {
         assertEquals(right, StepItems.matchTargets(step, "en").map { it.id })
         assertEquals(step.targets.map { it.id }.toSet(), right.toSet())
         val partners = step.pieces.map { step.placement.getValue(it.id) }
-        partners.indices.forEach { assertNotEquals(partners[it], right[it], "row $it is across from its partner") }
+        for (index in partners.indices) {
+            assertNotEquals(partners[index], right[index], "row $index is across from its partner")
+        }
     }
 
     @Test
     fun mixingNeverLeavesAnIdInPlace() {
-        (2..8).forEach { n ->
+        for (n in 2..8) {
             val ids = (1..n).map { "id-$it" }
             val mixed = StepItems.mixed(ids)
             assertEquals(ids.toSet(), mixed.toSet())
-            ids.indices.forEach { assertNotEquals(ids[it], mixed[it], "$n ids") }
+            for (index in ids.indices) assertNotEquals(ids[index], mixed[index], "$n ids")
         }
         assertEquals(listOf("only"), StepItems.mixed(listOf("only")))
     }

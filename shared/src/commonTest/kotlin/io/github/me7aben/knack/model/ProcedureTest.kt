@@ -8,6 +8,7 @@ import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 class ProcedureTest {
     private val json = Json { ignoreUnknownKeys = true }
@@ -19,6 +20,14 @@ class ProcedureTest {
         assertEquals("Crimp", text.forLanguage("en"))
         assertEquals("Crimp", text.forLanguage("fr"))
         assertEquals("Crimp", LocalizedText(en = "Crimp").forLanguage("es"))
+    }
+
+    @Test
+    fun quechuaFallsBackToSpanishThenEnglish() {
+        assertEquals("Ch'uspi", LocalizedText(en = "Mosquito", es = "Zancudo", qu = "Ch'uspi").forLanguage("qu"))
+        assertEquals("Zancudo", LocalizedText(en = "Mosquito", es = "Zancudo").forLanguage("qu"))
+        assertEquals("Mosquito", LocalizedText(en = "Mosquito").forLanguage("qu"))
+        assertEquals("Zancudo", LocalizedText(en = "Mosquito", es = "Zancudo", qu = "Ch'uspi").forLanguage("es"))
     }
 
     @Test
@@ -42,7 +51,7 @@ class ProcedureTest {
             """.trimIndent()
         val step = json.decodeFromString<Procedure>(text).steps.single()
         assertIs<Step.Checklist>(step)
-        assertEquals(true, step.critical)
+        assertTrue(step.critical)
     }
 
     @Test

@@ -88,7 +88,7 @@ class DesignCompareTest {
     private fun renderAll(s: Sample) {
         Locale.setDefault(Locale.forLanguageTag(if (s.es) "es" else "en"))
         val out = File(root, if (s.es) "es" else "en").apply { mkdirs() }
-        phones(s).forEach { (name, content) -> render(out, name, PHONE_W, PHONE_H, PHONE_DENSITY, content) }
+        for ((name, content) in phones(s)) render(out, name, PHONE_W, PHONE_H, PHONE_DENSITY, content)
         render(out, "class-close", DESK_W, DESK_H, 1f) { classClose(s) }
         render(out, "teacher-room", DESK_W * 2, DESK_H * 2, 2f) { teacherRoom() }
         runDesktopComposeUiTest(width = PHONE_W, height = PHONE_H) {
@@ -133,7 +133,7 @@ class DesignCompareTest {
                 critical = true,
                 criticalSteps = setOf(6),
             ),
-            BuddyState().focus(true),
+            BuddyState().focus(on = true),
             muted = false,
             actions = StepActions(onClose = {}, onMuteChange = {}, onHint = {}),
         ) {
@@ -177,7 +177,7 @@ class DesignCompareTest {
                 CatalogScreen(s.kits(), {}, {}, {}, streakDays = 5)
             },
             "step" to {
-                PracticeStepFrame(header, BuddyState().focus(true), muted = false, actions = actions) {
+                PracticeStepFrame(header, BuddyState().focus(on = true), muted = false, actions = actions) {
                     Rj45PlugScene(
                         wires.shuffled(Random(SHUFFLE_SEED)),
                         slots = T568B.ids.take(4) + List(4) { null },

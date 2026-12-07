@@ -9,7 +9,7 @@ import io.github.me7aben.knack.ui.catalog.KitArt
 private const val TEACHER_FOLDER = "teacher"
 
 /** This saved kit, ready to practice: drawn as a toolbox, with no step art of its own. */
-fun SavedKit.toKitState(): KitState {
+internal fun SavedKit.toKitState(): KitState {
     val kit = BundledKit(folder = "$TEACHER_FOLDER/$procedureId", art = KitArt.Toolbox)
     return when (val result = PackageLoader.load(procedureJson, files = emptySet())) {
         is LoadResult.Loaded -> KitState.Ready(kit, result.procedure)

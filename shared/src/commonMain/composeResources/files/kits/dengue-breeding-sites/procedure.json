@@ -3,84 +3,99 @@
   "id": "dengue-breeding-sites",
   "title": {
     "en": "Stop dengue at home",
-    "es": "Elimina los criaderos del dengue"
+    "es": "Elimina los criaderos del dengue",
+    "qu": "Dengue ch'uspiq wawachakunanta chinkachiy"
   },
   "summary": {
     "en": "Find and remove the places where the dengue mosquito breeds, and know what to do if you get a fever.",
-    "es": "Encuentra y elimina los lugares donde se cría el zancudo del dengue, y sabe qué hacer si te da fiebre."
+    "es": "Encuentra y elimina los lugares donde se cría el zancudo del dengue, y sabe qué hacer si te da fiebre.",
+    "qu": "Dengue ch'uspi maypi miraqta tariy, chinkachiy, hinaspa yachay imatachus ruwanayki rupha unquy hap'isunki chayqa."
   },
   "timeTargetSeconds": 360,
   "intro": {
     "model": "mosquito",
     "text": {
       "en": "Turn it and tap each point.",
-      "es": "Gíralo y toca cada punto."
+      "es": "Gíralo y toca cada punto.",
+      "qu": "Muyuchiy, hinaspa sapa chiqasta llamiy."
     },
     "hotspots": [
       {
         "id": "proboscis",
         "label": {
           "en": "Proboscis",
-          "es": "Probóscide"
+          "es": "Probóscide",
+          "qu": "Sinqa tuksina"
         },
         "explain": {
           "en": "Only the female bites: she needs blood to make her eggs. A person with dengue passes the virus to the mosquito, and the mosquito to the next person.",
-          "es": "Solo pica la hembra: necesita sangre para formar sus huevos. Una persona con dengue le pasa el virus al zancudo, y el zancudo a la siguiente persona."
+          "es": "Solo pica la hembra: necesita sangre para formar sus huevos. Una persona con dengue le pasa el virus al zancudo, y el zancudo a la siguiente persona.",
+          "qu": "Warmi ch'uspillan kachun: yawarta munan runtunkunata ruwanapaq. Dengueyuq runa ch'uspiman virusta qun, ch'uspitaq qatiq runaman."
         }
       },
       {
         "id": "eyes",
         "label": {
           "en": "Eyes",
-          "es": "Ojos"
+          "es": "Ojos",
+          "qu": "Ñawikuna"
         },
         "explain": {
           "en": "This is Aedes aegypti, enlarged. It hunts by day: the WHO says it bites during the day, and health authorities in Lima note it is most active early in the morning and late in the afternoon.",
-          "es": "Este es el Aedes aegypti, agrandado. Caza de día: la OMS dice que pica durante el día, y la DIRIS Lima Este indica que está más activo al amanecer y al atardecer."
+          "es": "Este es el Aedes aegypti, agrandado. Caza de día: la OMS dice que pica durante el día, y la DIRIS Lima Este indica que está más activo al amanecer y al atardecer.",
+          "qu": "Kayqa Aedes aegypti, hatunyachisqa. P'unchawpi kachun: OMS nin p'unchawpi kachusqanta, DIRIS Lima Estetaq nin achikyaypi, ch'isiyaypi aswan kuyusqanta."
         }
       },
       {
         "id": "lyre",
         "label": {
           "en": "White lyre",
-          "es": "Lira blanca"
+          "es": "Lira blanca",
+          "qu": "Yuraq lira"
         },
         "explain": {
           "en": "A white lyre-shaped mark on its back, the sign of Aedes aegypti.",
-          "es": "Una marca blanca en forma de lira en el dorso, la seña del Aedes aegypti."
+          "es": "Una marca blanca en forma de lira en el dorso, la seña del Aedes aegypti.",
+          "qu": "Wasanpi lira hina yuraq unancha, Aedes aegyptiq unanchan."
         }
       },
       {
         "id": "wings",
         "label": {
           "en": "Wings",
-          "es": "Alas"
+          "es": "Alas",
+          "qu": "Raprakuna"
         },
         "explain": {
           "en": "It flies little: only a few blocks in its whole life. If it bites you at home, it was born very close, maybe in your own house.",
-          "es": "Vuela poco: apenas unas cuadras en toda su vida. Si te pica en casa, nació muy cerca, quizá en tu propia casa."
+          "es": "Vuela poco: apenas unas cuadras en toda su vida. Si te pica en casa, nació muy cerca, quizá en tu propia casa.",
+          "qu": "Pisillata phalan: kawsayninpi iskay kimsa cuadrallata. Wasiykipi kachusunki chayqa, ancha qayllapi paqarirqan, wasiykipipas."
         }
       },
       {
         "id": "abdomen",
         "label": {
           "en": "Abdomen",
-          "es": "Abdomen"
+          "es": "Abdomen",
+          "qu": "Wiksa"
         },
         "explain": {
           "en": "A female lays 50 to 200 eggs at a time, on the inside walls of containers just above the water, and lives about 45 days.",
-          "es": "Una hembra pone de 50 a 200 huevos por vez, en las paredes internas de los recipientes, justo encima del agua, y vive unos 45 días."
+          "es": "Una hembra pone de 50 a 200 huevos por vez, en las paredes internas de los recipientes, justo encima del agua, y vive unos 45 días.",
+          "qu": "Huk warmi ch'uspi 50manta 200kama runtuta churan sapa kuti, mankakunaq ukhu pirqanpi, yakuq patallanpi, hinaspa 45 p'unchaw hina kawsan."
         }
       },
       {
         "id": "legs",
         "label": {
           "en": "Striped legs",
-          "es": "Patas rayadas"
+          "es": "Patas rayadas",
+          "qu": "Siq'isqa chakikuna"
         },
         "explain": {
           "en": "Black legs with white rings. From egg to adult it takes only 7 to 10 days in clean still water.",
-          "es": "Patas negras con anillos blancos. De huevo a adulto pasan solo 7 a 10 días en agua limpia y quieta."
+          "es": "Patas negras con anillos blancos. De huevo a adulto pasan solo 7 a 10 días en agua limpia y quieta.",
+          "qu": "Yana chakikuna yuraq siwikunayuq. Runtumanta hatun ch'uspikama 7manta 10 p'unchawkamalla, ch'uya, mana kuyuq yakupi."
         }
       }
     ]
@@ -91,18 +106,21 @@
       "type": "explore",
       "instruction": {
         "en": "This is how a dengue mosquito is born. Tap each point",
-        "es": "Así nace un zancudo del dengue. Toca cada punto"
+        "es": "Así nace un zancudo del dengue. Toca cada punto",
+        "qu": "Kayhinatan dengue ch'uspi paqarin. Sapa chiqasta llamiy"
       },
       "points": [
         {
           "id": "eggs",
           "label": {
             "en": "Eggs glued to the wall",
-            "es": "Huevos pegados a la pared"
+            "es": "Huevos pegados a la pared",
+            "qu": "Pirqaman k'askasqa runtukuna"
           },
           "explain": {
             "en": "The female lays her eggs on the container wall, just above the water. They survive dry for months: emptying is not enough, the wall must be scrubbed.",
-            "es": "La hembra pone sus huevos en la pared del recipiente, justo encima del agua. Aguantan secos varios meses: por eso no basta con vaciar, hay que escobillar la pared."
+            "es": "La hembra pone sus huevos en la pared del recipiente, justo encima del agua. Aguantan secos varios meses: por eso no basta con vaciar, hay que escobillar la pared.",
+            "qu": "Warmi ch'uspi mankaq pirqanpi runtunta churan, yakuq patallanpi. Ch'akisqa askha killakuna kawsanku: chayrayku mana qhawanallachu, pirqata escobillanan."
           },
           "x": 0.0636,
           "y": 0.5444
@@ -111,11 +129,13 @@
           "id": "larvae",
           "label": {
             "en": "Larvae",
-            "es": "Larvas"
+            "es": "Larvas",
+            "qu": "Larvakuna"
           },
           "explain": {
             "en": "When the water rises and wets the eggs, the larvae hatch. They hang from the surface to breathe and wriggle like tiny worms. If you see them, you found a breeding site.",
-            "es": "Cuando el agua sube y moja los huevos, salen las larvas. Cuelgan de la superficie para respirar y se mueven como gusanitos. Si las ves, encontraste un criadero."
+            "es": "Cuando el agua sube y moja los huevos, salen las larvas. Cuelgan de la superficie para respirar y se mueven como gusanitos. Si las ves, encontraste un criadero.",
+            "qu": "Yaku wicharispa runtukunata huquqtin, larvakuna lluqsimunku. Yakuq patanpi warkurayanku samanankupaq, kuru hina kuyunku. Rikunki chayqa, huk wawachakunata tarirqanki."
           },
           "x": 0.4636,
           "y": 0.7722
@@ -124,11 +144,13 @@
           "id": "pupa",
           "label": {
             "en": "Pupa",
-            "es": "Pupa"
+            "es": "Pupa",
+            "qu": "Pupa"
           },
           "explain": {
             "en": "The larva turns into a pupa: a dark comma that does not eat. In about two days the adult mosquito comes out of it.",
-            "es": "La larva se vuelve pupa: una coma oscura que no come. En unos dos días sale de ella el zancudo adulto."
+            "es": "La larva se vuelve pupa: una coma oscura que no come. En unos dos días sale de ella el zancudo adulto.",
+            "qu": "Larvaqa pupaman tukun: huk yana coma hina, mana mikhuq. Iskay p'unchaw hinapi hatun ch'uspi chaymanta lluqsin."
           },
           "x": 0.6409,
           "y": 0.7944
@@ -137,11 +159,13 @@
           "id": "adult",
           "label": {
             "en": "Adult mosquito",
-            "es": "Zancudo adulto"
+            "es": "Zancudo adulto",
+            "qu": "Hatun ch'uspi"
           },
           "explain": {
             "en": "From egg to adult takes about 7 to 10 days. That is why containers must be checked and cleaned at least once a week. The female lays eggs again and the cycle goes on.",
-            "es": "De huevo a adulto pasan unos 7 a 10 días. Por eso hay que revisar y limpiar los recipientes al menos una vez por semana. La hembra vuelve a poner huevos y el ciclo sigue."
+            "es": "De huevo a adulto pasan unos 7 a 10 días. Por eso hay que revisar y limpiar los recipientes al menos una vez por semana. La hembra vuelve a poner huevos y el ciclo sigue.",
+            "qu": "Runtumanta hatun ch'uspikama 7manta 10 p'unchawkama. Chayrayku mankakunata sapa semana qhawana, pichana. Warmi ch'uspi hukmanta runtun, muyuytaq qatillan."
           },
           "x": 0.8455,
           "y": 0.3889
@@ -150,11 +174,13 @@
           "id": "water",
           "label": {
             "en": "Clean, still water",
-            "es": "Agua limpia y quieta"
+            "es": "Agua limpia y quieta",
+            "qu": "Ch'uya, mana kuyuq yaku"
           },
           "explain": {
             "en": "The dengue mosquito needs only a little clean water that does not move: a bucket, a vase, a tire or a bottle cap.",
-            "es": "Al zancudo del dengue le basta un poco de agua limpia que no se mueva: un balde, un florero, una llanta o la tapa de una botella."
+            "es": "Al zancudo del dengue le basta un poco de agua limpia que no se mueva: un balde, un florero, una llanta o la tapa de una botella.",
+            "qu": "Dengue ch'uspipaqqa pisi ch'uya, mana kuyuq yakulla aypan: huk balde, huk florero, huk llanta, huk botellaq tapanpas."
           },
           "x": 0.3182,
           "y": 0.8667
@@ -162,7 +188,8 @@
       ],
       "hint": {
         "en": "Tap the numbers. There are no wrong answers in this step.",
-        "es": "Toca los números. No hay respuestas malas en este paso."
+        "es": "Toca los números. No hay respuestas malas en este paso.",
+        "qu": "Yupaykunata llamiy. Kay thatkipiqa manan mana allin kutichiykuna kanchu."
       }
     },
     {
@@ -170,40 +197,47 @@
       "id": "when-it-bites",
       "instruction": {
         "en": "When does the dengue mosquito bite?",
-        "es": "¿Cuándo pica el zancudo del dengue?"
+        "es": "¿Cuándo pica el zancudo del dengue?",
+        "qu": "¿Hayk'aqtaq dengue ch'uspi kachun?"
       },
       "hint": {
         "en": "Unlike the mosquitoes that buzz at night, this one is active in daylight.",
-        "es": "A diferencia de los zancudos que zumban de noche, este está activo con luz de día."
+        "es": "A diferencia de los zancudos que zumban de noche, este está activo con luz de día.",
+        "qu": "Tutapi zumbaq ch'uspikunamanta hukniray, kayqa p'unchaw k'anchaypi kuyun."
       },
       "options": [
         {
           "id": "day",
           "label": {
             "en": "During the day, above all early morning and late afternoon",
-            "es": "De día, sobre todo al amanecer y al atardecer"
+            "es": "De día, sobre todo al amanecer y al atardecer",
+            "qu": "P'unchawpi, aswantaqa achikyaypi, ch'isiyaypi"
           }
         },
         {
           "id": "night",
           "label": {
             "en": "Only at night, while you sleep",
-            "es": "Solo de noche, mientras duermes"
+            "es": "Solo de noche, mientras duermes",
+            "qu": "Tutallapi, puñushaqtiyki"
           },
           "explain": {
             "en": "That is the common night mosquito. Aedes aegypti bites during the day, so a net at night is not enough.",
-            "es": "Ese es el zancudo común de la noche. El Aedes aegypti pica de día, así que un mosquitero en la noche no basta."
+            "es": "Ese es el zancudo común de la noche. El Aedes aegypti pica de día, así que un mosquitero en la noche no basta.",
+            "qu": "Chayqa tutapi ch'uspi. Aedes aegypti p'unchawpi kachun, chayrayku tutapi mosquiteroqa manan aypanchu."
           }
         },
         {
           "id": "rain",
           "label": {
             "en": "Only when it rains",
-            "es": "Solo cuando llueve"
+            "es": "Solo cuando llueve",
+            "qu": "Para chayamuqtinlla"
           },
           "explain": {
             "en": "Rain fills containers where it breeds, but it bites any day, with or without rain.",
-            "es": "La lluvia llena los recipientes donde se cría, pero pica cualquier día, llueva o no."
+            "es": "La lluvia llena los recipientes donde se cría, pero pica cualquier día, llueva o no.",
+            "qu": "Paraqa wawachakunan mankakunata hunt'achin, ichaqa mayqin p'unchawpas kachun, paraqtinpas mana paraqtinpas."
           }
         }
       ],
@@ -217,25 +251,29 @@
       "scene": "swipe",
       "instruction": {
         "en": "Breeding site or not? Swipe each card",
-        "es": "¿Criadero o no? Desliza cada tarjeta"
+        "es": "¿Criadero o no? Desliza cada tarjeta",
+        "qu": "¿Wawachakunan icha manachu? Sapa tarjetata suchuchiy"
       },
       "hint": {
         "en": "The mosquito needs very little clean still water. Covered, dry or upside down: no breeding site.",
-        "es": "Al zancudo le basta muy poca agua limpia y quieta. Tapado, seco o boca abajo: no es criadero."
+        "es": "Al zancudo le basta muy poca agua limpia y quieta. Tapado, seco o boca abajo: no es criadero.",
+        "qu": "Ch'uspipaqqa ancha pisi ch'uya, mana kuyuq yakulla aypan. Tapasqa, ch'aki, uyanpa churasqa: manan wawachakunanchu."
       },
       "targets": [
         {
           "id": "breeding",
           "label": {
             "en": "Breeding site",
-            "es": "Criadero"
+            "es": "Criadero",
+            "qu": "Wawachakunan"
           }
         },
         {
           "id": "safe",
           "label": {
             "en": "Not a breeding site",
-            "es": "No es criadero"
+            "es": "No es criadero",
+            "qu": "Manan wawachakunanchu"
           }
         }
       ],
@@ -244,77 +282,91 @@
           "id": "tire",
           "label": {
             "en": "An old tire with rain water",
-            "es": "Una llanta vieja con agua de lluvia"
+            "es": "Una llanta vieja con agua de lluvia",
+            "qu": "Para yakuyuq mawk'a llanta"
           },
           "explain": {
             "en": "Tires keep water for weeks: one of the most common breeding sites.",
-            "es": "Las llantas guardan agua por semanas: uno de los criaderos más comunes."
+            "es": "Las llantas guardan agua por semanas: uno de los criaderos más comunes.",
+            "qu": "Llantakunaqa semanakunantin yakuta waqaychanku: ch'uspiq wawachakunan aswan rikukuqkunamanta huknin."
           }
         },
         {
           "id": "vase-water",
           "label": {
             "en": "A vase with flowers in water",
-            "es": "Un florero con flores en agua"
+            "es": "Un florero con flores en agua",
+            "qu": "Yakupi t'ikayuq florero"
           },
           "explain": {
             "en": "Change it for damp sand, as the Ministry of Health recommends.",
-            "es": "Cámbialo por arena húmeda, como recomienda el MINSA."
+            "es": "Cámbialo por arena húmeda, como recomienda el MINSA.",
+            "qu": "Huqu arenawan tikray, MINSA nisqanman hina."
           }
         },
         {
           "id": "barrel-covered",
           "label": {
             "en": "A water barrel with its lid tight",
-            "es": "Un cilindro de agua bien tapado"
+            "es": "Un cilindro de agua bien tapado",
+            "qu": "Allin tapasqa yaku cilindro"
           },
           "explain": {
             "en": "Covered tightly, the mosquito cannot reach the water.",
-            "es": "Tapado herméticamente, el zancudo no llega al agua."
+            "es": "Tapado herméticamente, el zancudo no llega al agua.",
+            "qu": "Allinta wisq'asqa kaqtin, ch'uspi manan yakuman chayanchu."
           }
         },
         {
           "id": "pet-bowl",
           "label": {
             "en": "The dog's bowl with water from days ago",
-            "es": "El bebedero del perro con agua de hace días"
+            "es": "El bebedero del perro con agua de hace días",
+            "qu": "Allquq yaku ukyanan, ñawpa p'unchawkunamanta yakuyuq"
           },
           "explain": {
             "en": "Change it every day and rub its walls inside.",
-            "es": "Cambia el agua cada día y frota sus paredes por dentro."
+            "es": "Cambia el agua cada día y frota sus paredes por dentro.",
+            "qu": "Sapa p'unchaw yakuta tikray, ukhu pirqankunatataq qhaquy."
           }
         },
         {
           "id": "bucket-down",
           "label": {
             "en": "A bucket kept upside down",
-            "es": "Un balde guardado boca abajo"
+            "es": "Un balde guardado boca abajo",
+            "qu": "Uyanpa waqaychasqa balde"
           },
           "explain": {
             "en": "Upside down it cannot hold water.",
-            "es": "Boca abajo no puede juntar agua."
+            "es": "Boca abajo no puede juntar agua.",
+            "qu": "Uyanpa kaspaqa manan yakuta huñunmanchu."
           }
         },
         {
           "id": "gutter",
           "label": {
             "en": "A blocked roof gutter",
-            "es": "Una canaleta del techo atorada"
+            "es": "Una canaleta del techo atorada",
+            "qu": "Wasi qhatapi hark'asqa canaleta"
           },
           "explain": {
             "en": "Blocked gutters hold water out of sight.",
-            "es": "Las canaletas atoradas guardan agua donde nadie mira."
+            "es": "Las canaletas atoradas guardan agua donde nadie mira.",
+            "qu": "Hark'asqa canaletakunaqa yakuta waqaychanku mana pipas qhawasqanpi."
           }
         },
         {
           "id": "vase-sand",
           "label": {
             "en": "A vase with damp sand",
-            "es": "Un florero con arena húmeda"
+            "es": "Un florero con arena húmeda",
+            "qu": "Huqu arenayuq florero"
           },
           "explain": {
             "en": "Damp sand keeps flowers fresh with no standing water.",
-            "es": "La arena húmeda mantiene las flores sin agua estancada."
+            "es": "La arena húmeda mantiene las flores sin agua estancada.",
+            "qu": "Huqu arenaqa t'ikakunata kawsachin mana sayasqa yakuyuq."
           }
         }
       ],
@@ -333,11 +385,13 @@
       "id": "find-the-site",
       "instruction": {
         "en": "This family did almost everything right. One breeding site is left: tap it",
-        "es": "Esta familia hizo casi todo bien. Queda un criadero: tócalo"
+        "es": "Esta familia hizo casi todo bien. Queda un criadero: tócalo",
+        "qu": "Kay ayllu yaqa llapanta allinta ruwarqan. Huk wawachakunan qhipan: llamiy"
       },
       "hint": {
         "en": "Look under things, not only at the big containers.",
-        "es": "Mira debajo de las cosas, no solo los recipientes grandes."
+        "es": "Mira debajo de las cosas, no solo los recipientes grandes.",
+        "qu": "Imakunaq urayninta qhaway, manan hatun mankakunallatachu."
       },
       "zones": [
         {
@@ -348,7 +402,8 @@
           "bottom": 0.5929,
           "explain": {
             "en": "The tires are dry, stacked under a roof: well done.",
-            "es": "Las llantas están secas, apiladas bajo techo: bien hecho."
+            "es": "Las llantas están secas, apiladas bajo techo: bien hecho.",
+            "qu": "Llantakuna ch'akisqa, qhata ukhupi huñusqa: allinmi."
           }
         },
         {
@@ -359,7 +414,8 @@
           "bottom": 0.6089,
           "explain": {
             "en": "The barrel has its lid on tight.",
-            "es": "El cilindro está bien tapado."
+            "es": "El cilindro está bien tapado.",
+            "qu": "Cilindroqa allin tapasqa."
           }
         },
         {
@@ -370,7 +426,8 @@
           "bottom": 0.5321,
           "explain": {
             "en": "The buckets are upside down: they cannot hold water.",
-            "es": "Los baldes están boca abajo: no juntan agua."
+            "es": "Los baldes están boca abajo: no juntan agua.",
+            "qu": "Baldekuna uyanpa churasqa: manan yakuta huñunkuchu."
           }
         },
         {
@@ -381,7 +438,8 @@
           "bottom": 0.2607,
           "explain": {
             "en": "Wet clothes dry in the sun; they do not hold standing water.",
-            "es": "La ropa mojada se seca al sol; no junta agua estancada."
+            "es": "La ropa mojada se seca al sol; no junta agua estancada.",
+            "qu": "Huqu p'achaqa intipi ch'akin; manan sayasqa yakuta huñunchu."
           }
         },
         {
@@ -392,7 +450,8 @@
           "bottom": 0.7571,
           "explain": {
             "en": "The plant is fine. Look a little lower.",
-            "es": "La planta está bien. Mira un poco más abajo."
+            "es": "La planta está bien. Mira un poco más abajo.",
+            "qu": "Yurataqa allinmi. Aswan urayta qhaway."
           }
         },
         {
@@ -410,7 +469,8 @@
           "bottom": 0.9661,
           "explain": {
             "en": "A broom does not hold water.",
-            "es": "Una escoba no junta agua."
+            "es": "Una escoba no junta agua.",
+            "qu": "Pichanaqa manan yakuta huñunchu."
           }
         }
       ],
@@ -423,46 +483,53 @@
       "id": "clean-the-barrel",
       "instruction": {
         "en": "Put in order how to really clean the water barrel",
-        "es": "Ordena cómo se limpia de verdad el cilindro de agua"
+        "es": "Ordena cómo se limpia de verdad el cilindro de agua",
+        "qu": "Yaku cilindrota imaynatachus chiqaqpi pichanata ordenay"
       },
       "hint": {
         "en": "Emptying is not enough: the eggs stay stuck to the walls just above the water.",
-        "es": "Vaciar no basta: los huevos quedan pegados a las paredes, justo encima del agua."
+        "es": "Vaciar no basta: los huevos quedan pegados a las paredes, justo encima del agua.",
+        "qu": "Qhawanallaqa manan aypanchu: runtukuna pirqakunapi k'askasqa qhipanku, yakuq patallanpi."
       },
       "items": [
         {
           "id": "cover",
           "label": {
             "en": "Cover it tightly",
-            "es": "Taparlo herméticamente"
+            "es": "Taparlo herméticamente",
+            "qu": "Allinta wisq'ay"
           }
         },
         {
           "id": "scrub",
           "label": {
             "en": "Scrub the inside walls hard with a brush",
-            "es": "Escobillar con fuerza las paredes por dentro"
+            "es": "Escobillar con fuerza las paredes por dentro",
+            "qu": "Ukhu pirqakunata kallpawan escobillay"
           }
         },
         {
           "id": "empty",
           "label": {
             "en": "Empty it",
-            "es": "Vaciarlo"
+            "es": "Vaciarlo",
+            "qu": "Ch'usaqyachiy"
           }
         },
         {
           "id": "fill",
           "label": {
             "en": "Fill it with clean water",
-            "es": "Llenarlo con agua limpia"
+            "es": "Llenarlo con agua limpia",
+            "qu": "Ch'uya yakuwan hunt'achiy"
           }
         },
         {
           "id": "rinse",
           "label": {
             "en": "Rinse it",
-            "es": "Enjuagarlo"
+            "es": "Enjuagarlo",
+            "qu": "Yakuwan mayllay"
           }
         }
       ],
@@ -480,46 +547,53 @@
       "scene": "match",
       "instruction": {
         "en": "Match each thing at home with what you do with it",
-        "es": "Une cada cosa de la casa con lo que haces con ella"
+        "es": "Une cada cosa de la casa con lo que haces con ella",
+        "qu": "Wasipi sapa imata, chaywan ruwanaykiwan tinkiy"
       },
       "hint": {
         "en": "Covered, scrubbed, turned over or thrown away: no place left for the eggs.",
-        "es": "Tapado, escobillado, volteado o eliminado: ningún lugar para los huevos."
+        "es": "Tapado, escobillado, volteado o eliminado: ningún lugar para los huevos.",
+        "qu": "Tapasqa, escobillasqa, uyanpa churasqa, wikch'usqa: runtukunapaq manan maypas kanchu."
       },
       "pieces": [
         {
           "id": "drinking-barrel",
           "label": {
             "en": "Drinking water barrel",
-            "es": "Cilindro de agua para tomar"
+            "es": "Cilindro de agua para tomar",
+            "qu": "Ukyana yaku cilindro"
           }
         },
         {
           "id": "old-tire",
           "label": {
             "en": "Old tire you do not use",
-            "es": "Llanta vieja que no usas"
+            "es": "Llanta vieja que no usas",
+            "qu": "Mana llamk'achisqayki mawk'a llanta"
           }
         },
         {
           "id": "spare-bucket",
           "label": {
             "en": "Bucket you are not using",
-            "es": "Balde que no estás usando"
+            "es": "Balde que no estás usando",
+            "qu": "Mana llamk'achisqayki balde"
           }
         },
         {
           "id": "flower-vase",
           "label": {
             "en": "Flower vase",
-            "es": "Florero"
+            "es": "Florero",
+            "qu": "Florero"
           }
         },
         {
           "id": "dog-bowl",
           "label": {
             "en": "Pet's water bowl",
-            "es": "Bebedero de la mascota"
+            "es": "Bebedero de la mascota",
+            "qu": "Uywaq yaku ukyanan"
           }
         }
       ],
@@ -528,35 +602,40 @@
           "id": "scrub-cover",
           "label": {
             "en": "Scrub it and cover it tight",
-            "es": "Escobillar y tapar bien"
+            "es": "Escobillar y tapar bien",
+            "qu": "Escobillay, allintataq tapay"
           }
         },
         {
           "id": "throw-away",
           "label": {
             "en": "Throw it out or keep it under a roof",
-            "es": "Botarla o guardarla bajo techo"
+            "es": "Botarla o guardarla bajo techo",
+            "qu": "Wikch'uy icha qhata ukhupi waqaychay"
           }
         },
         {
           "id": "turn-over",
           "label": {
             "en": "Turn it upside down",
-            "es": "Ponerlo boca abajo"
+            "es": "Ponerlo boca abajo",
+            "qu": "Uyanpa churay"
           }
         },
         {
           "id": "use-sand",
           "label": {
             "en": "Fill it with damp sand",
-            "es": "Llenarlo con arena húmeda"
+            "es": "Llenarlo con arena húmeda",
+            "qu": "Huqu arenawan hunt'achiy"
           }
         },
         {
           "id": "change-daily",
           "label": {
             "en": "Change the water every day",
-            "es": "Cambiar el agua cada día"
+            "es": "Cambiar el agua cada día",
+            "qu": "Sapa p'unchaw yakuta tikray"
           }
         }
       ],
@@ -573,47 +652,55 @@
       "id": "warning-signs",
       "instruction": {
         "en": "Which are warning signs of dengue, a reason to go to the emergency room right away?",
-        "es": "¿Cuáles son signos de alarma del dengue, para ir de urgencia de inmediato?"
+        "es": "¿Cuáles son signos de alarma del dengue, para ir de urgencia de inmediato?",
+        "qu": "¿Mayqinkunataq dengueq alarma unanchankuna, chayllapi urgenciaman rinapaq?"
       },
       "hint": {
         "en": "Warning signs often come when the fever goes down. One is enough to go.",
-        "es": "Los signos de alarma suelen aparecer cuando baja la fiebre. Basta uno para ir."
+        "es": "Los signos de alarma suelen aparecer cuando baja la fiebre. Basta uno para ir.",
+        "qu": "Alarma unanchakunaqa rupha unquy urmaqtin rikhurinku. Hukllan aypan rinapaq."
       },
       "options": [
         {
           "id": "belly-pain",
           "label": {
             "en": "Strong belly pain that does not stop",
-            "es": "Dolor de barriga intenso y que no para"
+            "es": "Dolor de barriga intenso y que no para",
+            "qu": "Wiksa nanay, sinchi, mana thaniq"
           }
         },
         {
           "id": "bleeding",
           "label": {
             "en": "Bleeding gums or nose",
-            "es": "Sangrado de encías o de nariz"
+            "es": "Sangrado de encías o de nariz",
+            "qu": "Kiru aychamanta icha sinqamanta yawar lluqsiy"
           }
         },
         {
           "id": "sneezing",
           "label": {
             "en": "Sneezing and a runny nose",
-            "es": "Estornudos y nariz que gotea"
+            "es": "Estornudos y nariz que gotea",
+            "qu": "Hachhiy, sinqa ch'aqchuy"
           },
           "explain": {
             "en": "That sounds like a cold, not a dengue warning sign.",
-            "es": "Eso parece un resfrío, no un signo de alarma del dengue."
+            "es": "Eso parece un resfrío, no un signo de alarma del dengue.",
+            "qu": "Chayqa chiri unquy hina, manan dengueq alarma unanchanchu."
           }
         },
         {
           "id": "tired-after-sport",
           "label": {
             "en": "Feeling tired after playing football",
-            "es": "Cansancio después de jugar fulbito"
+            "es": "Cansancio después de jugar fulbito",
+            "qu": "Fulbito pukllasqa qhipata sayk'uy"
           },
           "explain": {
             "en": "Normal tiredness is not a warning sign; extreme drowsiness or weakness is.",
-            "es": "El cansancio normal no es signo de alarma; la somnolencia o el decaimiento extremo sí."
+            "es": "El cansancio normal no es signo de alarma; la somnolencia o el decaimiento extremo sí.",
+            "qu": "Sapa p'unchaw sayk'uyqa manan alarma unanchachu; ancha puñuy munay, ancha pisi kallpa kayqa arí."
           }
         }
       ],
@@ -628,40 +715,47 @@
       "critical": true,
       "instruction": {
         "en": "You have had a high fever and body aches since yesterday. What do you do?",
-        "es": "Tienes fiebre alta y dolor de cuerpo desde ayer. ¿Qué haces?"
+        "es": "Tienes fiebre alta y dolor de cuerpo desde ayer. ¿Qué haces?",
+        "qu": "Qayninpachamanta sinchi rupha unquyniyki, ukhu nanayniyki kan. ¿Imatataq ruwanki?"
       },
       "hint": {
         "en": "With dengue, some common pain medicines can make you bleed.",
-        "es": "Con dengue, algunas medicinas comunes para el dolor pueden hacerte sangrar."
+        "es": "Con dengue, algunas medicinas comunes para el dolor pueden hacerte sangrar.",
+        "qu": "Dengueyuq kaspaqa, wakin nanaypaq hampikuna yawarta lluqsichisunkiman."
       },
       "options": [
         {
           "id": "go-health-centre",
           "label": {
             "en": "Go to the health centre and take no medicine on my own",
-            "es": "Voy al establecimiento de salud y no me automedico"
+            "es": "Voy al establecimiento de salud y no me automedico",
+            "qu": "Hampina wasiman rini, manataq kikiylla hampikunichu"
           }
         },
         {
           "id": "ibuprofen",
           "label": {
             "en": "Take ibuprofen or aspirin for the fever",
-            "es": "Tomo ibuprofeno o aspirina para la fiebre"
+            "es": "Tomo ibuprofeno o aspirina para la fiebre",
+            "qu": "Rupha unquypaq ibuprofenota icha aspirinata ukyani"
           },
           "explain": {
             "en": "Aspirin, ibuprofen, naproxen and diclofenac raise the risk of bleeding in dengue. Only a doctor decides what to take.",
-            "es": "La aspirina, el ibuprofeno, el naproxeno y el diclofenaco aumentan el riesgo de sangrado en el dengue. Solo un médico decide qué tomar."
+            "es": "La aspirina, el ibuprofeno, el naproxeno y el diclofenaco aumentan el riesgo de sangrado en el dengue. Solo un médico decide qué tomar.",
+            "qu": "Aspirina, ibuprofeno, naproxeno, diclofenacopas denguepi yawar lluqsiyta yapanku. Hampikamayuqllan nin imatachus ukyanata."
           }
         },
         {
           "id": "wait",
           "label": {
             "en": "Wait until the fever goes down and carry on as usual",
-            "es": "Espero a que baje la fiebre y sigo como siempre"
+            "es": "Espero a que baje la fiebre y sigo como siempre",
+            "qu": "Rupha unquy urmananta suyani, hinaspa kaqllata purini"
           },
           "explain": {
             "en": "Warning signs often appear just when the fever goes down. Get checked.",
-            "es": "Los signos de alarma suelen aparecer justo cuando baja la fiebre. Hazte ver."
+            "es": "Los signos de alarma suelen aparecer justo cuando baja la fiebre. Hazte ver.",
+            "qu": "Alarma unanchakunaqa rupha unquy urmaqtinpuni rikhurinku. Qhawachikuy."
           }
         }
       ],
@@ -674,46 +768,53 @@
       "id": "ten-minutes",
       "instruction": {
         "en": "Your 10 minutes against dengue, once a week at home",
-        "es": "Tus 10 minutos contra el dengue, una vez por semana en casa"
+        "es": "Tus 10 minutos contra el dengue, una vez por semana en casa",
+        "qu": "Dengue contra 10 minutuyki, sapa semana wasiykipi"
       },
       "hint": {
         "en": "Do it with your family; call 113 (free, 24 hours) if you have questions.",
-        "es": "Hazlo con tu familia; si tienes dudas, llama al 113 (gratis, las 24 horas)."
+        "es": "Hazlo con tu familia; si tienes dudas, llama al 113 (gratis, las 24 horas).",
+        "qu": "Aylluykiwan ruway; iskayrayaspaqa 113man waqyay (mana qullqiyuq, 24 horas)."
       },
       "items": [
         {
           "id": "walk",
           "label": {
             "en": "Walk around the patio and the roof looking for water",
-            "es": "Recorrer el patio y el techo buscando agua"
+            "es": "Recorrer el patio y el techo buscando agua",
+            "qu": "Kanchata, wasi qhatata puriy yakuta maskhaspa"
           }
         },
         {
           "id": "scrub",
           "label": {
             "en": "Scrub and cover the water containers",
-            "es": "Escobillar y tapar los recipientes de agua"
+            "es": "Escobillar y tapar los recipientes de agua",
+            "qu": "Yaku mankakunata escobillay, tapaypas"
           }
         },
         {
           "id": "turn",
           "label": {
             "en": "Turn over or throw away what collects water",
-            "es": "Voltear o eliminar lo que junta agua"
+            "es": "Voltear o eliminar lo que junta agua",
+            "qu": "Yakuta huñuqkunata tikray icha wikch'uy"
           }
         },
         {
           "id": "plates",
           "label": {
             "en": "Clean the plates under the pots",
-            "es": "Limpiar los platos de las macetas"
+            "es": "Limpiar los platos de las macetas",
+            "qu": "Macetaq platonkunata pichay"
           }
         },
         {
           "id": "tell",
           "label": {
             "en": "Tell your family what you learned",
-            "es": "Contarle a tu familia lo que aprendiste"
+            "es": "Contarle a tu familia lo que aprendiste",
+            "qu": "Yachasqaykita aylluykiman willay"
           }
         }
       ]

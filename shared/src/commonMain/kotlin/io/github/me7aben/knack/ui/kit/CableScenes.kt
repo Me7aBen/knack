@@ -67,7 +67,7 @@ internal fun DrawScope.drawTrimScene(
         jacketHeight,
         CornerRadius(thickness),
     )
-    T568B.colors.forEachIndexed { i, color ->
+    for ((i, color) in T568B.colors.withIndex()) {
         val y = g.subjectTop + thickness * WIRE_GAP * (i + 0.5f)
         val end = g.xOf(maxValue + UntrimmedExtra[i])
         val cut = g.cutX.coerceIn(g.zeroX, end)

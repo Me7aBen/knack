@@ -74,12 +74,12 @@ import io.github.me7aben.knack.ui.system.ProgressScreen
 import io.github.me7aben.knack.ui.system.ProvideAppLanguage
 import io.github.me7aben.knack.ui.system.SettingsScreen
 import io.github.me7aben.knack.ui.system.StoredSettings
+import io.github.me7aben.knack.ui.system.countString
 import io.github.me7aben.knack.ui.system.rememberReminderScheduler
 import io.github.me7aben.knack.ui.theme.BenchNavBar
 import io.github.me7aben.knack.ui.theme.KnackTheme
 import io.github.me7aben.knack.ui.theme.NavItem
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 private enum class Tab { Practice, Progress, Settings }
@@ -395,8 +395,8 @@ private fun StreakNote.text(days: Int): String =
     when (this) {
         StreakNote.Start -> stringResource(Res.string.buddy_streak_start)
         StreakNote.Restart -> stringResource(Res.string.buddy_streak_restart)
-        StreakNote.KeepItAlive -> pluralStringResource(Res.plurals.buddy_streak_keep, days, days)
-        StreakNote.DoneToday -> pluralStringResource(Res.plurals.buddy_streak_done, days, days)
+        StreakNote.KeepItAlive -> countString(Res.plurals.buddy_streak_keep, days, days)
+        StreakNote.DoneToday -> countString(Res.plurals.buddy_streak_done, days, days)
     }
 
 /** Settings, with Sound bound to the persisted mute of the feedback layer. */

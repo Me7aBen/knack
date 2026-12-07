@@ -43,14 +43,14 @@ class BuddyTest {
                     Triple("Party", BuddyState(Mood.Celebrating), null),
                     Triple("Sad", BuddyState(Mood.Worried, alarmed = true), null),
                     Triple("Worried", BuddyState(Mood.Worried), BellyGlyph.Sign("\u22122")),
-                    Triple("Focus", BuddyState().focus(true), null),
+                    Triple("Focus", BuddyState().focus(on = true), null),
                     Triple("Hint", BuddyState(Mood.Hinting), BellyGlyph.Sign("?")),
                 )
             setContent {
                 KnackTheme {
                     CuttingMat {
                         Row(Modifier.padding(24.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                            faces.forEach { (name, state, belly) ->
+                            for ((name, state, belly) in faces) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     BenchBuddy(state, Modifier.size(width = 170.dp, height = 165.dp), belly = belly)
                                     Text(name, style = MaterialTheme.typography.titleMedium)

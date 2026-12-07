@@ -130,10 +130,10 @@ class SafeHomePainter : Painter() {
         outlined(Wood, ShelfBox)
         val boards = 4
         val step = ShelfBox.height / boards
-        for (b in 0 until boards) {
+        for (b in 0..<boards) {
             val floor = ShelfBox.top + step * (b + 1)
             drawLine(SceneInk.Ink, Offset(ShelfBox.left, floor), Offset(ShelfBox.right, floor), THIN)
-            for (k in 0 until 4) {
+            for (k in 0..<4) {
                 val x = ShelfBox.left + 6f + k * 11f
                 val tall = step - 10f - (k % 2) * 6f
                 drawRect(Books[(b + k) % Books.size], Offset(x, floor - tall), Size(9f, tall))

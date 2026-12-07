@@ -129,14 +129,14 @@ fun Rj45PlugScene(
             translate(offset.x, offset.y)
             scale(scale, scale, pivot = Offset.Zero)
         }) {
-            slots.forEachIndexed { i, id ->
+            for ((i, id) in slots.withIndex()) {
                 val wire = id?.let(byId::get)
                 if (wire != null && id != dragged?.wire) drawWire(G.slotEntry(i), wire, lifted = false, seated = true)
             }
             val look = PlugLook(slots, byId, dragged?.wire, slotMarks, checked, highlightSlot, shakeX.value, correct)
             drawPlug(look, text, glowEmpty = active != null, selectedWire = touch.selected)
             ghost?.let { (wire, slot) -> byId[wire]?.let { drawSlotGhost(slot, it) } }
-            looseTips.forEach { (id, tip) ->
+            for ((id, tip) in looseTips) {
                 byId[id]?.let { drawWire(tip, it, lifted = false, seated = false, selected = id == touch.selected) }
             }
             dragged?.let { d ->
@@ -294,7 +294,7 @@ private fun placeActions(
     onChange: (List<String?>) -> Unit,
 ): List<CustomAccessibilityAction> {
     val next = wires.firstOrNull { it.id !in slots } ?: return emptyList()
-    return (0 until G.SLOTS).map { slot ->
+    return (0..<G.SLOTS).map { slot ->
         CustomAccessibilityAction(stringResource(Res.string.plug_place, next.label, slot + 1)) {
             onChange(G.place(slots, next.id, slot))
             true

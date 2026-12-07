@@ -123,7 +123,7 @@ class BreadboardFlowTest {
         val board = onNodeWithTag("trace-board").getBoundsInRoot()
         val legend = onNodeWithTag("trace-legend").getBoundsInRoot()
         assertTrue(board.bottom <= legend.top, "the legend sits on the board")
-        TRACE.forEachIndexed { i, stop ->
+        for ((i, stop) in TRACE.withIndex()) {
             onNodeWithTag("trace-board").performTouchInput { click(onBoard(stop)) }
             waitForIdle()
             if (i == 1) save(halfway)

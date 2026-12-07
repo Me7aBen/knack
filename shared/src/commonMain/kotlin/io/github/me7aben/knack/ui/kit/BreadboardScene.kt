@@ -236,13 +236,13 @@ private fun DrawScope.drawBuild(
     drawSupply(on = false, text = text)
     look.active?.let { drawValidHoles(M.validHoles(PartKind.of(it), spans)) }
     val carried = look.drag?.first?.piece
-    look.placement.forEach { (piece, target) ->
+    for ((piece, target) in look.placement) {
         val span = B.Spans[target]
         if (span != null && piece != carried) drawPart(piece, span, PartLook(mark = look.marks[piece] ?: Mark.None))
     }
-    look.pulse.forEach { (span, label) -> drawPulse(span, label, look.phase, text) }
+    for ((span, label) in look.pulse) drawPulse(span, label, look.phase, text)
     look.ghost?.let { (piece, span) -> drawGhost(piece, span) }
     drawTray(look.trayCount, look.selectedSlot, look.nextSlot)
-    look.waiting.forEach { (piece, index) -> drawLoosePart(piece, B.traySlot(index), lifted = false) }
+    for ((piece, index) in look.waiting) drawLoosePart(piece, B.traySlot(index), lifted = false)
     look.drag?.let { (d, lifted) -> drawLifted(d.piece, d.touch, lifted) }
 }

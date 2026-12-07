@@ -85,7 +85,7 @@ fun <T> BenchSegmented(
     val bench = KnackTheme.bench
     val shape = RoundedCornerShape(12.dp)
     Row(modifier.clip(shape).border(InkWidth, bench.ink, shape).padding(InkWidth)) {
-        options.forEach { (value, label) ->
+        for ((value, label) in options) {
             val on = value == selected
             Box(
                 Modifier
@@ -134,7 +134,7 @@ fun <T> BenchNavBar(
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            items.forEach { item ->
+            for (item in items) {
                 val on = item.key == selected
                 Box(
                     Modifier

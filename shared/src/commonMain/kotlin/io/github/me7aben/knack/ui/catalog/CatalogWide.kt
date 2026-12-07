@@ -98,7 +98,7 @@ internal fun WideCatalog(
         ) {
             notice?.let { item(span = { GridItemSpan(maxLineSpan) }) { it() } }
             if (kits.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { EmptyCatalog() }
-            sections.forEachIndexed { index, section ->
+            for ((index, section) in sections.withIndex()) {
                 item(key = section.tag, span = { GridItemSpan(maxLineSpan) }) {
                     // The first title is level with the top bar of the welcome pane.
                     val top = if (index == 0) Bench.Gutter + 14.dp else 12.dp

@@ -34,7 +34,7 @@ internal fun DrawScope.drawConnectorArt(bench: BenchColors) {
             Color(0xFFC99A6B),
             Color(0xFF7A4A21),
         )
-    wires.forEachIndexed { i, color ->
+    for ((i, color) in wires.withIndex()) {
         val x = left + pin * (1.5f + i)
         drawRect(bench.contact, Offset(x - pin * 0.35f, top + h * 0.08f), Size(pin * 0.7f, h * 0.22f))
         drawRect(color, Offset(x - pin * 0.3f, top + h * 0.34f), Size(pin * 0.6f, h * 0.6f))
@@ -68,8 +68,8 @@ internal fun DrawScope.drawBreadboardArt(bench: BenchColors) {
         ink,
     )
     val dot = w / 40
-    for (row in 0 until 4) {
-        for (col in 0 until 9) {
+    for (row in 0..<4) {
+        for (col in 0..<9) {
             drawCircle(
                 Color(0xFF2B3035),
                 dot,
@@ -160,7 +160,7 @@ internal fun DrawScope.drawSolarArt(bench: BenchColors) {
     drawCircle(Color(0xFFF2B33D), size.height * 0.15f, sun)
     drawCircle(bench.ink, size.height * 0.15f, sun, style = Stroke(ink * 0.8f))
     drawRoundRect(Color(0xFF2E4C8C), Offset(left, top), Size(w, h), CornerRadius(4.dp.toPx()))
-    for (i in 1 until 4) {
+    for (i in 1..<4) {
         val x = left + w * i / 4
         drawLine(Color(0xFF8FB2EE), Offset(x, top), Offset(x, top + h), ink * 0.5f)
     }
@@ -175,7 +175,7 @@ internal fun DrawScope.drawWheelArt(bench: BenchColors) {
     val hub = Offset(center.x, size.height / 2)
     drawCircle(Color(0xFF2B3035), r, hub)
     drawCircle(Color(0xFFE8EEF0), r * 0.78f, hub)
-    for (i in 0 until 8) {
+    for (i in 0..<8) {
         val a = i * kotlin.math.PI.toFloat() / 4
         drawLine(Color(0xFF8A95B3), hub, hub + Offset(kotlin.math.cos(a), kotlin.math.sin(a)) * (r * 0.78f), ink * 0.4f)
     }
@@ -193,7 +193,7 @@ internal fun DrawScope.drawMosquitoArt(bench: BenchColors) {
     val black = Color(0xFF202326)
     // Legs first, so the body sits on them: long, thin, with white rings.
     val legs = listOf(-0.42f to 0.42f, -0.12f to 0.46f, 0.18f to 0.44f)
-    legs.forEach { (dx, dy) ->
+    for ((dx, dy) in legs) {
         val knee = body + Offset(dx * s * 0.55f, -s * 0.12f)
         val foot = body + Offset(dx * s, dy * s)
         drawLine(black, body, knee, ink * 0.8f)
@@ -217,7 +217,7 @@ internal fun DrawScope.drawMosquitoArt(bench: BenchColors) {
         Color.White,
         200f,
         140f,
-        false,
+        useCenter = false,
         body - Offset(s * 0.08f, s * 0.08f),
         Size(s * 0.16f, s * 0.16f),
         style =
@@ -259,7 +259,7 @@ internal fun DrawScope.drawBackpackArt(bench: BenchColors) {
         bench.ink,
         180f,
         180f,
-        false,
+        useCenter = false,
         Offset(center.x - w * 0.22f, top - h * 0.1f),
         Size(w * 0.44f, h * 0.24f),
         style = Stroke(ink),
@@ -316,12 +316,12 @@ internal fun DrawScope.drawScamPhoneArt(bench: BenchColors) {
 }
 
 /** A tiny QR-like square: the sign for "scan or type the teacher's code". */
-internal fun DrawScope.drawQrGlyph(color: Color) {
+internal fun DrawScope.drawQRGlyph(color: Color) {
     val s = size.minDimension
     val cell = s / 7
     val stroke = Stroke(cell * 0.9f)
-    listOf(Offset(0f, 0f), Offset(cell * 4, 0f), Offset(0f, cell * 4)).forEach {
-        drawRect(color, it + Offset(cell * 0.45f, cell * 0.45f), Size(cell * 2.1f, cell * 2.1f), style = stroke)
+    for (corner in listOf(Offset(0f, 0f), Offset(cell * 4, 0f), Offset(0f, cell * 4))) {
+        drawRect(color, corner + Offset(cell * 0.45f, cell * 0.45f), Size(cell * 2.1f, cell * 2.1f), style = stroke)
     }
     drawRect(color, Offset(cell * 4.5f, cell * 4.5f), Size(cell * 2, cell * 2))
 }

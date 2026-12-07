@@ -23,15 +23,19 @@ class JoinLinkTest {
 
     @Test
     fun brokenLinksAreNull() {
-        listOf(
-            "https://live?host=h&port=1&room=0427",
-            "knack://live?host=h&port=1",
-            "knack://live?host=h&port=0&room=0427",
-            "knack://live?host=h&port=70000&room=0427",
-            "knack://live?host=a b&port=1&room=0427",
-            "knack://live?host=h&port=x&room=0427",
-            "knack://live?host=h%2&port=1&room=0427",
-        ).forEach { assertNull(JoinLink.parse(it), it) }
+        val broken =
+            listOf(
+                "https://live?host=h&port=1&room=0427",
+                "knack://live?host=h&port=1",
+                "knack://live?host=h&port=0&room=0427",
+                "knack://live?host=h&port=70000&room=0427",
+                "knack://live?host=a b&port=1&room=0427",
+                "knack://live?host=h&port=x&room=0427",
+                "knack://live?host=h%2&port=1&room=0427",
+            )
+        for (link in broken) {
+            assertNull(JoinLink.parse(link), link)
+        }
     }
 
     @Test

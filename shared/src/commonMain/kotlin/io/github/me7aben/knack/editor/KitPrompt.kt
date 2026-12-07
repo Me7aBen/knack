@@ -88,7 +88,7 @@ object KitPrompt {
             appendLine("- Before a practice the student turns a 3D model and taps marked points to learn")
             appendLine("  what each one is. Add \"intro\" next to \"steps\" only if the material is about one")
             appendLine("  of these models; otherwise leave it out.")
-            IntroModels.hotspots.forEach { (model, ids) ->
+            for ((model, ids) in IntroModels.hotspots) {
                 appendLine("- Model \"$model\": point ids ${ids.joinToString { "\"$it\"" }}.")
             }
             val range = IntroModels.hotspotCount

@@ -33,12 +33,16 @@ class DengueKitTest {
             assertEquals(setOf("saucer"), step.correctZoneIds)
             assertEquals(PatioZones.map { it.id }, step.zones.map { it.id })
             step.zones.zip(PatioZones).forEach { (zone, drawn) ->
-                listOf(
-                    zone.left to drawn.left,
-                    zone.top to drawn.top,
-                    zone.right to drawn.right,
-                    zone.bottom to drawn.bottom,
-                ).forEach { (a, b) -> assertTrue(abs(a - b) < 1e-3f, "${zone.id}: $a vs $b") }
+                val edges =
+                    listOf(
+                        zone.left to drawn.left,
+                        zone.top to drawn.top,
+                        zone.right to drawn.right,
+                        zone.bottom to drawn.bottom,
+                    )
+                for ((a, b) in edges) {
+                    assertTrue(abs(a - b) < 1e-3f, "${zone.id}: $a vs $b")
+                }
             }
         }
 }

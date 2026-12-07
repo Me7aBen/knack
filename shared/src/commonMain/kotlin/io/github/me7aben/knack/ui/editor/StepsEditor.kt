@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import io.github.me7aben.knack.editor.KitEdits
 import io.github.me7aben.knack.editor.NewStep
 import io.github.me7aben.knack.editor.StepEdits
+import io.github.me7aben.knack.model.Choice
 import io.github.me7aben.knack.model.Procedure
 import io.github.me7aben.knack.model.Scenes
 import io.github.me7aben.knack.model.Step
@@ -108,7 +109,7 @@ internal fun StepsEditor(
             focused = focused == INTRO_FOCUS,
             modifier = introFocus.clickable { onFocus(INTRO_FOCUS) },
         )
-        procedure.steps.forEachIndexed { index, step ->
+        for ((index, step) in procedure.steps.withIndex()) {
             StepCard(
                 step = step,
                 number = index + 1,
@@ -218,46 +219,9 @@ private fun StepDetails(
     language: String,
     onStepChange: (Step) -> Unit,
 ) {
-    val bench = KnackTheme.bench
     val items = StepEdits.items(step)
     when {
-        items != null -> {
-            SectionLabel(
-                stringResource(
-                    if (step is Step.Order) Res.string.editor_items_order else Res.string.editor_items_check,
-                ),
-                Modifier.padding(top = 4.dp),
-            )
-            items.forEachIndexed { i, item ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        if (step is Step.Order) "${i + 1}." else "☐",
-                        style = KnackTheme.type.bodyBold,
-                        color = bench.onPaperMuted,
-                    )
-                    EditorField(
-                        item.label.forLanguage(language),
-                        { onStepChange(StepEdits.setItemLabel(step, i, language, it)) },
-                        stringResource(Res.string.editor_item, i + 1),
-                        Modifier.weight(1f).testTag("editor-step-$number-item-${i + 1}"),
-                    )
-                    MoveButtons(i, items.size, { by -> onStepChange(StepEdits.moveItem(step, i, by)) }, {
-                        onStepChange(StepEdits.removeItem(step, i))
-                    })
-                }
-            }
-            val newItem = stringResource(Res.string.editor_new_item)
-            BenchOutlinedButton(
-                stringResource(Res.string.editor_add_item),
-                { onStepChange(StepEdits.addItem(step, newItem)) },
-                Modifier.testTag("editor-step-$number-add-item"),
-                color = bench.ink,
-                textColor = bench.onPaper,
-            )
-        }
+        items != null -> ItemFields(step, items, number, language, onStepChange)
         step is Step.Choose -> ChooseFields(step, number, language, onStepChange)
         step is Step.DragToTarget && step.scene == Scenes.SWIPE -> SwipeFields(step, number, language, onStepChange)
         step is Step.DragToTarget && step.scene == Scenes.MATCH -> MatchFields(step, number, language, onStepChange)
@@ -265,6 +229,53 @@ private fun StepDetails(
         step is Step.Hold && step.scene == null -> Note(stringResource(Res.string.editor_hold_note))
         else -> Note(stringResource(Res.string.editor_drawn_note))
     }
+}
+
+/** The ordered or checked items of [step], one editable row each, and a button to add one. */
+@Composable
+private fun ItemFields(
+    step: Step,
+    items: List<Choice>,
+    number: Int,
+    language: String,
+    onStepChange: (Step) -> Unit,
+) {
+    val bench = KnackTheme.bench
+    SectionLabel(
+        stringResource(
+            if (step is Step.Order) Res.string.editor_items_order else Res.string.editor_items_check,
+        ),
+        Modifier.padding(top = 4.dp),
+    )
+    for ((i, item) in items.withIndex()) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                if (step is Step.Order) "${i + 1}." else "☐",
+                style = KnackTheme.type.bodyBold,
+                color = bench.onPaperMuted,
+            )
+            EditorField(
+                item.label.forLanguage(language),
+                { onStepChange(StepEdits.setItemLabel(step, i, language, it)) },
+                stringResource(Res.string.editor_item, i + 1),
+                Modifier.weight(1f).testTag("editor-step-$number-item-${i + 1}"),
+            )
+            MoveButtons(i, items.size, { by -> onStepChange(StepEdits.moveItem(step, i, by)) }, {
+                onStepChange(StepEdits.removeItem(step, i))
+            })
+        }
+    }
+    val newItem = stringResource(Res.string.editor_new_item)
+    BenchOutlinedButton(
+        stringResource(Res.string.editor_add_item),
+        { onStepChange(StepEdits.addItem(step, newItem)) },
+        Modifier.testTag("editor-step-$number-add-item"),
+        color = bench.ink,
+        textColor = bench.onPaper,
+    )
 }
 
 @Composable
@@ -343,9 +354,9 @@ private fun AddStepRow(
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 16.dp)) {
         SectionLabel(stringResource(Res.string.editor_add_step))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            NewStep.entries.forEach { kind ->
+            for (kind in NewStep.entries) {
                 BenchOutlinedButton(
-                    "+ " + newStepLabel(kind),
+                    "+ ${newStepLabel(kind)}",
                     { onChange(KitEdits.addStep(procedure, kind, newStep, newItem, left, right)) },
                     Modifier.testTag("editor-add-${kind.name.lowercase()}"),
                 )

@@ -9,9 +9,9 @@ class ToneSynthTest {
     private fun ByteArray.ascii(
         from: Int,
         length: Int,
-    ) = (from until from + length).map { this[it].toInt().toChar() }.joinToString("")
+    ) = (from..<from + length).map { this[it].toInt().toChar() }.joinToString("")
 
-    private fun ByteArray.int32(at: Int) = (0 until 4).sumOf { (this[at + it].toInt() and 0xFF) shl (8 * it) }
+    private fun ByteArray.int32(at: Int) = (0..<4).sumOf { (this[at + it].toInt() and 0xFF) shl (8 * it) }
 
     @Test
     fun samplesLastAsLongAsTheTonesAndGaps() {
@@ -44,7 +44,7 @@ class ToneSynthTest {
 
     @Test
     fun everyEventHasAShortSound() {
-        FeedbackEvent.entries.forEach { event ->
+        for (event in FeedbackEvent.entries) {
             val millis = ToneSynth.samples(event.tones).size * 1000 / ToneSynth.SAMPLE_RATE
             val allowed = if (event.isOngoing) 5..60 else 50..700
             assertTrue(millis in allowed, "$event lasts $millis ms")

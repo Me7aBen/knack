@@ -49,17 +49,26 @@ private class ScheduledReminder(
         time: ReminderTime,
         note: ReminderNote,
     ) {
-        store.putBoolean(ON_KEY, true)
+        store.putBoolean(ON_KEY, value = true)
         store.putInt(TIME_KEY, time.minuteOfDay)
         store.putString(TITLE_KEY, note.title)
         store.putString(BODY_KEY, note.body)
         store.putString(CHANNEL_KEY, note.channel)
     }
 
-    fun clear() = store.putBoolean(ON_KEY, false)
+    fun clear() = store.putBoolean(ON_KEY, value = false)
 
     private val time: ReminderTime?
-        get() = if (store.getBoolean(ON_KEY, false)) ReminderTime.ofMinuteOfDay(store.getInt(TIME_KEY, -1)) else null
+        get() =
+            if (store.getBoolean(
+                    ON_KEY,
+                    default = false,
+                )
+            ) {
+                ReminderTime.ofMinuteOfDay(store.getInt(TIME_KEY, -1))
+            } else {
+                null
+            }
 
     /** Sets the alarm for the next time the reminder is due, if it is on. */
     fun setNextAlarm() {

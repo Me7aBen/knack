@@ -12,7 +12,8 @@ class StreakNoteTest {
 
     private fun daysAgo(days: Int) = today.copy(epochMillis = today.epochMillis - days * dayMillis)
 
-    private fun attempt(at: LocalStamp) = Attempt(0, "rj45-t568b", Mode.Practice, at, true, true, 100, 0)
+    private fun attempt(at: LocalStamp) =
+        Attempt(0, "rj45-t568b", Mode.Practice, at, completed = true, passed = true, percent = 100, criticalErrors = 0)
 
     private fun noteFor(vararg daysAgo: Int): StreakNote {
         val attempts = daysAgo.map { attempt(daysAgo(it)) }

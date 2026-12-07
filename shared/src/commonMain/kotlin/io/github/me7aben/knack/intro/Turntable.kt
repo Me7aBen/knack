@@ -51,7 +51,7 @@ class Turntable(
         hotspot: String,
         from: Int,
     ): Int? {
-        val showing = (0 until size).filter { spot(it, hotspot) != null }
+        val showing = (0..<size).filter { spot(it, hotspot) != null }
         if (showing.isEmpty()) return null
         val depth = showing.associateWith { frame -> depthInside(frame) { spot(it, hotspot) != null } }
         val deepest = depth.values.max()

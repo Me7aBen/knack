@@ -136,7 +136,9 @@ private fun Tray(
             modifier = Modifier.padding(8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) { pieces.forEach { chip(it, ChipStyle.Inline) } }
+        ) {
+            for (piece in pieces) chip(piece, ChipStyle.Inline)
+        }
     }
 }
 
@@ -148,11 +150,11 @@ private fun Bins(
     chip: @Composable (DragPiece, ChipStyle) -> Unit,
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        targets.forEach { target ->
+        for (target in targets) {
             DropArea(target.id, state, Modifier.weight(1f).heightIn(min = 140.dp)) {
                 Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(target.label, style = KnackTheme.type.bodyBold, maxLines = 1)
-                    byTarget[target.id].orEmpty().forEach { chip(it, ChipStyle.Wrapped) }
+                    for (piece in byTarget[target.id].orEmpty()) chip(piece, ChipStyle.Wrapped)
                 }
             }
         }
@@ -176,8 +178,8 @@ private fun ImageTargets(
             modifier = Modifier.matchParentSize(),
         )
         val density = LocalDensity.current
-        targets.forEach { target ->
-            val zone = target.zone ?: return@forEach
+        for (target in targets) {
+            val zone = target.zone ?: continue
             val rect = zone.toRect(with(density) { Size(maxWidth.toPx(), maxHeight.toPx()) })
             val placed = byTarget[target.id].orEmpty()
             DropArea(
@@ -199,7 +201,7 @@ private fun ImageTargets(
                             modifier = Modifier.alpha(EMPTY_LABEL_ALPHA),
                         )
                     } else {
-                        placed.forEach { chip(it, ChipStyle.Compact) }
+                        for (piece in placed) chip(piece, ChipStyle.Compact)
                     }
                 }
             }

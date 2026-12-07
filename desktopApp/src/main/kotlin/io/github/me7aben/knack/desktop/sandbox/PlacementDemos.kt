@@ -156,7 +156,7 @@ private class BoardPainter(
             rects.zipWithNext().forEach { (a, b) ->
                 drawLine(Copper, Offset(a.right, a.center.y), Offset(b.left, b.center.y), TRACE_WIDTH)
             }
-            rects.forEach { r ->
+            for (r in rects) {
                 drawRect(Silkscreen, r.topLeft, r.size, style = Stroke(SILK_STROKE))
                 drawCircle(Copper, PAD_RADIUS, Offset(r.left, r.center.y))
                 drawCircle(Copper, PAD_RADIUS, Offset(r.right, r.center.y))

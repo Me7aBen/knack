@@ -27,7 +27,7 @@ private class JvmSoundPlayer(
         }.getOrNull()
 
     override fun release() {
-        clips.values.forEach { it?.close() }
+        for (clip in clips.values) clip?.close()
         clips.clear()
     }
 }

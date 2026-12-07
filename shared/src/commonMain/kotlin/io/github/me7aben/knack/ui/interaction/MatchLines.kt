@@ -126,9 +126,9 @@ fun MatchLines(
                                 board,
                                 pairs[item.id],
                                 right,
-                                selected == item.id,
-                                marks[item.id] ?: Mark.None,
-                                enabled,
+                                selected = selected == item.id,
+                                mark = marks[item.id] ?: Mark.None,
+                                enabled = enabled,
                                 onTap = { selected = if (selected == item.id) null else item.id },
                                 onDragTo = { target -> join(item.id, target) },
                                 snap = snap,
@@ -139,11 +139,10 @@ fun MatchLines(
                     Box(Modifier.weight(1f).fillMaxHeight()) {
                         right.getOrNull(row)?.let { item ->
                             val owner = pairs.entries.firstOrNull { it.value == item.id }?.key
-                            RightItem(item, board, board.drag?.hovered == item.id, selected != null, enabled) {
-                                when (val from = selected) {
-                                    null -> selected = owner
-                                    else -> join(from, item.id)
-                                }
+                            val hovered = board.drag?.hovered == item.id
+                            RightItem(item, board, hovered, armed = selected != null, enabled = enabled) {
+                                val from = selected
+                                if (from == null) selected = owner else join(from, item.id)
                             }
                         }
                     }

@@ -28,6 +28,7 @@ import java.util.Locale
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
@@ -115,9 +116,9 @@ class QuestionFlowTest {
     private fun inBothLanguages(block: () -> Unit) {
         val default = Locale.getDefault()
         try {
-            listOf("en", "es").forEach {
-                language = it
-                Locale.setDefault(Locale.forLanguageTag(it))
+            for (code in listOf("en", "es")) {
+                language = code
+                Locale.setDefault(Locale.forLanguageTag(code))
                 block()
             }
         } finally {
@@ -219,8 +220,7 @@ class QuestionFlowTest {
             next()
             onNodeWithTag("step-swipe").assertExists()
             assertEquals(1, session.state.results.size)
-            assertEquals(
-                false,
+            assertFalse(
                 session.state.results
                     .single()
                     .passed,

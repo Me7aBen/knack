@@ -177,14 +177,30 @@ private fun DrawScope.drawDial(
     val arcSize = Size(radius * 2, radius * 2)
     val style = Stroke(stroke, cap = StrokeCap.Round)
     val outline = Stroke(stroke + InkWidth.toPx() * 2, cap = StrokeCap.Round)
-    drawArc(colors.ink, DIAL_START_DEGREES, DIAL_SWEEP_DEGREES, false, topLeft, arcSize, style = outline)
-    drawArc(colors.track, DIAL_START_DEGREES, DIAL_SWEEP_DEGREES, false, topLeft, arcSize, style = style)
+    drawArc(colors.ink, DIAL_START_DEGREES, DIAL_SWEEP_DEGREES, useCenter = false, topLeft, arcSize, style = outline)
+    drawArc(colors.track, DIAL_START_DEGREES, DIAL_SWEEP_DEGREES, useCenter = false, topLeft, arcSize, style = style)
     val angle = dialAngleFor(value, range)
-    drawArc(colors.value, DIAL_START_DEGREES, angle - DIAL_START_DEGREES, false, topLeft, arcSize, style = style)
+    drawArc(
+        colors.value,
+        DIAL_START_DEGREES,
+        angle - DIAL_START_DEGREES,
+        useCenter = false,
+        topLeft,
+        arcSize,
+        style = style,
+    )
     // The band goes on top, so the target stays visible when the value passes it.
     band?.let {
         val from = dialAngleFor(it.start, range)
-        drawArc(colors.band, from, dialAngleFor(it.endInclusive, range) - from, false, topLeft, arcSize, style = style)
+        drawArc(
+            colors.band,
+            from,
+            dialAngleFor(it.endInclusive, range) - from,
+            useCenter = false,
+            topLeft,
+            arcSize,
+            style = style,
+        )
     }
     for (i in 0..TICKS) {
         val a = (DIAL_START_DEGREES + DIAL_SWEEP_DEGREES * i / TICKS) * DEGREES_TO_RADIANS

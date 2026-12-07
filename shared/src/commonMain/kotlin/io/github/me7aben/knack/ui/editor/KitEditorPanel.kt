@@ -46,6 +46,7 @@ import io.github.me7aben.knack.resources.editor_title
 import io.github.me7aben.knack.resources.editor_unreadable
 import io.github.me7aben.knack.resources.editor_window
 import io.github.me7aben.knack.ui.practice.contentLanguage
+import io.github.me7aben.knack.ui.system.countString
 import io.github.me7aben.knack.ui.theme.BenchOutlinedButton
 import io.github.me7aben.knack.ui.theme.BenchPanel
 import io.github.me7aben.knack.ui.theme.BenchSegmented
@@ -54,7 +55,6 @@ import io.github.me7aben.knack.ui.theme.CuttingMat
 import io.github.me7aben.knack.ui.theme.KnackTheme
 import io.github.me7aben.knack.ui.theme.PaperCard
 import io.github.me7aben.knack.ui.theme.SectionLabel
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** A kit in the teacher's folder, as the editor lists it. */
@@ -192,7 +192,7 @@ private fun EditorCenter(
                 }
             }
             EditorTab.Ai ->
-                AiKitHelper(
+                CreateWithAIPanel(
                     onCopy,
                     { json ->
                         onTextChange(json)
@@ -248,7 +248,7 @@ private fun KitList(
                 color = bench.help,
             )
         }
-        kits.forEach { kit ->
+        for (kit in kits) {
             val selected = kit.id == selectedId
             Column(
                 Modifier
@@ -286,18 +286,18 @@ private fun CheckView(check: DraftCheck) {
         when (check) {
             is DraftCheck.Ready -> {
                 val steps = check.procedure.steps
-                SectionLabel(pluralStringResource(Res.plurals.editor_ready, steps.size, steps.size))
+                SectionLabel(countString(Res.plurals.editor_ready, steps.size, steps.size))
                 Text(check.procedure.title.forLanguage(language), style = KnackTheme.type.bodyBold, color = bench.title)
-                steps.forEachIndexed { index, step ->
+                for ((index, step) in steps.withIndex()) {
                     Text(
-                        "${index + 1}. ${step.instruction.forLanguage(language)}" + if (step.critical) " ⚠" else "",
+                        "${index + 1}. ${step.instruction.forLanguage(language)}${if (step.critical) " ⚠" else ""}",
                         style = KnackTheme.type.small,
                         color = bench.title,
                     )
                 }
             }
             is DraftCheck.Problems -> {
-                SectionLabel(pluralStringResource(Res.plurals.editor_problems, check.errors.size, check.errors.size))
+                SectionLabel(countString(Res.plurals.editor_problems, check.errors.size, check.errors.size))
                 check.errors.take(SHOWN_PROBLEMS).forEach { error ->
                     Text(
                         listOfNotNull(error.stepId, error.localized()).joinToString(" · "),

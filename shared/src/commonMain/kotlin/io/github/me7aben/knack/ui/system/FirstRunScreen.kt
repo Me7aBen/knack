@@ -79,10 +79,10 @@ fun FirstRunScreen(
                 )
                 BenchPanel(Modifier.padding(top = 26.dp).widthIn(max = 420.dp).fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        listOf(Res.string.first_offline, Res.string.first_account, Res.string.first_live).forEach {
+                        for (line in Promises) {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Canvas(Modifier.padding(top = 3.dp).size(14.dp)) { drawCheck(bench.title) }
-                                Text(stringResource(it), style = KnackTheme.type.caption, color = bench.title)
+                                Text(stringResource(line), style = KnackTheme.type.caption, color = bench.title)
                             }
                         }
                     }
@@ -102,3 +102,6 @@ fun FirstRunScreen(
 }
 
 private val HeroBuddy = 220.dp
+
+/** The three lines under the buddy: works without internet, no account, joins the teacher's live class. */
+private val Promises = listOf(Res.string.first_offline, Res.string.first_account, Res.string.first_live)

@@ -57,7 +57,7 @@ internal fun rememberTurntableImages(
         }
         images.frames.addAll(List(table.size) { null })
         images.turntable = table
-        frontFirst(table.size).forEach { frame ->
+        for (frame in frontFirst(table.size)) {
             images.frames[frame] =
                 withContext(Dispatchers.Default) {
                     readOrNull(read, Turntable.framePath(model, frame))?.let(::decodeOrNull)

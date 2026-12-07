@@ -8,7 +8,7 @@ struct iOSApp: App {
             ContentView()
                 // The teacher's QR code carries a knack://live link (CFBundleURLTypes in Info.plist).
                 .onOpenURL { url in
-                    _ = MainViewControllerKt.openJoinLink(url: url.absoluteString)
+                    _ = MainViewController_iosKt.openJoinLink(url: url.absoluteString)
                 }
         }
     }

@@ -162,7 +162,7 @@ object ProcedureValidator {
                 val ids = duplicates.joinToString()
                 add(ValidationError(null, "duplicate step ids: $ids", ValidationCode.DuplicateStepIds, listOf(ids)))
             }
-            procedure.steps.forEach { step ->
+            for (step in procedure.steps) {
                 stepProblem(step)?.let { add(ValidationError(step.id, it.message, it.code, it.args)) }
             }
             procedure.intro?.let { addAll(IntroRules.check(it)) }

@@ -48,6 +48,7 @@ import io.github.me7aben.knack.resources.catalog_streak_short
 import io.github.me7aben.knack.resources.catalog_title
 import io.github.me7aben.knack.ui.buddy.BuddyState
 import io.github.me7aben.knack.ui.buddy.Mood
+import io.github.me7aben.knack.ui.system.countString
 import io.github.me7aben.knack.ui.theme.Bench
 import io.github.me7aben.knack.ui.theme.BenchChip
 import io.github.me7aben.knack.ui.theme.BrassButton
@@ -56,7 +57,6 @@ import io.github.me7aben.knack.ui.theme.KnackTheme
 import io.github.me7aben.knack.ui.theme.PaperCard
 import io.github.me7aben.knack.ui.theme.drawShield
 import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** What the drawing on a kit card shows. */
@@ -227,7 +227,7 @@ internal fun Header(
 @Composable
 private fun StreakPill(days: Int) {
     val bench = KnackTheme.bench
-    val whole = pluralStringResource(Res.plurals.catalog_streak, days, days)
+    val whole = countString(Res.plurals.catalog_streak, days, days)
     Row(
         Modifier
             .clearAndSetSemantics { contentDescription = whole }
@@ -240,7 +240,7 @@ private fun StreakPill(days: Int) {
     ) {
         Text("⚡", style = KnackTheme.type.label, color = bench.brassButton)
         Text(
-            pluralStringResource(Res.plurals.catalog_streak_short, days, days),
+            countString(Res.plurals.catalog_streak_short, days, days),
             style = KnackTheme.type.label,
             color = bench.title,
         )
@@ -255,7 +255,7 @@ private fun JoinLiveTicket(onClick: () -> Unit) {
         stringResource(Res.string.catalog_join),
         onClick,
         Modifier.widthIn(max = 520.dp).fillMaxWidth().testTag("catalog-join"),
-        leading = { Canvas(Modifier.size(22.dp)) { drawQrGlyph(bench.ink) } },
+        leading = { Canvas(Modifier.size(22.dp)) { drawQRGlyph(bench.ink) } },
     )
 }
 
@@ -359,7 +359,7 @@ private fun KitCounts(kit: KitCard) {
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            pluralStringResource(Res.plurals.catalog_steps, kit.steps, kit.steps),
+            countString(Res.plurals.catalog_steps, kit.steps, kit.steps),
             style = KnackTheme.type.small,
             color = bench.onPaperMuted,
             maxLines = 1,
@@ -372,7 +372,7 @@ private fun KitCounts(kit: KitCard) {
                 val red = KnackTheme.feedback.critical
                 Canvas(Modifier.size(14.dp)) { drawShield(red, Color.White) }
                 Text(
-                    pluralStringResource(Res.plurals.catalog_critical, kit.criticalSteps, kit.criticalSteps),
+                    countString(Res.plurals.catalog_critical, kit.criticalSteps, kit.criticalSteps),
                     style = KnackTheme.type.smallBold,
                     color = red,
                     maxLines = 1,

@@ -178,7 +178,7 @@ class TeacherKitsFlowTest {
                     assertTrue(copied.endsWith("1. Switch the supply off.\n=== END ===\n"), copied.takeLast(80))
                     save("editor-06-ai.png")
                     val reply =
-                        "Here it is:\n```json\n" + KitDraft.template.replace("My new kit", "Fuse swap") + "\n```"
+                        "Here it is:\n```json\n${KitDraft.template.replace("My new kit", "Fuse swap")}\n```"
                     onNodeWithTag("editor-ai-reply").performScrollTo().performTextReplacement(reply)
                     onNodeWithTag("editor-ai-use").performScrollTo().performClick()
                     waitForTag("editor-steps")

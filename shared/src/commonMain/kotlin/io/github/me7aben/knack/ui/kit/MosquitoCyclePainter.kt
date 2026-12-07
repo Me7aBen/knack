@@ -72,7 +72,7 @@ class MosquitoCyclePainter : Painter() {
             drawRect(Brush.verticalGradient(listOf(Sky, SkyLow)), Offset.Zero, Design)
             drawBucket()
             drawEggs()
-            Larvae.forEach { drawLarva(it) }
+            for (larva in Larvae) drawLarva(larva)
             drawPupa()
             drawAdult()
             drawCycleArrows()
@@ -118,7 +118,7 @@ class MosquitoCyclePainter : Painter() {
     /** A strip of tiny black eggs glued to the wall, just above the water line. */
     private fun DrawScope.drawEggs() {
         for (row in 0..1) {
-            for (i in 0 until 9) {
+            for (i in 0..<9) {
                 val at = Eggs + Offset(i * 9f - 40f + row * 4f, row * 8f)
                 rotate(-20f, at) { drawOval(Chitin, at - Offset(3.5f, 2f), Size(7f, 4f)) }
             }
@@ -175,7 +175,15 @@ class MosquitoCyclePainter : Painter() {
                 drawLine(Color.White, Offset(x, Adult.y - 5f), Offset(x, Adult.y + 5f), 2f)
             }
             drawCircle(Chitin, 10f, Adult)
-            drawArc(Color.White, 200f, 140f, false, Adult - Offset(6f, 6f), Size(12f, 12f), style = Stroke(1.8f))
+            drawArc(
+                Color.White,
+                200f,
+                140f,
+                useCenter = false,
+                Adult - Offset(6f, 6f),
+                Size(12f, 12f),
+                style = Stroke(1.8f),
+            )
             drawCircle(Chitin, 6f, Adult + Offset(13f, 2f))
             drawLine(Chitin, Adult + Offset(17f, 3f), Adult + Offset(34f, 10f), 2f)
         }
@@ -194,7 +202,7 @@ class MosquitoCyclePainter : Painter() {
                 moveTo(Adult.x - 40f, Adult.y - 22f)
                 quadraticTo(200f, 20f, Eggs.x - 24f, Eggs.y - 14f)
             }
-        listOf(up to Adult + Offset(-12f, 46f), down to Offset(Eggs.x - 24f, Eggs.y - 14f)).forEach { (path, tip) ->
+        for ((path, tip) in listOf(up to Adult + Offset(-12f, 46f), down to Offset(Eggs.x - 24f, Eggs.y - 14f))) {
             drawPath(path, Arrow, style = Stroke(THIN + 0.5f, cap = StrokeCap.Round, pathEffect = dash))
             drawCircle(Arrow, 5f, tip)
         }

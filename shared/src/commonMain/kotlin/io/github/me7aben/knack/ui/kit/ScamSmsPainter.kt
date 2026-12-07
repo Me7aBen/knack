@@ -85,12 +85,18 @@ class ScamSmsPainter : Painter() {
         drawRect(TopBar, Offset(ScreenBox.left, 40f), Size(ScreenBox.width, 46f))
         val avatar = Offset(ScreenBox.left + 24f, SenderAt.y)
         drawCircle(Avatar, 14f, avatar)
-        drawArc(Color.White, 200f, 230f, false, avatar - Offset(5f, 9f), Size(10f, 10f), style = Stroke(2.5f))
+        drawArc(
+            Color.White,
+            200f,
+            230f,
+            useCenter = false,
+            avatar - Offset(5f, 9f),
+            Size(10f, 10f),
+            style = Stroke(2.5f),
+        )
         drawLine(Color.White, avatar + Offset(0f, 1f), avatar + Offset(0f, 4f), 2.5f)
         drawCircle(Color.White, 1.6f, avatar + Offset(0f, 8f))
-        for (i in 0 until 9) {
-            drawCircle(SceneInk.Ink, 2.6f, Offset(ScreenBox.left + 48f + i * 9f, SenderAt.y))
-        }
+        for (i in 0..<9) drawCircle(SceneInk.Ink, 2.6f, Offset(ScreenBox.left + 48f + i * 9f, SenderAt.y))
     }
 
     private fun DrawScope.drawBubble() {
@@ -143,9 +149,9 @@ class ScamSmsPainter : Painter() {
         drawCircle(SceneInk.Ink, 6f, key, style = Stroke(2.5f))
         drawLine(SceneInk.Ink, key + Offset(6f, 0f), key + Offset(20f, 0f), 2.5f)
         drawLine(SceneInk.Ink, key + Offset(16f, 0f), key + Offset(16f, 5f), 2.5f)
-        for (i in 0 until 4) {
+        for (i in 0..<4) {
             val c = Offset(box.left + 54f + i * 16f, SecretAt.y)
-            for (k in 0 until 3) {
+            for (k in 0..<3) {
                 val a = k * PI / 3
                 drawLine(
                     SceneInk.Ink,
@@ -159,7 +165,7 @@ class ScamSmsPainter : Painter() {
 
     private fun DrawScope.drawLeaders() {
         val dash = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))
-        Markers.values.forEach { (marker, target) ->
+        for ((marker, target) in Markers.values) {
             val start = marker + Offset(if (marker.x < target.x) 22f else -22f, 0f)
             drawLine(Leader, start, target, THIN, StrokeCap.Round, pathEffect = dash)
             drawCircle(Leader, 4f, target)

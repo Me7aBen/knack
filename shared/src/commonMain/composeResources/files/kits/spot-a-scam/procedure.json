@@ -3,11 +3,13 @@
   "id": "spot-a-scam",
   "title": {
     "en": "Spot a digital scam",
-    "es": "Detecta una estafa digital"
+    "es": "Detecta una estafa digital",
+    "qu": "Digital q'utuyta riqsiy"
   },
   "summary": {
-    "en": "Fake bank texts, stolen WhatsApp accounts, prizes that ask for money: learn the warning signs and what to do. Computer fraud is the most reported cybercrime in Peru.",
-    "es": "SMS falsos del banco, WhatsApp robados, premios que piden dinero: aprende las señales de alerta y qué hacer. El fraude informático es el ciberdelito más denunciado del Perú."
+    "en": "Fake bank texts, stolen WhatsApp accounts, prizes that ask for money: learn the warning signs and what to do.",
+    "es": "SMS falsos del banco, WhatsApp robados, premios que piden dinero: aprende las señales de alerta y qué hacer.",
+    "qu": "Bancomanta llulla SMSkuna, suwasqa WhatsApp, qullqita mañaq premiokuna: alerta unanchakunata yachay, imatachus ruwanatapas."
   },
   "timeTargetSeconds": 240,
   "steps": [
@@ -16,18 +18,21 @@
       "type": "explore",
       "instruction": {
         "en": "This is what a fake message looks like. Tap each part",
-        "es": "Así se ve un mensaje falso. Toca cada parte"
+        "es": "Así se ve un mensaje falso. Toca cada parte",
+        "qu": "Kayhinan llulla willakuy rikukun. Sapa partenta llamiy"
       },
       "points": [
         {
           "id": "sender",
           "label": {
             "en": "Who sends it",
-            "es": "Quién lo envía"
+            "es": "Quién lo envía",
+            "qu": "Pin kachamun"
           },
           "explain": {
             "en": "It comes from a random number or a name that copies your bank's. Your bank does not write from personal numbers.",
-            "es": "Llega de un número cualquiera o de un nombre que imita al de tu banco. Tu banco no te escribe desde números personales."
+            "es": "Llega de un número cualquiera o de un nombre que imita al de tu banco. Tu banco no te escribe desde números personales.",
+            "qu": "Mayqin numeromantapas chayamun, icha bancoykiq sutinta yanqachaq sutimanta. Bancoykiqa manan sapan runaq numeronmantachu qillqamusunki."
           },
           "x": 0.1818,
           "y": 0.1632
@@ -36,11 +41,13 @@
           "id": "urgency",
           "label": {
             "en": "The hurry",
-            "es": "El apuro"
+            "es": "El apuro",
+            "qu": "Utqay"
           },
           "explain": {
             "en": "«Your account will be blocked in one hour». The hurry is there so you do not think. Stop and check on your own, using nothing from the message.",
-            "es": "«Tu cuenta se bloqueará en una hora». El apuro es para que no pienses. Detente y verifica por tu cuenta, sin usar nada del mensaje."
+            "es": "«Tu cuenta se bloqueará en una hora». El apuro es para que no pienses. Detente y verifica por tu cuenta, sin usar nada del mensaje.",
+            "qu": "«Cuentayki huk horapi wisq'akunqa». Utqayqa mana yuyaykunaykipaqmi. Sayay, kikiyki chiqaqchay, willakuymanta imatapas mana llamk'achispa."
           },
           "x": 0.8318,
           "y": 0.3684
@@ -49,11 +56,13 @@
           "id": "link",
           "label": {
             "en": "The link",
-            "es": "El enlace"
+            "es": "El enlace",
+            "qu": "Enlace"
           },
           "explain": {
             "en": "A short link, or one with swapped letters, leads to a fake page that copies your bank's. Do not open it: use the official app or type the address yourself.",
-            "es": "Un enlace acortado o con letras cambiadas lleva a una página falsa que copia a la de tu banco. No lo abras: usa la app oficial o escribe tú la dirección."
+            "es": "Un enlace acortado o con letras cambiadas lleva a una página falsa que copia a la de tu banco. No lo abras: usa la app oficial o escribe tú la dirección.",
+            "qu": "Pisiyachisqa enlace, icha tikrasqa letrayuq, llulla paginaman apan, bancoykiq paginanta yanqachaq. Ama kichaychu: oficial appta llamk'achiy icha kikiyki direcciónta qillqay."
           },
           "x": 0.1818,
           "y": 0.5263
@@ -62,11 +71,13 @@
           "id": "asks",
           "label": {
             "en": "What it asks for",
-            "es": "Lo que te pide"
+            "es": "Lo que te pide",
+            "qu": "Imatachus mañasunki"
           },
           "explain": {
             "en": "Passwords, the code that reaches you by SMS or your card details. No bank asks for them by message: whoever asks wants to rob you.",
-            "es": "Claves, el código que te llega por SMS o los datos de tu tarjeta. Ninguna entidad te los pide por mensaje: quien los pide te quiere robar."
+            "es": "Claves, el código que te llega por SMS o los datos de tu tarjeta. Ninguna entidad te los pide por mensaje: quien los pide te quiere robar.",
+            "qu": "Clavekuna, SMSpi chayamuq código, tarjetaykiq datonkunapas. Manan mayqin entidadpas willakuypi mañasunkichu: mañaqqa suwasunaykitan munan."
           },
           "x": 0.8318,
           "y": 0.6895
@@ -74,7 +85,8 @@
       ],
       "hint": {
         "en": "Tap the numbers. There are no wrong answers in this step.",
-        "es": "Toca los números. No hay respuestas malas en este paso."
+        "es": "Toca los números. No hay respuestas malas en este paso.",
+        "qu": "Yupaykunata llamiy. Kay thatkipiqa manan mana allin kutichiykuna kanchu."
       }
     },
     {
@@ -83,25 +95,29 @@
       "scene": "swipe",
       "instruction": {
         "en": "Scam or trustworthy? Swipe each message",
-        "es": "¿Estafa o confiable? Desliza cada mensaje"
+        "es": "¿Estafa o confiable? Desliza cada mensaje",
+        "qu": "¿Q'utuychu icha iñinapaqchu? Sapa willakuyta suchuchiy"
       },
       "hint": {
         "en": "Urgency, a link, or a request for a code or password: stop.",
-        "es": "Urgencia, un enlace o que te pidan un código o clave: detente."
+        "es": "Urgencia, un enlace o que te pidan un código o clave: detente.",
+        "qu": "Utqay, huk enlace, icha códigota clavetapas mañasunki chayqa: sayay."
       },
       "targets": [
         {
           "id": "scam",
           "label": {
             "en": "Scam",
-            "es": "Estafa"
+            "es": "Estafa",
+            "qu": "Q'utuy"
           }
         },
         {
           "id": "ok",
           "label": {
             "en": "Trustworthy",
-            "es": "Confiable"
+            "es": "Confiable",
+            "qu": "Iñinapaq"
           }
         }
       ],
@@ -110,58 +126,68 @@
           "id": "cloned",
           "label": {
             "en": "SMS: «Your card was cloned, confirm your password here: bit.ly/…»",
-            "es": "SMS: «Su tarjeta ha sido clonada, confirme su clave aquí: bit.ly/…»"
+            "es": "SMS: «Su tarjeta ha sido clonada, confirme su clave aquí: bit.ly/…»",
+            "qu": "SMS: «Su tarjeta ha sido clonada, confirme su clave aquí: bit.ly/…»"
           },
           "explain": {
             "en": "Banks never ask for passwords by text, and short links hide where they go.",
-            "es": "Los bancos nunca piden claves por SMS, y los enlaces acortados esconden a dónde llevan."
+            "es": "Los bancos nunca piden claves por SMS, y los enlaces acortados esconden a dónde llevan.",
+            "qu": "Bancokunaqa manan hayk'appas SMSpi clavekunata mañankuchu, pisiyachisqa enlacekunataq pakanku maymanchus apanankuta."
           }
         },
         {
           "id": "code",
           "label": {
             "en": "WhatsApp from a friend: «I sent you a 6-digit code by mistake, pass it to me, it's urgent»",
-            "es": "WhatsApp de un amigo: «Te envié un código de 6 dígitos por error, pásamelo, es urgente»"
+            "es": "WhatsApp de un amigo: «Te envié un código de 6 dígitos por error, pásamelo, es urgente»",
+            "qu": "Huk amigoq WhatsAppnin: «Te envié un código de 6 dígitos por error, pásamelo, es urgente»"
           },
           "explain": {
             "en": "That code would let someone take over your WhatsApp. Your friend's account may already be stolen.",
-            "es": "Ese código permite robar tu WhatsApp. La cuenta de tu amigo quizá ya fue robada."
+            "es": "Ese código permite robar tu WhatsApp. La cuenta de tu amigo quizá ya fue robada.",
+            "qu": "Chay códigowanmi WhatsAppniykita suwankuman. Amigoykiq cuentanqa ichapas suwasqañan."
           }
         },
         {
           "id": "prize",
           "label": {
             "en": "«You won a prize! Pay S/ 20 for delivery»",
-            "es": "«¡Ganaste un premio! Paga S/ 20 por el envío»"
+            "es": "«¡Ganaste un premio! Paga S/ 20 por el envío»",
+            "qu": "«¡Ganaste un premio! Paga S/ 20 por el envío»"
           },
           "explain": {
             "en": "A real prize does not ask you to pay first.",
-            "es": "Un premio de verdad no te pide pagar primero."
+            "es": "Un premio de verdad no te pide pagar primero.",
+            "qu": "Chiqaq premioqa manan ñawpaqta pagachisunkichu."
           }
         },
         {
           "id": "yape-chat",
           "label": {
             "en": "A chat that says it is Yape and asks for your 6-digit password",
-            "es": "Un chat que dice ser Yape y te pide tu clave de 6 dígitos"
+            "es": "Un chat que dice ser Yape y te pide tu clave de 6 dígitos",
+            "qu": "Yape kani niq chat, 6 dígito claveykita mañasunki"
           },
           "explain": {
             "en": "Yape talks to you only through its official channels and never asks for your password.",
-            "es": "Yape se comunica solo por sus canales oficiales y nunca te pide tu clave."
+            "es": "Yape se comunica solo por sus canales oficiales y nunca te pide tu clave.",
+            "qu": "Yapeqa oficial canalninkunallawan rimanakun, manataq hayk'appas claveykita mañasunkichu."
           }
         },
         {
           "id": "bank-app",
           "label": {
             "en": "A notice inside your bank's official app reminding you it never asks for passwords",
-            "es": "Un aviso dentro de la app oficial de tu banco recordando que nunca pide claves"
+            "es": "Un aviso dentro de la app oficial de tu banco recordando que nunca pide claves",
+            "qu": "Bancoykiq oficial appninpi willakuy, mana hayk'appas clavekunata mañasqanta yuyarichispa"
           }
         },
         {
           "id": "mum",
           "label": {
             "en": "Your mum, from her usual number: «I'll be late, start dinner»",
-            "es": "Tu mamá, desde su número de siempre: «Llego tarde, empiecen a comer»"
+            "es": "Tu mamá, desde su número de siempre: «Llego tarde, empiecen a comer»",
+            "qu": "Mamayki, kaqlla numeronmanta: «Llego tarde, empiecen a comer»"
           }
         }
       ],
@@ -179,40 +205,47 @@
       "id": "who-asks",
       "instruction": {
         "en": "Who can ask you for your password, token or OTP code by call, text or WhatsApp?",
-        "es": "¿Quién puede pedirte tu clave, token o código OTP por llamada, SMS o WhatsApp?"
+        "es": "¿Quién puede pedirte tu clave, token o código OTP por llamada, SMS o WhatsApp?",
+        "qu": "¿Pitaq claveykita, tokenniykita, OTP códigoykita waqyaspa, SMSpi, WhatsAppnipi mañasunkiman?"
       },
       "hint": {
         "en": "The banking regulator (SBS) is clear about it.",
-        "es": "La SBS lo dice claramente."
+        "es": "La SBS lo dice claramente.",
+        "qu": "SBS ch'uyanchasqata nin."
       },
       "options": [
         {
           "id": "nobody",
           "label": {
             "en": "Nobody: no bank asks for them that way",
-            "es": "Nadie: ninguna entidad los pide por esos medios"
+            "es": "Nadie: ninguna entidad los pide por esos medios",
+            "qu": "Mana pipas: manan mayqin entidadpas chaykunawan mañanchu"
           }
         },
         {
           "id": "bank-urgent",
           "label": {
             "en": "Your bank, if it says it is urgent",
-            "es": "Tu banco, si dice que es urgente"
+            "es": "Tu banco, si dice que es urgente",
+            "qu": "Bancoyki, utqaypuni nispaqa"
           },
           "explain": {
             "en": "SBS: no financial institution will ask for them by call, text, email or social media.",
-            "es": "SBS: ninguna entidad financiera los solicitará por llamada, mensaje de texto, correo electrónico o redes sociales."
+            "es": "SBS: ninguna entidad financiera los solicitará por llamada, mensaje de texto, correo electrónico o redes sociales.",
+            "qu": "SBS: manan mayqin qullqi entidadpas mañanqachu waqyaspa, texto willakuypi, correopi, redes socialespipas."
           }
         },
         {
           "id": "friend",
           "label": {
             "en": "A friend, if it is their number",
-            "es": "Un amigo, si es su número"
+            "es": "Un amigo, si es su número",
+            "qu": "Huk amigo, numeronmanta kaqtinqa"
           },
           "explain": {
             "en": "Stolen accounts write from the real number. A code is never shared.",
-            "es": "Las cuentas robadas escriben desde el número real. Un código nunca se comparte."
+            "es": "Las cuentas robadas escriben desde el número real. Un código nunca se comparte.",
+            "qu": "Suwasqa cuentakunaqa chiqaq numeromantan qillqanku. Huk códigotaqa manan hayk'appas rakinakunchu."
           }
         }
       ],
@@ -226,39 +259,45 @@
       "scene": "match",
       "instruction": {
         "en": "Match each warning sign with an example",
-        "es": "Une cada señal de alerta con un ejemplo"
+        "es": "Une cada señal de alerta con un ejemplo",
+        "qu": "Sapa alerta unanchata huk ejemplowan tinkiy"
       },
       "hint": {
         "en": "Official sources repeat the same signs: pressure, links, codes and apps from outside the store.",
-        "es": "Las fuentes oficiales repiten las mismas señales: apuro, enlaces, códigos y apps fuera de la tienda."
+        "es": "Las fuentes oficiales repiten las mismas señales: apuro, enlaces, códigos y apps fuera de la tienda.",
+        "qu": "Oficial willakuqkunaqa kaqlla unanchakunata nillanku: utqay, enlacekuna, códigokuna, tienda hawa appkuna."
       },
       "pieces": [
         {
           "id": "urgency",
           "label": {
             "en": "Urgency",
-            "es": "Urgencia"
+            "es": "Urgencia",
+            "qu": "Utqay"
           }
         },
         {
           "id": "short-link",
           "label": {
             "en": "Short link",
-            "es": "Enlace acortado"
+            "es": "Enlace acortado",
+            "qu": "Pisiyachisqa enlace"
           }
         },
         {
           "id": "asks-code",
           "label": {
             "en": "Asks for a code",
-            "es": "Pide un código"
+            "es": "Pide un código",
+            "qu": "Códigota mañan"
           }
         },
         {
           "id": "outside-app",
           "label": {
             "en": "App from outside the store",
-            "es": "App fuera de la tienda"
+            "es": "App fuera de la tienda",
+            "qu": "Tienda hawa app"
           }
         }
       ],
@@ -305,40 +344,47 @@
       "critical": true,
       "instruction": {
         "en": "You clicked a fake bank link and typed your password. What do you do first?",
-        "es": "Hiciste clic en un enlace falso del banco y escribiste tu clave. ¿Qué haces primero?"
+        "es": "Hiciste clic en un enlace falso del banco y escribiste tu clave. ¿Qué haces primero?",
+        "qu": "Bancoq llulla enlacenpi llamirqanki, claveykitataq qillqarqanki. ¿Imatataq ñawpaqta ruwanki?"
       },
       "hint": {
         "en": "Minutes count: block before they use it.",
-        "es": "Los minutos cuentan: bloquea antes de que la usen."
+        "es": "Los minutos cuentan: bloquea antes de que la usen.",
+        "qu": "Minutokuna yupakunku: manaraq llamk'achishaqtinku wisq'ay."
       },
       "options": [
         {
           "id": "call-bank",
           "label": {
             "en": "Call my bank's official number, from its card or website, to block",
-            "es": "Llamo al número oficial de mi banco, el de su tarjeta o su web, para bloquear"
+            "es": "Llamo al número oficial de mi banco, el de su tarjeta o su web, para bloquear",
+            "qu": "Bancoypa oficial numeronman waqyani, tarjetanpi icha webninpi kaqman, wisq'anaypaq"
           }
         },
         {
           "id": "reply",
           "label": {
             "en": "Reply to the text to ask if it is real",
-            "es": "Respondo el SMS para preguntar si es verdad"
+            "es": "Respondo el SMS para preguntar si es verdad",
+            "qu": "SMSta kutichini chiqaqchus kasqanta tapunaypaq"
           },
           "explain": {
             "en": "The scammer is the one who answers. Never use the number or link in the message.",
-            "es": "Quien responde es el estafador. Nunca uses el número ni el enlace del mensaje."
+            "es": "Quien responde es el estafador. Nunca uses el número ni el enlace del mensaje.",
+            "qu": "Kutichiqqa q'utuqmi. Ama hayk'appas willakuypa numeronta, enlacentapas llamk'achiychu."
           }
         },
         {
           "id": "wait",
           "label": {
             "en": "Wait and see if anything happens",
-            "es": "Espero a ver si pasa algo"
+            "es": "Espero a ver si pasa algo",
+            "qu": "Suyani imapas pasananta"
           },
           "explain": {
             "en": "While you wait they can empty your account.",
-            "es": "Mientras esperas pueden vaciar tu cuenta."
+            "es": "Mientras esperas pueden vaciar tu cuenta.",
+            "qu": "Suyashaqtiyki cuentaykita ch'usaqyachinkuman."
           }
         }
       ],
@@ -351,11 +397,13 @@
       "id": "stolen-phone",
       "instruction": {
         "en": "Your phone is stolen. Which number blocks your bank accounts and wallets like Yape?",
-        "es": "Te roban el celular. ¿A qué número llamas para bloquear tus cuentas y billeteras como Yape?"
+        "es": "Te roban el celular. ¿A qué número llamas para bloquear tus cuentas y billeteras como Yape?",
+        "qu": "Celularniykita suwanku. ¿Mayqin numeromantaq waqyanki cuentaykikunata, Yape hina billeterakunatapas wisq'anaykipaq?"
       },
       "hint": {
         "en": "A single number reaches all the banks; then report it to the police.",
-        "es": "Un solo número llega a todos los bancos; después denuncia en la comisaría."
+        "es": "Un solo número llega a todos los bancos; después denuncia en la comisaría.",
+        "qu": "Huk numerolla llapan bancokunaman chayan; chaymantataq comisaríapi willakuy."
       },
       "options": [
         {
@@ -373,7 +421,8 @@
           },
           "explain": {
             "en": "105 is the police: report there too, after blocking.",
-            "es": "El 105 es la Policía: denuncia ahí también, después de bloquear."
+            "es": "El 105 es la Policía: denuncia ahí también, después de bloquear.",
+            "qu": "105qa Policía: chaypipas willakuy, wisq'asqayki qhipata."
           }
         },
         {
@@ -384,7 +433,8 @@
           },
           "explain": {
             "en": "116 is the firefighters.",
-            "es": "El 116 son los bomberos."
+            "es": "El 116 son los bomberos.",
+            "qu": "116qa bomberokuna."
           }
         }
       ],
@@ -397,46 +447,53 @@
       "id": "protect",
       "instruction": {
         "en": "Protect yourself today",
-        "es": "Protégete hoy"
+        "es": "Protégete hoy",
+        "qu": "Kunan waqaychakuy"
       },
       "hint": {
         "en": "Keep the evidence: screenshots and messages help the police.",
-        "es": "Guarda la evidencia: capturas y mensajes ayudan a la Policía."
+        "es": "Guarda la evidencia: capturas y mensajes ayudan a la Policía.",
+        "qu": "Rikuchiqkunata waqaychay: capturakuna, willakuykunapas Policíata yanapanku."
       },
       "items": [
         {
           "id": "two-step",
           "label": {
             "en": "Turn on WhatsApp two-step verification",
-            "es": "Activar la verificación en dos pasos de WhatsApp"
+            "es": "Activar la verificación en dos pasos de WhatsApp",
+            "qu": "WhatsApppi iskay thatkiyuq verificaciónta hap'ichiy"
           }
         },
         {
           "id": "store",
           "label": {
             "en": "Install apps only from the official store",
-            "es": "Instalar apps solo desde la tienda oficial"
+            "es": "Instalar apps solo desde la tienda oficial",
+            "qu": "Oficial tiendamantalla appkunata churay"
           }
         },
         {
           "id": "never-share",
           "label": {
             "en": "Never share passwords, tokens or codes",
-            "es": "Nunca compartir claves, token ni códigos"
+            "es": "Nunca compartir claves, token ni códigos",
+            "qu": "Ama hayk'appas clavekunata, tokenta, códigokunatapas rakiychu"
           }
         },
         {
           "id": "official-number",
           "label": {
             "en": "Save your bank's official number",
-            "es": "Guardar el número oficial de tu banco"
+            "es": "Guardar el número oficial de tu banco",
+            "qu": "Bancoykiq oficial numeronta waqaychay"
           }
         },
         {
           "id": "family",
           "label": {
             "en": "Show the warning signs to your family",
-            "es": "Enseñarle las señales de alerta a tu familia"
+            "es": "Enseñarle las señales de alerta a tu familia",
+            "qu": "Alerta unanchakunata aylluykiman yachachiy"
           }
         }
       ]

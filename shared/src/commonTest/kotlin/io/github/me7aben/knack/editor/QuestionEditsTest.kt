@@ -8,6 +8,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class QuestionEditsTest {
     private fun valid(step: Step) = ProcedureValidator.validate(Fixtures.procedure(listOf(step))).isEmpty()
@@ -37,20 +38,20 @@ class QuestionEditsTest {
         val added = assertIs<Step.DragToTarget>(QuestionEdits.add(QuestionFixtures.swipe, "Wet floor"))
         assertEquals(4, added.pieces.size)
         assertEquals("danger", added.placement[added.pieces.last().id])
-        assertEquals(true, valid(added))
+        assertTrue(valid(added))
         val removed = assertIs<Step.DragToTarget>(QuestionEdits.remove(added, 0))
         assertEquals(null, removed.placement["wet-hands"])
-        assertEquals(true, valid(removed))
+        assertTrue(valid(removed))
     }
 
     @Test
     fun pairsAreAddedAndRemovedWithBothSides() {
         val added = assertIs<Step.DragToTarget>(QuestionEdits.add(QuestionFixtures.match, "Tester"))
         assertEquals(4, added.targets.size)
-        assertEquals(true, valid(added))
+        assertTrue(valid(added))
         val removed = assertIs<Step.DragToTarget>(QuestionEdits.remove(added, 0))
         assertEquals(listOf("check-pins", "remove-jacket", "match-1"), removed.targets.map { it.id })
-        assertEquals(true, valid(removed))
+        assertTrue(valid(removed))
     }
 
     @Test
@@ -61,7 +62,7 @@ class QuestionEditsTest {
         val added = assertIs<Step.Choose>(QuestionEdits.add(switched, "A thicker cable"))
         assertEquals(4, added.options.size)
         assertEquals(setOf("wire"), added.correctOptionIds)
-        assertEquals(true, valid(added))
+        assertTrue(valid(added))
         val removedRight = assertIs<Step.Choose>(QuestionEdits.remove(added, 2))
         assertEquals(emptySet(), removedRight.correctOptionIds)
     }
@@ -82,6 +83,6 @@ class QuestionEditsTest {
         assertEquals(listOf("swipe", "match", null), steps.map { (it as? Step.DragToTarget)?.scene })
         assertEquals("Sí", assertIs<Step.DragToTarget>(steps[0]).targets[0].label.en)
         assertIs<Step.Choose>(steps[2])
-        steps.forEach { assertEquals(true, valid(it), "$it") }
+        for (step in steps) assertTrue(valid(step), "$step")
     }
 }

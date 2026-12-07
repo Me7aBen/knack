@@ -50,13 +50,14 @@ fun HintCard(
             Text(text, style = KnackTheme.type.bodyBold, color = bench.onPaper)
             if (rung != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    rungs.forEach {
+                    for (level in rungs) {
+                        val reached = level.ordinal <= rung.ordinal
                         Box(
                             Modifier
                                 .weight(1f)
                                 .height(10.dp)
                                 .background(
-                                    if (it.ordinal <= rung.ordinal) bench.brassButton else bench.ink.copy(alpha = 0.1f),
+                                    if (reached) bench.brassButton else bench.ink.copy(alpha = 0.1f),
                                     CircleShape,
                                 ),
                         )

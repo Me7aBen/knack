@@ -1,6 +1,7 @@
 package io.github.me7aben.knack.desktop.teacher
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -29,6 +30,7 @@ import io.github.me7aben.knack.ui.live.BenchProgress
 import io.github.me7aben.knack.ui.live.ClassCloseScreen
 import io.github.me7aben.knack.ui.live.ClassControls
 import io.github.me7aben.knack.ui.live.ClassKit
+import io.github.me7aben.knack.ui.live.ClassKitList
 import io.github.me7aben.knack.ui.live.ClassTexts
 import io.github.me7aben.knack.ui.live.GradeScalePicker
 import io.github.me7aben.knack.ui.live.LiveRoomPanel
@@ -121,6 +123,10 @@ private fun Room(
     val classKits = kits.map { ClassKit(it.id, it.title.forLanguage(language)) }
     var selected by remember { mutableStateOf<String?>(null) }
     val chosen = selected ?: classKits.firstOrNull()?.procedureId
+    val running =
+        current?.let { start ->
+            classKits.firstOrNull { it.procedureId == start.procedureId }?.let { it to start.mode }
+        }
     LiveRoomPanel(
         room = server.room.digits,
         joinUri = if (address != null && port != null) JoinLink(address, port, server.room).toUri() else null,
@@ -142,11 +148,15 @@ private fun Room(
                 },
                 results = results.size,
                 onEnd = onEnd,
-                running =
-                    current?.let { start ->
-                        classKits.firstOrNull { it.procedureId == start.procedureId }?.let { it to start.mode }
-                    },
+                running = running,
+                kitsInline = false,
             )
+        },
+        side = {
+            // Before the class starts, the kits sit under the activity log, beside the benches.
+            if (running == null && chosen != null && classKits.isNotEmpty()) {
+                ClassKitList(classKits, chosen, { selected = it }, Modifier.fillMaxWidth())
+            }
         },
     )
 }

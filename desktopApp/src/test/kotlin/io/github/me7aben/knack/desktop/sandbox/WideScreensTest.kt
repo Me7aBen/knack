@@ -39,7 +39,7 @@ class WideScreensTest {
 
     @Test
     fun homeTabsOnEveryScreen() {
-        screens.forEach { (name, width, height) ->
+        for ((name, width, height) in screens) {
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { App(history = NoAttempts) }
                 waitUntil(timeoutMillis = TIMEOUT_MILLIS) {

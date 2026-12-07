@@ -58,7 +58,7 @@ fun AnswerCards(
         modifier.verticalScroll(rememberScrollState()).selectableGroup(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        options.forEachIndexed { index, option ->
+        for ((index, option) in options.withIndex()) {
             AnswerCard(
                 option,
                 letter = ('A' + index).toString(),

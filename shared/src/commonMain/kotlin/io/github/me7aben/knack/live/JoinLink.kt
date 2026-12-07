@@ -58,7 +58,7 @@ private fun isUnreserved(c: Char) = c in 'a'..'z' || c in 'A'..'Z' || c in '0'..
 /** Percent-encodes a query value as UTF-8; ASCII letters, digits and `-._~` stay as they are. */
 internal fun encodeQueryValue(value: String): String =
     buildString {
-        value.encodeToByteArray().forEach { byte ->
+        for (byte in value.encodeToByteArray()) {
             val b = byte.toInt() and BYTE_MASK
             val c = b.toChar()
             if (isUnreserved(c)) append(c) else append('%').append(HEX[b shr NIBBLE]).append(HEX[b and LOW_NIBBLE])
@@ -81,7 +81,7 @@ internal fun decodeQueryValue(value: String): String? {
                 i++
             }
             else -> {
-                c.toString().encodeToByteArray().forEach { bytes += it }
+                for (byte in c.toString().encodeToByteArray()) bytes += byte
                 i++
             }
         }

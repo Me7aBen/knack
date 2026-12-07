@@ -65,7 +65,7 @@ class JoinLinkFlowTest {
     ) = waitUntil(timeoutMillis = TIMEOUT_MILLIS) { server.participants.value.any { it.name == name } }
 
     @Test
-    fun theRoomQrCodeFillsTheCardAndAsksOnlyForTheName() =
+    fun theRoomQRCodeFillsTheCardAndAsksOnlyForTheName() =
         withServer { server ->
             runDesktopComposeUiTest(width = PHONE_WIDTH, height = PHONE_HEIGHT) {
                 setContent { App(history = NoAttempts, shelf = NoKits) }

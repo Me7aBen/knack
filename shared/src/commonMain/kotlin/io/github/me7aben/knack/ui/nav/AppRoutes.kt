@@ -72,7 +72,7 @@ fun KitNotices(kits: List<KitState>?) {
         BenchPanel(Modifier.fillMaxWidth().testTag("kit-broken")) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(Res.string.kit_broken_title, broken.kit.folder), style = KnackTheme.type.bodyBold)
-                broken.errors.forEach { error ->
+                for (error in broken.errors) {
                     Text(
                         stringResource(Res.string.kit_broken_error, error.stepId ?: "—", error.localized()),
                         style = KnackTheme.type.help,

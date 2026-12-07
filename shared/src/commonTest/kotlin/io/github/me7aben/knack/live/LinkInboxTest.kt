@@ -13,7 +13,7 @@ class LinkInboxTest {
     private val qr = JoinLink("192.168.1.20", JoinLink.DEFAULT_PORT, room).toUri()
 
     @Test
-    fun theQrCodeOfTheRoomArrivesAsItsJoinLink() {
+    fun theQRCodeOfTheRoomArrivesAsItsJoinLink() {
         val inbox = LinkInbox()
         assertTrue(inbox.offer(qr))
         assertEquals(JoinLink("192.168.1.20", JoinLink.DEFAULT_PORT, room), inbox.pending.value)
@@ -30,8 +30,8 @@ class LinkInboxTest {
     @Test
     fun otherTextIsIgnoredAndKeepsWhatWasPending() {
         val inbox = LinkInbox()
-        listOf(null, "", "https://example.com", "knack://live?host=h&port=1").forEach {
-            assertFalse(inbox.offer(it), it.toString())
+        for (link in listOf(null, "", "https://example.com", "knack://live?host=h&port=1")) {
+            assertFalse(inbox.offer(link), link.toString())
         }
         assertNull(inbox.pending.value)
         inbox.offer(qr)

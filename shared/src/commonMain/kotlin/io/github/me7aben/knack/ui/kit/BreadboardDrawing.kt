@@ -160,17 +160,10 @@ internal fun DrawScope.drawBoard(text: TextMeasurer?) {
             channelBottom - channelTop,
         ),
     )
-    SupplyRail.entries.forEach { rail ->
+    for (rail in SupplyRail.entries) {
         val y = B.railY(rail)
         val plus = rail == SupplyRail.TopPlus || rail == SupplyRail.BottomPlus
-        val lineY =
-            if (rail == SupplyRail.TopMinus ||
-                rail == SupplyRail.BottomMinus
-            ) {
-                y - RAIL_LINE_INSET
-            } else {
-                y + RAIL_LINE_INSET
-            }
+        val lineY = if (plus) y + RAIL_LINE_INSET else y - RAIL_LINE_INSET
         drawLine(
             if (plus) RailRed else RailBlue,
             Offset(RAIL_LINE_LEFT, lineY),
@@ -178,7 +171,7 @@ internal fun DrawScope.drawBoard(text: TextMeasurer?) {
             RAIL_LINE,
             StrokeCap.Round,
         )
-        for (c in 0 until B.COLUMNS) hole(Offset(B.columnX(c), y))
+        for (c in 0..<B.COLUMNS) hole(Offset(B.columnX(c), y))
         text?.let {
             drawCentered(
                 it,
@@ -190,11 +183,11 @@ internal fun DrawScope.drawBoard(text: TextMeasurer?) {
         }
     }
     for (row in B.FIRST_ROW..B.LAST_ROW) {
-        for (c in 0 until B.COLUMNS) hole(Offset(B.columnX(c), B.rowY(row)))
+        for (c in 0..<B.COLUMNS) hole(Offset(B.columnX(c), B.rowY(row)))
         text?.let { drawCentered(it, "$row", SceneInk.EmptySlot, LABEL_TEXT, Offset(NUMBERS_X, B.rowY(row))) }
     }
     text?.let { t ->
-        COLUMN_LETTERS.forEachIndexed { c, letter ->
+        for ((c, letter) in COLUMN_LETTERS.withIndex()) {
             drawCentered(t, "$letter", SceneInk.EmptySlot, LABEL_TEXT, Offset(B.columnX(c), LETTERS_Y))
         }
     }
@@ -326,7 +319,7 @@ internal fun DrawScope.drawBuiltCircuit(
 ) {
     drawBoard(text)
     drawSupply(on = lit, text = text)
-    placement.forEach { (piece, target) ->
+    for ((piece, target) in placement) {
         B.Spans[target]?.let { drawPart(piece, it, PartLook(mark = marks[piece] ?: Mark.None, lit = lit)) }
     }
 }

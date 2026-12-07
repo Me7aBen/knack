@@ -105,7 +105,7 @@ fun TapZoneImage(
                 pulse = Pulse(point, hit, serial = (pulse?.serial ?: 0) + 1)
             },
         ) {
-            zones.forEach { drawZone(it, marks[it.id] ?: Mark.None, showZones, colors) }
+            for (zone in zones) drawZone(zone, marks[zone.id] ?: Mark.None, showZones, colors)
             if (mode == TapMode.Sequence) {
                 drawPath(zones, path, segmentProgress.value, colors, textMeasurer, labelStyle)
             }
@@ -212,7 +212,7 @@ private fun DrawScope.drawPath(
         drawLine(colors.accent, from, end, strokeWidth = stroke, cap = StrokeCap.Round)
     }
     val radius = 13.dp.toPx()
-    stops.forEachIndexed { i, center ->
+    for ((i, center) in stops.withIndex()) {
         drawCircle(colors.bench.ink, radius + InkWidth.toPx(), center)
         drawCircle(colors.accent, radius, center)
         val label = textMeasurer.measure((i + 1).toString(), labelStyle.copy(color = colors.onAccent))

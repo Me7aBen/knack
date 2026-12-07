@@ -204,7 +204,7 @@ internal fun SwipePiles(
     onPutBack: (String) -> Unit,
 ) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        piles.forEachIndexed { i, pile ->
+        for ((i, pile) in piles.withIndex()) {
             val hot = (leaning < 0 && i == 0) || (leaning > 0 && i == 1)
             Pile(
                 pile,
@@ -252,7 +252,14 @@ private fun Pile(
             Text("${sorted.size}", style = KnackTheme.type.bodyBold, color = bench.help)
         }
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            sorted.forEach { SortedCard(it, marks[it.id] ?: Mark.None, enabled, compact) { onPutBack(it.id) } }
+            for (card in sorted) {
+                SortedCard(
+                    card,
+                    marks[card.id] ?: Mark.None,
+                    enabled = enabled,
+                    compact = compact,
+                ) { onPutBack(card.id) }
+            }
         }
     }
 }

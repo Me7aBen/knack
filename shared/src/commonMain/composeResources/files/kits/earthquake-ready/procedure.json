@@ -3,11 +3,13 @@
   "id": "earthquake-ready",
   "title": {
     "en": "Be ready for an earthquake",
-    "es": "Prepárate para un sismo"
+    "es": "Prepárate para un sismo",
+    "qu": "Pacha kuyunapaq wakichikuy"
   },
   "summary": {
     "en": "Peru sits on the Pacific Ring of Fire. Pack the emergency backpack, find the safe zone and know what to do after.",
-    "es": "El Perú está en el Cinturón de Fuego del Pacífico. Arma la mochila de emergencia, ubica la zona segura y sabe qué hacer después."
+    "es": "El Perú está en el Cinturón de Fuego del Pacífico. Arma la mochila de emergencia, ubica la zona segura y sabe qué hacer después.",
+    "qu": "Perúqa Pacífico Nina Chumpipin kashan. Emergenciapaq q'ipita wakichiy, mana manchakuna chiqasta tariy, yachaytaq imatachus qhipaman ruwanata."
   },
   "timeTargetSeconds": 300,
   "steps": [
@@ -16,18 +18,21 @@
       "type": "explore",
       "instruction": {
         "en": "Look at your home with earthquake eyes. Tap each point",
-        "es": "Mira tu casa con ojos de sismo. Toca cada punto"
+        "es": "Mira tu casa con ojos de sismo. Toca cada punto",
+        "qu": "Wasiykita pacha kuyuy ñawiwan qhaway. Sapa chiqasta llamiy"
       },
       "points": [
         {
           "id": "column",
           "label": {
             "en": "Beside a column",
-            "es": "Junto a una columna"
+            "es": "Junto a una columna",
+            "qu": "Columna qayllapi"
           },
           "explain": {
             "en": "Concrete columns and walls are safe zones inside. Mark them now so you go there without thinking.",
-            "es": "Las columnas y muros de concreto son zonas seguras internas. Márcalas desde ahora para ir allí sin pensar."
+            "es": "Las columnas y muros de concreto son zonas seguras internas. Márcalas desde ahora para ir allí sin pensar.",
+            "qu": "Concreto columnakuna, pirqakunapas wasi ukhupi mana manchakuna chiqaskuna. Kunanmanta unanchay mana yuyaspa chayman rinaykipaq."
           },
           "x": 0.6477,
           "y": 0.1091
@@ -36,11 +41,13 @@
           "id": "table",
           "label": {
             "en": "Under a sturdy table",
-            "es": "Debajo de una mesa firme"
+            "es": "Debajo de una mesa firme",
+            "qu": "Takyasqa mesa urapi"
           },
           "explain": {
             "en": "If you cannot reach a safe zone, drop under a sturdy table, cover your head and hold on to a leg.",
-            "es": "Si no llegas a una zona segura, agáchate bajo una mesa firme, cúbrete la cabeza y sujétate de una pata."
+            "es": "Si no llegas a una zona segura, agáchate bajo una mesa firme, cúbrete la cabeza y sujétate de una pata.",
+            "qu": "Mana manchakuna chiqasman mana chayanki chayqa, takyasqa mesa urapi k'umuykuy, umaykita pakay, hinaspa huk chakinmanta hap'ikuy."
           },
           "x": 0.4205,
           "y": 0.7636
@@ -49,11 +56,13 @@
           "id": "window",
           "label": {
             "en": "Away from windows",
-            "es": "Lejos de las ventanas"
+            "es": "Lejos de las ventanas",
+            "qu": "Ventanakunamanta karupi"
           },
           "explain": {
             "en": "Glass can break and fly. Do not stay near windows or mirrors.",
-            "es": "Los vidrios pueden romperse y salir disparados. No te quedes cerca de ventanas ni de espejos."
+            "es": "Los vidrios pueden romperse y salir disparados. No te quedes cerca de ventanas ni de espejos.",
+            "qu": "Q'ispikuna p'akikuspa phawaspa lluqsinkuman. Ama ventanakuna qayllapi, espejokuna qayllapi qhipakuychu."
           },
           "x": 0.1432,
           "y": 0.3636
@@ -62,11 +71,13 @@
           "id": "shelf",
           "label": {
             "en": "Tall furniture",
-            "es": "Muebles altos"
+            "es": "Muebles altos",
+            "qu": "Hatun mueblekuna"
           },
           "explain": {
             "en": "A shelf that is not fixed can fall on someone. Fix it to the wall and keep heavy things off the top.",
-            "es": "Un estante sin fijar puede caer encima de alguien. Asegúralo a la pared y no pongas cosas pesadas arriba."
+            "es": "Un estante sin fijar puede caer encima de alguien. Asegúralo a la pared y no pongas cosas pesadas arriba.",
+            "qu": "Mana takyachisqa estanteqa pipa hawanmanpas urmanman. Pirqaman takyachiy, ama llasa imakunata pataman churaychu."
           },
           "x": 0.7841,
           "y": 0.1758
@@ -75,11 +86,13 @@
           "id": "exit",
           "label": {
             "en": "The way out",
-            "es": "La salida"
+            "es": "La salida",
+            "qu": "Lluqsina"
           },
           "explain": {
             "en": "Keep the door and the hallway clear. Go out when the shaking stops, along your evacuation route, without running.",
-            "es": "Mantén la puerta y el pasillo libres. Sal cuando termine el sismo, por tu ruta de evacuación, sin correr."
+            "es": "Mantén la puerta y el pasillo libres. Sal cuando termine el sismo, por tu ruta de evacuación, sin correr.",
+            "qu": "Punkuta, pasillotapas ch'usaqta waqaychay. Pacha kuyuy tukukuqtin lluqsiy, evacuación ñanniykinta, mana phawaspa."
           },
           "x": 0.9273,
           "y": 0.1758
@@ -87,7 +100,8 @@
       ],
       "hint": {
         "en": "Tap the numbers. There are no wrong answers in this step.",
-        "es": "Toca los números. No hay respuestas malas en este paso."
+        "es": "Toca los números. No hay respuestas malas en este paso.",
+        "qu": "Yupaykunata llamiy. Kay thatkipiqa manan mana allin kutichiykuna kanchu."
       }
     },
     {
@@ -96,25 +110,29 @@
       "scene": "swipe",
       "instruction": {
         "en": "Does it go in the emergency backpack?",
-        "es": "¿Va en la mochila de emergencia?"
+        "es": "¿Va en la mochila de emergencia?",
+        "qu": "¿Emergenciapaq q'ipipichu rin?"
       },
       "hint": {
         "en": "INDECI: the backpack is for the first 24 hours, one per two people, 8 kg at most. Only the essentials.",
-        "es": "INDECI: la mochila es para las primeras 24 horas, una por cada dos personas, de 8 kg como máximo. Solo lo esencial."
+        "es": "INDECI: la mochila es para las primeras 24 horas, una por cada dos personas, de 8 kg como máximo. Solo lo esencial.",
+        "qu": "INDECI: q'ipiqa ñawpaq 24 horaspaq, iskay runapaq huk, aswan 8 kg llasaq. Necesitasqallata."
       },
       "targets": [
         {
           "id": "in",
           "label": {
             "en": "In the backpack",
-            "es": "Va en la mochila"
+            "es": "Va en la mochila",
+            "qu": "Q'ipipi rin"
           }
         },
         {
           "id": "out",
           "label": {
             "en": "Leave it out",
-            "es": "No va"
+            "es": "No va",
+            "qu": "Manan rinchu"
           }
         }
       ],
@@ -123,72 +141,84 @@
           "id": "water",
           "label": {
             "en": "Still water",
-            "es": "Agua sin gas"
+            "es": "Agua sin gas",
+            "qu": "Mana gasniyuq yaku"
           }
         },
         {
           "id": "torch",
           "label": {
             "en": "Torch and spare batteries",
-            "es": "Linterna y pilas de repuesto"
+            "es": "Linterna y pilas de repuesto",
+            "qu": "Linterna, yapa pilakunapas"
           }
         },
         {
           "id": "radio",
           "label": {
             "en": "Portable radio",
-            "es": "Radio portátil"
+            "es": "Radio portátil",
+            "qu": "Apanalla radio"
           },
           "explain": {
             "en": "With no signal or power, the radio tells you what the authorities say.",
-            "es": "Sin señal ni luz, la radio te dice lo que indican las autoridades."
+            "es": "Sin señal ni luz, la radio te dice lo que indican las autoridades.",
+            "qu": "Mana señal, mana k'anchay kaqtin, radio willasunki kamachiqkuna imatachus ninku."
           }
         },
         {
           "id": "copies",
           "label": {
             "en": "Copies of your ID in a plastic sleeve",
-            "es": "Copias de tu DNI en un sobre plastificado"
+            "es": "Copias de tu DNI en un sobre plastificado",
+            "qu": "DNIykiq copiankuna plastificado sobrepi"
           }
         },
         {
           "id": "first-aid",
           "label": {
             "en": "First-aid kit and your family's medicines",
-            "es": "Botiquín y los medicamentos de tu familia"
+            "es": "Botiquín y los medicamentos de tu familia",
+            "qu": "Botiquín, aylluykiq hampinkunapas"
           }
         },
         {
           "id": "console",
           "label": {
             "en": "Video game console",
-            "es": "Consola de videojuegos"
+            "es": "Consola de videojuegos",
+            "qu": "Videojuego consola"
           },
           "explain": {
             "en": "It weighs and does not help you survive the first 24 hours.",
-            "es": "Pesa y no te ayuda a pasar las primeras 24 horas."
+            "es": "Pesa y no te ayuda a pasar las primeras 24 horas.",
+            "qu": "Llasan, manataq yanapasunkichu ñawpaq 24 horasta pasanaykipaq."
           }
         },
         {
           "id": "soda",
           "label": {
             "en": "Fizzy drinks",
-            "es": "Gaseosas"
+            "es": "Gaseosas",
+            "qu": "Gaseosakuna"
           },
           "explain": {
             "en": "INDECI asks for still water.",
-            "es": "INDECI pide agua sin gas."
+            "es": "INDECI pide agua sin gas.",
+            "qu": "INDECI mana gasniyuq yakuta mañan."
           }
         },
         {
           "id": "originals",
           "label": {
             "en": "Your original documents",
-            "es": "Tus documentos originales"
+            "es": "Tus documentos originales",
+            "qu": "Original documentoykikuna"
           },
           "explain": {
             "en": "Copies go in the backpack; keep the originals safe at home.",
-            "es": "En la mochila van copias; los originales se guardan a salvo en casa."
+            "es": "En la mochila van copias; los originales se guardan a salvo en casa.",
+            "qu": "Q'ipipiqa copiakuna rin; originalkunataq wasipi allinta waqaychakun."
           }
         }
       ],
@@ -208,40 +238,47 @@
       "id": "how-long",
       "instruction": {
         "en": "How long is the emergency backpack meant for?",
-        "es": "¿Para cuánto tiempo es la mochila de emergencia?"
+        "es": "¿Para cuánto tiempo es la mochila de emergencia?",
+        "qu": "¿Hayk'a pachapaqtaq emergenciapaq q'ipi?"
       },
       "hint": {
         "en": "There is also a reserve box at home for the days after; it is not carried when you evacuate.",
-        "es": "En casa también hay una caja de reserva para los días siguientes; esa no se lleva al evacuar."
+        "es": "En casa también hay una caja de reserva para los días siguientes; esa no se lleva al evacuar.",
+        "qu": "Wasipi huk reserva cajapas kan qatiq p'unchawkunapaq; chayqa manan evacuaspa apakunchu."
       },
       "options": [
         {
           "id": "day",
           "label": {
             "en": "The first 24 hours",
-            "es": "Las primeras 24 horas"
+            "es": "Las primeras 24 horas",
+            "qu": "Ñawpaq 24 horas"
           }
         },
         {
           "id": "week",
           "label": {
             "en": "A whole week",
-            "es": "Una semana entera"
+            "es": "Una semana entera",
+            "qu": "Huk semana hunt'asqa"
           },
           "explain": {
             "en": "From day 2 to day 4 you use the reserve box, which stays at home.",
-            "es": "Del 2.º al 4.º día se usa la caja de reserva, que se queda en casa."
+            "es": "Del 2.º al 4.º día se usa la caja de reserva, que se queda en casa.",
+            "qu": "Iskay kaq p'unchawmanta tawa kaq p'unchawkama reserva caja llamk'achikun, wasipi qhipaq."
           }
         },
         {
           "id": "month",
           "label": {
             "en": "A month",
-            "es": "Un mes"
+            "es": "Un mes",
+            "qu": "Huk killa"
           },
           "explain": {
             "en": "Too much to carry: the backpack must stay under 8 kg.",
-            "es": "Sería demasiado peso: la mochila no debe pasar de 8 kg."
+            "es": "Sería demasiado peso: la mochila no debe pasar de 8 kg.",
+            "qu": "Ancha llasa kanman: q'ipiqa ama 8 kgmanta aswan kachunchu."
           }
         }
       ],
@@ -255,40 +292,47 @@
       "critical": true,
       "instruction": {
         "en": "You are on the fourth floor and a strong earthquake starts. What do you do?",
-        "es": "Estás en el cuarto piso y empieza un sismo fuerte. ¿Qué haces?"
+        "es": "Estás en el cuarto piso y empieza un sismo fuerte. ¿Qué haces?",
+        "qu": "Tawa kaq pisopi kashanki, sinchi pacha kuyuy qallarin. ¿Imatataq ruwanki?"
       },
       "hint": {
         "en": "While it shakes, protect yourself where you are; evacuate when it stops.",
-        "es": "Mientras tiembla, protégete donde estás; evacúa cuando pare."
+        "es": "Mientras tiembla, protégete donde estás; evacúa cuando pare.",
+        "qu": "Pacha kuyushaqtin, kashasqaykipi waqaychakuy; sayaqtin evacuay."
       },
       "options": [
         {
           "id": "safe-zone",
           "label": {
             "en": "Drop, cover and hold on in the safe zone, by a column, away from windows",
-            "es": "Me agacho, me cubro y me agarro en la zona segura, junto a una columna y lejos de ventanas"
+            "es": "Me agacho, me cubro y me agarro en la zona segura, junto a una columna y lejos de ventanas",
+            "qu": "K'umuykuni, pakakuni, hap'ikuni mana manchakuna chiqaspi, columna qayllapi, ventanakunamanta karupi"
           }
         },
         {
           "id": "lift",
           "label": {
             "en": "Take the lift down fast",
-            "es": "Bajo rápido en el ascensor"
+            "es": "Bajo rápido en el ascensor",
+            "qu": "Ascensorpi utqayta urani"
           },
           "explain": {
             "en": "Never use the lift in an earthquake: it can stop or fall, and you would be trapped.",
-            "es": "Nunca uses el ascensor en un sismo: puede detenerse o caer y quedarías atrapado."
+            "es": "Nunca uses el ascensor en un sismo: puede detenerse o caer y quedarías atrapado.",
+            "qu": "Pacha kuyuypiqa ama hayk'appas ascensorta llamk'achiychu: sayanman icha urmanman, hinaspa wisq'asqa qhipawaq."
           }
         },
         {
           "id": "run",
           "label": {
             "en": "Run down the stairs while it shakes",
-            "es": "Bajo corriendo por la escalera mientras tiembla"
+            "es": "Bajo corriendo por la escalera mientras tiembla",
+            "qu": "Escalerata phawaspa urani pacha kuyushaqtin"
           },
           "explain": {
             "en": "Running while it shakes is how most people get hurt. Wait for it to stop.",
-            "es": "Correr mientras tiembla es como más gente se lastima. Espera a que pare."
+            "es": "Correr mientras tiembla es como más gente se lastima. Espera a que pare.",
+            "qu": "Pacha kuyushaqtin phawaspan aswan runakuna k'irikunku. Sayananta suyay."
           }
         }
       ],
@@ -301,46 +345,53 @@
       "id": "after",
       "instruction": {
         "en": "Put in order what you do when the shaking stops",
-        "es": "Ordena lo que haces cuando deja de temblar"
+        "es": "Ordena lo que haces cuando deja de temblar",
+        "qu": "Pacha kuyuy sayaqtin imatachus ruwanaykita ordenay"
       },
       "hint": {
         "en": "Leave calmly by the marked route, to the meeting point your family agreed on.",
-        "es": "Sal con calma por la ruta señalizada, al punto de reunión que acordó tu familia."
+        "es": "Sal con calma por la ruta señalizada, al punto de reunión que acordó tu familia.",
+        "qu": "Thak lluqsiy unanchasqa ñanta, aylluykiwan rimanakusqa tinkuna chiqasman."
       },
       "items": [
         {
           "id": "message",
           "label": {
             "en": "Let your family know with a text message",
-            "es": "Avisar a tu familia con un mensaje de texto"
+            "es": "Avisar a tu familia con un mensaje de texto",
+            "qu": "Aylluykiman texto willakuywan willay"
           }
         },
         {
           "id": "route",
           "label": {
             "en": "Leave by the marked evacuation route",
-            "es": "Salir por la ruta de evacuación señalizada"
+            "es": "Salir por la ruta de evacuación señalizada",
+            "qu": "Unanchasqa evacuación ñanta lluqsiy"
           }
         },
         {
           "id": "wait",
           "label": {
             "en": "Wait for the shaking to stop",
-            "es": "Esperar a que deje de temblar"
+            "es": "Esperar a que deje de temblar",
+            "qu": "Pacha kuyuy sayananta suyay"
           }
         },
         {
           "id": "meet",
           "label": {
             "en": "Go to the meeting point",
-            "es": "Ir al punto de reunión"
+            "es": "Ir al punto de reunión",
+            "qu": "Tinkuna chiqasman riy"
           }
         },
         {
           "id": "bag",
           "label": {
             "en": "Take the emergency backpack",
-            "es": "Tomar la mochila de emergencia"
+            "es": "Tomar la mochila de emergencia",
+            "qu": "Emergenciapaq q'ipita hap'iy"
           }
         }
       ],
@@ -358,46 +409,53 @@
       "scene": "match",
       "instruction": {
         "en": "Match each situation with what to do",
-        "es": "Une cada situación con lo que debes hacer"
+        "es": "Une cada situación con lo que debes hacer",
+        "qu": "Sapa imayna kaqta, ruwanaykiwan tinkiy"
       },
       "hint": {
         "en": "After an earthquake: no flames until you know there is no gas, texts instead of calls, and watch for aftershocks.",
-        "es": "Después de un sismo: nada de fuego hasta saber que no hay gas, mensajes en vez de llamadas y cuidado con las réplicas."
+        "es": "Después de un sismo: nada de fuego hasta saber que no hay gas, mensajes en vez de llamadas y cuidado con las réplicas.",
+        "qu": "Pacha kuyuy qhipata: mana ninata, gas mana kasqanta yachanaykikama; waqyanamanta aswan willakuykunata; réplicakunawan cuidakuy."
       },
       "pieces": [
         {
           "id": "gas",
           "label": {
             "en": "You smell gas",
-            "es": "Hueles a gas"
+            "es": "Hueles a gas",
+            "qu": "Gasta muskhinki"
           }
         },
         {
           "id": "lines",
           "label": {
             "en": "Phone lines are jammed",
-            "es": "Las líneas están saturadas"
+            "es": "Las líneas están saturadas",
+            "qu": "Líneakuna hunt'asqa kashan"
           }
         },
         {
           "id": "sea",
           "label": {
             "en": "You live near the sea",
-            "es": "Vives cerca del mar"
+            "es": "Vives cerca del mar",
+            "qu": "Mama qucha qayllapi tiyanki"
           }
         },
         {
           "id": "hurt",
           "label": {
             "en": "Someone is hurt",
-            "es": "Hay un herido"
+            "es": "Hay un herido",
+            "qu": "Huk k'irisqa kan"
           }
         },
         {
           "id": "damaged",
           "label": {
             "en": "Your house is damaged",
-            "es": "Tu casa está dañada"
+            "es": "Tu casa está dañada",
+            "qu": "Wasiyki chhallasqa kashan"
           }
         }
       ],
@@ -406,35 +464,40 @@
           "id": "no-flame",
           "label": {
             "en": "No matches or lighters; get out",
-            "es": "Nada de fósforos ni encendedores; salir"
+            "es": "Nada de fósforos ni encendedores; salir",
+            "qu": "Ama fósforota, encendedortapas; lluqsiy"
           }
         },
         {
           "id": "text-119",
           "label": {
             "en": "Text or leave a voice message on 119",
-            "es": "Mandar SMS o voz al 119"
+            "es": "Mandar SMS o voz al 119",
+            "qu": "119man SMSta icha kunkata kachay"
           }
         },
         {
           "id": "high-ground",
           "label": {
             "en": "Go to high ground, away from the sea",
-            "es": "Subir a zona alta, lejos del mar"
+            "es": "Subir a zona alta, lejos del mar",
+            "qu": "Hanaq chiqasman wichay, quchamanta karuta"
           }
         },
         {
           "id": "call-106",
           "label": {
             "en": "Call 106 (SAMU) or 116",
-            "es": "Llamar al 106 (SAMU) o al 116"
+            "es": "Llamar al 106 (SAMU) o al 116",
+            "qu": "106man (SAMU) icha 116man waqyay"
           }
         },
         {
           "id": "stay-away",
           "label": {
             "en": "Stay out: aftershocks can bring it down",
-            "es": "No entrar: las réplicas pueden tumbarla"
+            "es": "No entrar: las réplicas pueden tumbarla",
+            "qu": "Ama yaykuychu: réplicakuna urmachinmanku"
           }
         }
       ],
@@ -451,46 +514,53 @@
       "id": "before",
       "instruction": {
         "en": "Before the next earthquake, with your family",
-        "es": "Antes del próximo sismo, con tu familia"
+        "es": "Antes del próximo sismo, con tu familia",
+        "qu": "Hamuq pacha kuyuy manaraq kashaqtin, aylluykiwan"
       },
       "hint": {
         "en": "The national multi-hazard drills are a good day to try your plan.",
-        "es": "Los simulacros nacionales multipeligro son un buen día para probar tu plan."
+        "es": "Los simulacros nacionales multipeligro son un buen día para probar tu plan.",
+        "qu": "Suyuntin simulacrokunaqa allin p'unchawmi planniykita pruebanapaq."
       },
       "items": [
         {
           "id": "zones",
           "label": {
             "en": "Find the safe zones at home",
-            "es": "Ubicar las zonas seguras de tu casa"
+            "es": "Ubicar las zonas seguras de tu casa",
+            "qu": "Wasiykipi mana manchakuna chiqaskunata tariy"
           }
         },
         {
           "id": "pack",
           "label": {
             "en": "Pack the backpack (8 kg at most) near the door",
-            "es": "Armar la mochila (8 kg como máximo) cerca de la salida"
+            "es": "Armar la mochila (8 kg como máximo) cerca de la salida",
+            "qu": "Q'ipita (aswan 8 kg) lluqsina qayllapi wakichiy"
           }
         },
         {
           "id": "point",
           "label": {
             "en": "Agree on a meeting point",
-            "es": "Acordar un punto de reunión"
+            "es": "Acordar un punto de reunión",
+            "qu": "Huk tinkuna chiqasta rimanakuy"
           }
         },
         {
           "id": "119",
           "label": {
             "en": "Learn the 119: record with 119+1, listen with 119+2",
-            "es": "Aprender a usar el 119: grabar con 119+1, escuchar con 119+2"
+            "es": "Aprender a usar el 119: grabar con 119+1, escuchar con 119+2",
+            "qu": "119ta llamk'achiyta yachay: 119+1wan grabay, 119+2wan uyariy"
           }
         },
         {
           "id": "drill",
           "label": {
             "en": "Take part in the national drill",
-            "es": "Participar en el simulacro nacional"
+            "es": "Participar en el simulacro nacional",
+            "qu": "Suyuntin simulacropi kuskachakuy"
           }
         }
       ]

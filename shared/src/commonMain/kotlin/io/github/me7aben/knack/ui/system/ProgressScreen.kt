@@ -55,7 +55,6 @@ import io.github.me7aben.knack.ui.theme.CuttingMat
 import io.github.me7aben.knack.ui.theme.KnackTheme
 import io.github.me7aben.knack.ui.theme.SectionLabel
 import io.github.me7aben.knack.ui.theme.drawCheck
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 private val Weekdays =
@@ -125,7 +124,7 @@ fun ProgressScreen(
                             color = bench.help,
                         )
                     }
-                    kits.forEachIndexed { i, kit ->
+                    for ((i, kit) in kits.withIndex()) {
                         if (i > 0) HorizontalDivider(color = bench.title.copy(alpha = DIVIDER_ALPHA))
                         KitRow(kit, scale)
                     }
@@ -164,7 +163,7 @@ private fun Streak(
                 modifier = Modifier.alignByBaseline().testTag("progress-streak"),
             )
             Text(
-                pluralStringResource(Res.plurals.progress_streak, streakDays),
+                countString(Res.plurals.progress_streak, streakDays),
                 style = KnackTheme.type.bodyBold,
                 color = bench.title,
                 modifier = Modifier.alignByBaseline(),
@@ -178,7 +177,7 @@ private fun Streak(
             )
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            week.forEachIndexed { i, done ->
+            for ((i, done) in week.withIndex()) {
                 Column(
                     Modifier.weight(1f),
                     horizontalAlignment = Alignment.CenterHorizontally,

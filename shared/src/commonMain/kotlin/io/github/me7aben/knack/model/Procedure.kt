@@ -24,14 +24,21 @@ data class Procedure(
     }
 }
 
-/** Text in English, with an optional Spanish version. */
+/** Text in English, with optional Spanish and Quechua versions. */
 @Serializable
 data class LocalizedText(
     val en: String,
     val es: String? = null,
+    /** Southern Quechua (Runasimi). Where a kit has no Quechua yet, a Quechua speaker in Peru reads Spanish. */
+    val qu: String? = null,
 ) {
-    /** The text for [language] ("en" or "es"), falling back to English. */
-    fun forLanguage(language: String): String = if (language == "es" && es != null) es else en
+    /** The text for [language] ("en", "es" or "qu"); Quechua falls back to Spanish, everything to English. */
+    fun forLanguage(language: String): String =
+        when (language) {
+            "qu" -> qu ?: es ?: en
+            "es" -> es ?: en
+            else -> en
+        }
 }
 
 /** Something the learner can see, move or check: a tile to order, a piece to drag, a checklist item. */

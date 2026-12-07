@@ -5,12 +5,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,10 +25,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
@@ -84,7 +89,16 @@ sealed interface BenchProgress {
 }
 
 private const val LOG_LINES = 12
-private val BenchMinWidth = 180.dp
+private val BenchMinWidth = 168.dp
+
+/**
+ * Low enough for four rows of four benches in the room window; a long name on two lines or a third line (the round
+ * trip) makes a bench taller.
+ */
+private val BenchHeight = 72.dp
+
+/** The column at the right of the benches: the activity log and, before a class starts, the kits to pick from. */
+private val SideWidth = 320.dp
 private val CodeLetterSpacing = 4.sp
 
 private val DeskPadding = 28.dp
@@ -92,8 +106,9 @@ private val DeskPadding = 28.dp
 /**
  * The teacher's view of the live room, on the cutting mat: the room code on a paper ticket with the
  * QR code of the join link, how many phones joined, one bench card per student (with the round trip
- * of their last answer) and a short activity log, grades written in [scale]. Pure UI: the server
- * that feeds it lives in the desktop app.
+ * of their last answer) and a short activity log, grades written in [scale]. [side] goes under the log, in the
+ * column at the right (the kit list), so it never takes height from the benches; [controls] is the row of buttons
+ * at the bottom. Pure UI: the server that feeds it lives in the desktop app.
  */
 @Composable
 fun LiveRoomPanel(
@@ -106,6 +121,7 @@ fun LiveRoomPanel(
     modifier: Modifier = Modifier,
     scale: GradeScale = GradeScale.Percent,
     controls: @Composable RowScope.() -> Unit = {},
+    side: @Composable ColumnScope.() -> Unit = {},
 ) {
     val bench = KnackTheme.bench
     CuttingMat(modifier.fillMaxSize()) {
@@ -118,20 +134,30 @@ fun LiveRoomPanel(
                     LazyVerticalGrid(
                         columns = GridCells.Adaptive(BenchMinWidth),
                         horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.weight(1f),
                     ) {
                         items(participants, key = { it.id }) { BenchCard(it, scale) }
                         item { EmptyBench(room, waiting = participants.isEmpty()) }
                     }
                 }
-                BenchPanel(Modifier.width(340.dp)) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SectionLabel(stringResource(Res.string.live_log))
-                        log.takeLast(LOG_LINES).forEach {
-                            Text(it.text(scale), style = KnackTheme.type.small, color = bench.help)
+                Column(Modifier.width(SideWidth).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    BenchPanel(Modifier.fillMaxWidth().weight(1f)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            SectionLabel(stringResource(Res.string.live_log))
+                            // Newest at the bottom: when the panel is short, the oldest lines go out of view
+                            // at the top.
+                            Column(
+                                Modifier.weight(1f).fillMaxWidth().clipToBounds(),
+                                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom),
+                            ) {
+                                log.takeLast(LOG_LINES).forEach {
+                                    Text(it.text(scale), style = KnackTheme.type.small, color = bench.help)
+                                }
+                            }
                         }
                     }
+                    side()
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -166,7 +192,7 @@ private fun RoomHeader(
                 color = bench.brass,
             )
             Text(
-                address?.let { stringResource(Res.string.live_address) + ": " + it }
+                address?.let { "${stringResource(Res.string.live_address)}: $it" }
                     ?: stringResource(Res.string.live_no_network),
                 style = KnackTheme.type.title,
                 color = bench.title,
@@ -241,9 +267,15 @@ private fun BenchCard(
     scale: GradeScale,
 ) {
     val bench = KnackTheme.bench
-    PaperCard(Modifier.fillMaxWidth().height(96.dp).testTag("bench-${participant.name}")) {
+    PaperCard(Modifier.fillMaxWidth().heightIn(min = BenchHeight).testTag("bench-${participant.name}")) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(participant.name, style = KnackTheme.type.bodyBold, color = bench.onPaper, maxLines = 1)
+            Text(
+                participant.name,
+                style = KnackTheme.type.bodyBold,
+                color = bench.onPaper,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
             participant.progress?.let { BenchProgressLine(it, scale) }
             // The round trip is only known after "Test with everyone"; until then there is nothing to show.
             participant.roundTripMillis?.let {
@@ -285,7 +317,7 @@ private fun EmptyBench(
     Box(
         Modifier
             .fillMaxWidth()
-            .height(96.dp)
+            .height(BenchHeight)
             .drawBehind { drawBrassTarget(outline.copy(alpha = 0.6f), 14.dp.toPx(), halo = false) }
             .padding(12.dp),
         contentAlignment = Alignment.Center,

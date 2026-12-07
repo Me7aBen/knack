@@ -121,10 +121,10 @@ fun ClassClosePanel(
                     BenchPanel(Modifier.fillMaxWidth()) {
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             SectionLabel(stringResource(Res.string.class_teach_next))
-                            teachNext.forEach {
+                            for (tip in teachNext) {
                                 Column {
-                                    Text(it.title, style = KnackTheme.type.button, color = bench.title)
-                                    Text(it.detail, style = KnackTheme.type.help, color = bench.help)
+                                    Text(tip.title, style = KnackTheme.type.button, color = bench.title)
+                                    Text(tip.detail, style = KnackTheme.type.help, color = bench.help)
                                 }
                             }
                         }
@@ -157,7 +157,7 @@ private fun GradesTable(rows: List<ClassGradeRow>) {
             stringResource(Res.string.class_grade),
             header = true,
         )
-        graded.forEachIndexed { i, row ->
+        for ((i, row) in graded.withIndex()) {
             TableRow(
                 (i + 1).toString(),
                 row.name,
@@ -173,7 +173,7 @@ private fun GradesTable(rows: List<ClassGradeRow>) {
                 color = bench.help,
             )
         }
-        failed.forEach { row ->
+        for (row in failed) {
             TableRow(
                 "—",
                 row.name,

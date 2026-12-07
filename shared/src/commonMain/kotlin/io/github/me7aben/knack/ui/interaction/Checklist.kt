@@ -53,7 +53,7 @@ fun Checklist(
 ) {
     VerdictFeedback(marks)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        items.forEach { item ->
+        for (item in items) {
             ChecklistRow(
                 item,
                 item.id in checked,

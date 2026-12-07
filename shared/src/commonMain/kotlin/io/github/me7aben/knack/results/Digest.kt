@@ -17,13 +17,13 @@ internal object Sha1 {
         val message = input.copyOf(paddedSize)
         message[input.size] = 0x80.toByte()
         val bitLength = input.size.toLong() * 8
-        for (i in 0 until LENGTH_BYTES) message[paddedSize - 1 - i] = (bitLength ushr (8 * i)).toByte()
+        for (i in 0..<LENGTH_BYTES) message[paddedSize - 1 - i] = (bitLength ushr (8 * i)).toByte()
 
         val h = intArrayOf(0x67452301, 0xEFCDAB89.toInt(), 0x98BADCFE.toInt(), 0x10325476, 0xC3D2E1F0.toInt())
         val w = IntArray(ROUNDS)
-        for (block in 0 until paddedSize step BLOCK_BYTES) {
-            for (i in 0 until 16) w[i] = readInt(message, block + 4 * i)
-            for (i in 16 until ROUNDS) w[i] = (w[i - 3] xor w[i - 8] xor w[i - 14] xor w[i - 16]).rotateLeft(1)
+        for (block in 0..<paddedSize step BLOCK_BYTES) {
+            for (i in 0..<16) w[i] = readInt(message, block + 4 * i)
+            for (i in 16..<ROUNDS) w[i] = (w[i - 3] xor w[i - 8] xor w[i - 14] xor w[i - 16]).rotateLeft(1)
             compress(h, w)
         }
         return ByteArray(20) { (h[it / 4] ushr (24 - 8 * (it % 4))).toByte() }
@@ -38,7 +38,7 @@ internal object Sha1 {
         var c = h[2]
         var d = h[3]
         var e = h[4]
-        for (i in 0 until ROUNDS) {
+        for (i in 0..<ROUNDS) {
             val f =
                 when (i / 20) {
                     0 -> (b and c) or (b.inv() and d)

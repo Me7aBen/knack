@@ -37,7 +37,7 @@ internal object ToneSynth {
         for (tone in tones) {
             val count = SAMPLE_RATE * tone.millis / MILLIS_PER_SECOND
             val attack = minOf(SAMPLE_RATE * ATTACK_MILLIS / MILLIS_PER_SECOND, count)
-            for (i in 0 until count) {
+            for (i in 0..<count) {
                 val phase = 2 * PI * tone.hz * i / SAMPLE_RATE
                 val raw = if (tone.wave == Wave.Sine) sin(phase) else sign(sin(phase))
                 val envelope =
@@ -71,7 +71,7 @@ internal object ToneSynth {
         out.int16(Short.SIZE_BITS.toShort())
         out.ascii("data")
         out.int32(dataBytes)
-        pcm.forEach { out.int16(it) }
+        for (sample in pcm) out.int16(sample)
         return out.bytes
     }
 }
@@ -83,7 +83,9 @@ private class ByteWriter(
     val bytes = ByteArray(size)
     private var position = 0
 
-    fun ascii(text: String) = text.forEach { bytes[position++] = it.code.toByte() }
+    fun ascii(text: String) {
+        for (char in text) bytes[position++] = char.code.toByte()
+    }
 
     fun int32(value: Int) = repeat(Int.SIZE_BYTES) { bytes[position++] = (value shr (it * Byte.SIZE_BITS)).toByte() }
 

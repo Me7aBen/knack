@@ -32,7 +32,7 @@ class TurntableTest {
         assertEquals(listOf(0, 1, 2, 3), table.frames.map { it.frame })
         assertEquals(1, table.frameAt(5))
         assertEquals(3, table.frameAt(-1))
-        assertEquals(FrameSpot(0.5f, 0.25f, true), table.spot(0, "front"))
+        assertEquals(FrameSpot(0.5f, 0.25f, visible = true), table.spot(0, "front"))
         assertNull(table.spot(0, "back"), "a hidden point has no spot")
         assertNull(table.spot(0, "nowhere"))
     }
@@ -63,13 +63,11 @@ class TurntableTest {
     @Test
     fun everyBundledModelHasAFullTurnWithAllItsPoints() =
         runTest {
-            IntroModels.hotspots.forEach { (model, ids) ->
+            for ((model, ids) in IntroModels.hotspots) {
                 val bundled = assertNotNull(Turntable.parse(readBundled(Turntable.spotsPath(model)).decodeToString()))
                 assertEquals(FRAMES, bundled.size, model)
-                bundled.frames.forEach { frame ->
-                    assertEquals(ids.toSet(), frame.hotspots.keys, "frame ${frame.frame}")
-                }
-                ids.forEach { id -> assertNotNull(bundled.bestView(id, 0), "$id shows somewhere") }
+                for (frame in bundled.frames) assertEquals(ids.toSet(), frame.hotspots.keys, "frame ${frame.frame}")
+                for (id in ids) assertNotNull(bundled.bestView(id, 0), "$id shows somewhere")
                 assertTrue(
                     ids.all { bundled.spot(0, it) != null || it.startsWith("probe") },
                     "the front shows the controls",

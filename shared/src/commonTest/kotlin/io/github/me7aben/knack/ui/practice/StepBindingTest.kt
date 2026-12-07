@@ -79,16 +79,16 @@ class StepBindingTest {
 
     @Test
     fun wrongIdsBecomeMarksAndCriticalStepsMarkCritical() {
-        val check = Check(false, setOf("b", "c"))
+        val check = Check(correct = false, wrongIds = setOf("b", "c"))
         assertEquals(mapOf("b" to Mark.Wrong, "c" to Mark.Wrong), StepBinding.marksFor(Fixtures.order, check))
         val critical = Fixtures.order.copy(critical = true)
         assertEquals(setOf(Mark.Critical), StepBinding.marksFor(critical, check).values.toSet())
         assertEquals(
             mapOf("hold" to Mark.Critical),
-            StepBinding.marksFor(Fixtures.hold, Check(false, delta = -0.2)),
+            StepBinding.marksFor(Fixtures.hold, Check(correct = false, delta = -0.2)),
             "single controls are marked under the step id",
         )
-        assertEquals(emptyMap(), StepBinding.marksFor(Fixtures.order, Check(true)))
+        assertEquals(emptyMap(), StepBinding.marksFor(Fixtures.order, Check(correct = true)))
         assertEquals(emptyMap(), StepBinding.marksFor(Fixtures.order, null))
     }
 
@@ -103,10 +103,10 @@ class StepBindingTest {
                         Choice("c", LocalizedText("c"), explain = LocalizedText("c goes last")),
                     ),
             )
-        val mistake = StepBinding.mistakeFor(explained, Check(false, setOf("c", "b")))
+        val mistake = StepBinding.mistakeFor(explained, Check(correct = false, wrongIds = setOf("c", "b")))
         assertEquals("b goes second", mistake?.explain?.en)
-        assertEquals(-5.0, StepBinding.mistakeFor(Fixtures.setValue, Check(false, delta = -5.0))?.delta)
-        assertNull(StepBinding.mistakeFor(Fixtures.order, Check(true)))
+        assertEquals(-5.0, StepBinding.mistakeFor(Fixtures.setValue, Check(correct = false, delta = -5.0))?.delta)
+        assertNull(StepBinding.mistakeFor(Fixtures.order, Check(correct = true)))
     }
 
     @Test
@@ -170,7 +170,7 @@ class StepBindingTest {
     fun eachRetryOfATapSequenceCountsAsOneMistakeOnly() {
         var state = started(Mode.Practice, Fixtures.tapSequence, Fixtures.checklist)
         var path = emptyList<String>()
-        listOf("n2", "n1", "n3", "n1", "n3", "n2").forEach { id ->
+        for (id in listOf("n2", "n1", "n3", "n1", "n3", "n2")) {
             path = StepBinding.extendPath(Fixtures.tapSequence, path, id)
             StepBinding.answerFor(Fixtures.tapSequence, Draft.Path(path))?.let { state = state.submit(it) }
         }

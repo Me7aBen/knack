@@ -20,11 +20,7 @@ object StepEdits {
         value: String,
     ): Step =
         step.rebuild(
-            hint =
-                when {
-                    value.isBlank() -> null
-                    else -> (step.hint ?: text(value)).with(language, value)
-                },
+            hint = if (value.isBlank()) null else (step.hint ?: text(value)).with(language, value),
         )
 
     fun setCritical(
