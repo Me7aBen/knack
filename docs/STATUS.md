@@ -1,6 +1,6 @@
 # Knack: project status
 
-Last updated: **2026-12-02**. Submission for the Kotlin Multiplatform Contest: **2026-12-06**.
+Last updated: **2026-12-06**. Submission for the Kotlin Multiplatform Contest: **2026-12-06**.
 
 Knack turns a procedure written as data (`procedure.json`) into a guided, graded practice that runs on Android, iOS,
 desktop and Android XR headsets. It started with workshop skills (crimping a network cable, lighting an LED) and now
@@ -92,7 +92,7 @@ This page lists what the app does today, how it is built and tested, its known l
 | Android | Runs on emulators (API 36). |
 | iOS | Runs on a physical iPhone 16 Pro Max and on the iOS 26 simulator. Live class needs Wi-Fi and the local network permission. |
 | Desktop (macOS, JVM) | Runs; it also hosts the teacher's live room and kit editor. |
-| Android XR | The same Compose UI in a spatial panel, and the intro model in the room. Seen on the XR emulator; not yet on a headset. |
+| Android XR | The same Compose UI in a spatial panel, and the intro model in the room. Runs on a Samsung Galaxy XR headset (Android 14) and on the XR emulator. |
 
 ---
 
@@ -100,7 +100,7 @@ This page lists what the app does today, how it is built and tested, its known l
 
 - **Modules**: `shared` (Kotlin Multiplatform library: Android, JVM, iosArm64, iosSimulatorArm64), `androidApp`,
   `desktopApp`, `iosApp`.
-- **Shared code**: about **87 %** of production code is in `commonMain` (checked by `scripts/checks/shared-ratio.sh`;
+- **Shared code**: about **89 %** of production code is in `commonMain` (checked by `scripts/checks/shared-ratio.sh`;
   the minimum is 80 %). All screens, the engine, scoring, the live client, the drawings and the kits are common. Platform
   code is small: database location, audio, haptics, the 3D viewer in XR and the HTTP engine; the desktop holds the Ktor
   server, the teacher's windows, the kit folder and the export files.
@@ -150,7 +150,8 @@ This page lists what the app does today, how it is built and tested, its known l
   closing the app drops the queue (the attempt stays in the device's history).
 - The daily reminder's next time uses the UTC offset at scheduling, so it can be an hour off once on a daylight-saving
   change day. The XR orbiter labels follow the device language, not the in-app one.
-- Not yet run on a physical Android XR headset.
+- On the Galaxy XR, resizing the panel or switching between home and full space froze the app once: an ANR while
+  Compose for XR creates its session on the main thread, as the activity is recreated after the window changes size.
 
 ---
 
@@ -158,10 +159,11 @@ This page lists what the app does today, how it is built and tested, its known l
 
 ### Product
 
-- [x] Settings, language selector (System, EN, ES), daily reminder (#37), first-run screen.
+- [x] Settings, language selector (System, EN, ES, QU), daily reminder (#37), first-run screen.
+- [x] Quechua (beta): learner screens and the three Peru kits in Southern Quechua; teacher and editor screens and the other kits fall back to Spanish. Compose has no plural rules for `qu`, so counts use plain strings there (`countString`).
 - [x] Teacher catalog (#20), step-by-step kit editor (#21), accessibility pass (#27).
 - [x] Questions (swipe, match, choose), 3D intro, explore steps, nine kits.
-- [ ] #25 Run on an Android XR headset.
+- [x] #25 Run on an Android XR headset (Samsung Galaxy XR, 6 Dec).
 
 ### Submission
 
